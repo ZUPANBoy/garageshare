@@ -25,7 +25,7 @@ class TaskDetailScreen extends StatelessWidget {
       return Scaffold(appBar: AppBar(), body: ErrorView(message: tr('Opravilo ne obstaja', 'The task does not exist')));
     }
     final groups = catalog.offersForTask(task, vehicle);
-    final due = vehicle == null
+    final due = vehicle == null || task.upgrade
         ? null
         : garage.dueTasks(vehicle, [task]).first;
     final text = Theme.of(context).textTheme;
@@ -53,7 +53,9 @@ class TaskDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.add),
-                label: Text(tr('Dodaj zadnji servis', 'Add last service')),
+                label: Text(task.upgrade
+                    ? tr('Zapiši v servisni dnevnik', 'Add to service log')
+                    : tr('Dodaj zadnji servis', 'Add last service')),
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => NewRecordScreen(vehicleId: vehicle.id, initialTaskId: task.id),
                 )),

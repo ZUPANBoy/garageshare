@@ -11,6 +11,10 @@ Map<String, dynamic> _en(Map<String, dynamic> m) => (m['en'] as Map?)?.cast<Stri
 
 List<String>? _stringsOrNull(dynamic v) => v == null ? null : _strings(v);
 
+/// `kind` in Firestore: `small` (default), `big` (major job) or `upgrade` (comfort and looks DIY,
+/// e.g. speakers or a head unit: no interval, so no due state and no reminders).
+enum TaskKind { small, big, upgrade }
+
 class ServiceTask {
   const ServiceTask({
     required this.id,
@@ -22,7 +26,7 @@ class ServiceTask {
     this._tools = const [],
     this.compatible = const [],
     this.partNumbers = const [],
-    this.big = false,
+    this.kind = TaskKind.small,
     this.engines = const [],
     this.nameEn,
     this.descriptionEn,
@@ -50,8 +54,9 @@ class ServiceTask {
   final List<String> compatible;
   final List<String> partNumbers;
 
-  /// `kind: "big"` in Firestore: a major job (timing belt, clutch), shown in its own section.
-  final bool big;
+  final TaskKind kind;
+  bool get big => kind == TaskKind.big;
+  bool get upgrade => kind == TaskKind.upgrade;
 
   /// Engines the task applies to (name prefixes, e.g. "1.9 TDI"); empty = every engine.
   final List<String> engines;
@@ -66,7 +71,7 @@ class ServiceTask {
     tools: _strings(m['tools']),
     compatible: _strings(m['compatible']),
     partNumbers: _strings(m['partNumbers']),
-    big: m['kind'] == 'big',
+    kind: TaskKind.values.firstWhere((k) => k.name == m['kind'], orElse: () => TaskKind.small),
     engines: _strings(m['engines']),
     nameEn: _en(m)['name'] as String?,
     descriptionEn: _en(m)['description'] as String?,

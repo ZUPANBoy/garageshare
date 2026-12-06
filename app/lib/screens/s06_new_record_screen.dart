@@ -100,7 +100,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     final garage = context.watch<GarageViewModel>();
     final catalog = context.watch<CatalogViewModel>();
     final vehicle = garage.vehicleById(widget.vehicleId);
-    final tasks = catalog.tasksFor(vehicle);
+    final tasks = [...catalog.tasksFor(vehicle), ...catalog.upgradesFor(vehicle)];
     final taskIds = tasks.map((t) => t.id).toSet();
     const gap = SizedBox(height: 16);
     return Scaffold(

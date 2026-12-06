@@ -33,7 +33,8 @@ class TasksScreen extends StatelessWidget {
       final small = [for (final t in items) if (!t.task.big) t];
       final big = [for (final t in items) if (t.task.big) t];
       final needsEngine = catalog.hasEngineTasks(vehicle);
-      body = items.isEmpty
+      final upgrades = catalog.upgradesFor(vehicle);
+      body = items.isEmpty && upgrades.isEmpty
           ? MessageView(icon: Icons.build_outlined, message: tr('Za to vozilo ni opravil v katalogu', 'No tasks in the catalog for this vehicle'))
           : ListView(
               children: [
@@ -52,6 +53,20 @@ class TasksScreen extends StatelessWidget {
                       trailing: const Icon(Icons.edit_outlined),
                       onTap: () => Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => NewVehicleScreen(vehicle: vehicle),
+                      )),
+                    ),
+                  ),
+                if (upgrades.isNotEmpty) _SectionTitle(tr('Udobje in videz', 'Comfort & looks')),
+                for (final u in upgrades)
+                  Card(
+                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    child: ListTile(
+                      leading: const Icon(Icons.auto_awesome_outlined),
+                      title: Text(u.name),
+                      subtitle: Text(u.description, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => TaskDetailScreen(taskId: u.id),
                       )),
                     ),
                   ),

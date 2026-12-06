@@ -88,7 +88,7 @@ void main() {
     await goToTab(tester, 'Opravila');
     expect(find.text('Menjava zobatega jermena'), findsNothing);
     await tester.scrollUntilVisible(find.text('Vnesite motor vozila'), 300, scrollable: visibleList);
-    await tester.drag(visibleList, const Offset(0, -300)); // fully above the navigation bar
+    await tester.ensureVisible(find.text('Vnesite motor vozila')); // fully above the navigation bar
     await settle(tester);
     await tester.tap(find.text('Vnesite motor vozila'));
     await settle(tester);

@@ -420,6 +420,295 @@
         "name": "Clutch kit with dual-mass flywheel",
         "category": "Drivetrain"
       }
+    },
+    {
+      "id": "p-zvocniki-ad",
+      "partNumber": "SPK-165",
+      "name": "Koaksialni zvočniki 16,5 cm (par)",
+      "sku": "AD-SPK-165",
+      "category": "Zvok",
+      "priceEur": 59.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coaxial speakers 16.5 cm (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-zvocniki-mp",
+      "partNumber": "SPK-165",
+      "name": "Koaksialni zvočniki 16,5 cm (par)",
+      "sku": "MP-SPK-165",
+      "category": "Zvok",
+      "priceEur": 54.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coaxial speakers 16.5 cm (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-adapter-zvocniki-g4",
+      "partNumber": "SPK-RING-G4",
+      "name": "Adapterji za zvočnike, VW Golf IV (par)",
+      "sku": "AD-SPK-RING-G4",
+      "category": "Zvok",
+      "priceEur": 12.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Speaker adapter rings, VW Golf IV (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-radio-ad",
+      "partNumber": "HU-CP-1DIN",
+      "name": "Avtoradio 1-DIN z Apple CarPlay in Android Auto",
+      "sku": "AD-HU-CP-1DIN",
+      "category": "Zvok",
+      "priceEur": 189,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "1-DIN head unit with Apple CarPlay and Android Auto",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-radio-mp",
+      "partNumber": "HU-CP-1DIN",
+      "name": "Avtoradio 1-DIN z Apple CarPlay in Android Auto",
+      "sku": "MP-HU-CP-1DIN",
+      "category": "Zvok",
+      "priceEur": 179,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "1-DIN head unit with Apple CarPlay and Android Auto",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-iso-adapter",
+      "partNumber": "ISO-ADAPT",
+      "name": "ISO adapter za radio",
+      "sku": "AD-ISO-ADAPT",
+      "category": "Zvok",
+      "priceEur": 9.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "ISO radio harness adapter",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-okvir-radio-g4",
+      "partNumber": "FRAME-G4",
+      "name": "Vgradni okvir za radio, VW Golf IV",
+      "sku": "MP-FRAME-G4",
+      "category": "Zvok",
+      "priceEur": 24.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Radio fitting frame, VW Golf IV",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-prevleke-ad",
+      "partNumber": "SC-UNI",
+      "name": "Prevleke sedežev, univerzalne, primerne za stranske zračne blazine (komplet)",
+      "sku": "AD-SC-UNI",
+      "category": "Notranjost",
+      "priceEur": 69.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Seat covers, universal, side-airbag compatible (set)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-prevleke-mp",
+      "partNumber": "SC-UNI",
+      "name": "Prevleke sedežev, univerzalne, primerne za stranske zračne blazine (komplet)",
+      "sku": "MP-SC-UNI",
+      "category": "Notranjost",
+      "priceEur": 64.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Seat covers, universal, side-airbag compatible (set)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-gretje-sedezev",
+      "partNumber": "SH-PAD",
+      "name": "Grelne blazine za sedeže s stikalom (par)",
+      "sku": "MP-SH-PAD",
+      "category": "Notranjost",
+      "priceEur": 79,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Seat heating pads with switch (pair)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-led-ad",
+      "partNumber": "LED-INT",
+      "name": "LED komplet notranje osvetlitve",
+      "sku": "AD-LED-INT",
+      "category": "Osvetlitev",
+      "priceEur": 19.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "LED interior light kit",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-led-mp",
+      "partNumber": "LED-INT",
+      "name": "LED komplet notranje osvetlitve",
+      "sku": "MP-LED-INT",
+      "category": "Osvetlitev",
+      "priceEur": 17.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "LED interior light kit",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-avtokamera",
+      "partNumber": "DC-FHD",
+      "name": "Avtokamera Full HD",
+      "sku": "AD-DC-FHD",
+      "category": "Elektronika",
+      "priceEur": 89,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Full HD dashcam",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-trajni-priklop-ad",
+      "partNumber": "HW-KIT",
+      "name": "Komplet za trajni priklop kamere (adapter varovalke)",
+      "sku": "AD-HW-KIT",
+      "category": "Elektronika",
+      "priceEur": 19.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Dashcam hardwire kit (fuse tap)",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-trajni-priklop-mp",
+      "partNumber": "HW-KIT",
+      "name": "Komplet za trajni priklop kamere (adapter varovalke)",
+      "sku": "MP-HW-KIT",
+      "category": "Elektronika",
+      "priceEur": 16.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Dashcam hardwire kit (fuse tap)",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-parkirni-mp",
+      "partNumber": "PS-4",
+      "name": "Parkirni senzorji, komplet 4 senzorjev z zvočnim opozorilom",
+      "sku": "MP-PS-4",
+      "category": "Elektronika",
+      "priceEur": 49.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Parking sensors, 4-sensor kit with buzzer",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-parkirni-ad",
+      "partNumber": "PS-4",
+      "name": "Parkirni senzorji, komplet 4 senzorjev z zvočnim opozorilom",
+      "sku": "AD-PS-4",
+      "category": "Elektronika",
+      "priceEur": 54.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Parking sensors, 4-sensor kit with buzzer",
+        "category": "Electronics"
+      }
     }
   ],
   "tasks": [
@@ -822,6 +1111,255 @@
           "Gearbox jack",
           "Clutch alignment tool",
           "Torque wrench"
+        ]
+      }
+    },
+    {
+      "id": "t-zvocniki",
+      "name": "Menjava zvočnikov",
+      "description": "Boljši zvok z novimi zvočniki v vratih. Preverite premer (najpogosteje 16,5 cm).",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Odklopite akumulator.",
+        "Snemite obrobo vrat (vijaki in sponke, previdno z orodjem za obrobe).",
+        "Odvijte star zvočnik in odklopite konektor.",
+        "Po potrebi namestite adapter, priklopite nov zvočnik (pazite na + in −) in ga privijte.",
+        "Preizkusite zvok in namestite obrobo nazaj."
+      ],
+      "tools": [
+        "Komplet orodja za obrobe",
+        "Izvijači",
+        "Torx ključi"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "SPK-165",
+        "SPK-RING-G4"
+      ],
+      "kind": "upgrade",
+      "en": {
+        "name": "Speaker upgrade",
+        "description": "Better sound with new door speakers. Check the size (most often 16.5 cm).",
+        "steps": [
+          "Disconnect the battery.",
+          "Remove the door card (screws and clips, carefully with a trim tool).",
+          "Unscrew the old speaker and unplug it.",
+          "Fit an adapter ring if needed, connect the new speaker (mind + and −) and screw it in.",
+          "Test the sound and refit the door card."
+        ],
+        "tools": [
+          "Trim removal tool set",
+          "Screwdrivers",
+          "Torx keys"
+        ]
+      }
+    },
+    {
+      "id": "t-radio",
+      "name": "Vgradnja radia z Apple CarPlay / Android Auto",
+      "description": "Sodoben radio s telefonsko povezavo namesto tovarniškega.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Odklopite akumulator.",
+        "Z izvlečnimi ključi ali orodjem za obrobe odstranite star radio.",
+        "Priklopite ISO adapter na kabelski snop vozila in nov radio.",
+        "Namestite vgradni okvir, priklopite anteno in mikrofon ter radio vstavite.",
+        "Priklopite akumulator, nastavite radio in preizkusite CarPlay ali Android Auto."
+      ],
+      "tools": [
+        "Izvlečni ključi za radio",
+        "Komplet orodja za obrobe",
+        "Izvijači"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "HU-CP-1DIN",
+        "ISO-ADAPT",
+        "FRAME-G4"
+      ],
+      "kind": "upgrade",
+      "en": {
+        "name": "Head unit with Apple CarPlay / Android Auto",
+        "description": "A modern head unit with phone connection instead of the factory radio.",
+        "steps": [
+          "Disconnect the battery.",
+          "Remove the old radio with release keys or a trim tool.",
+          "Connect the ISO adapter to the vehicle harness and to the new unit.",
+          "Fit the frame, connect the antenna and microphone and slide the unit in.",
+          "Reconnect the battery, set up the unit and test CarPlay or Android Auto."
+        ],
+        "tools": [
+          "Radio release keys",
+          "Trim removal tool set",
+          "Screwdrivers"
+        ]
+      }
+    },
+    {
+      "id": "t-sedezi",
+      "name": "Prevleke in gretje sedežev",
+      "description": "Zaščita in nov videz sedežev ter gretje. Pri sedežih s stranskimi zračnimi blazinami uporabite samo prevleke, primerne zanje.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Pomaknite sedež naprej in snemite naslon za glavo.",
+        "Nataknite prevleko na naslon in sedalo ter jo pritrdite s kavlji pod sedežem.",
+        "Za gretje odklopite akumulator, grelno blazino položite pod prevleko in kable speljite pod sedežem.",
+        "Priklopite stikalo prek varovalke (ne na kable zračnih blazin, rumeni konektorji) in preizkusite."
+      ],
+      "tools": [
+        "Izvijači",
+        "Kabelske vezice",
+        "Adapter varovalke"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "SC-UNI",
+        "SH-PAD"
+      ],
+      "kind": "upgrade",
+      "en": {
+        "name": "Seat covers and seat heating",
+        "description": "Protection and a new look for the seats, plus heating. With side airbags in the seats use only covers made for them.",
+        "steps": [
+          "Slide the seat forward and remove the headrest.",
+          "Pull the cover over the backrest and cushion and fix it with the hooks under the seat.",
+          "For heating, disconnect the battery, lay the heating pad under the cover and route the cables under the seat.",
+          "Connect the switch through a fuse (never to airbag wiring, yellow connectors) and test it."
+        ],
+        "tools": [
+          "Screwdrivers",
+          "Cable ties",
+          "Fuse tap"
+        ]
+      }
+    },
+    {
+      "id": "t-led",
+      "name": "LED notranja osvetlitev",
+      "description": "Svetlejša in varčnejša notranja luč, prtljažnik in osvetlitev registrske tablice.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Z orodjem za obrobe previdno snemite pokrov luči.",
+        "Odstranite staro žarnico.",
+        "Vstavite LED žarnico; če ne sveti, jo obrnite (polariteta).",
+        "Namestite pokrov nazaj."
+      ],
+      "tools": [
+        "Komplet orodja za obrobe"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "LED-INT"
+      ],
+      "kind": "upgrade",
+      "en": {
+        "name": "LED interior lights",
+        "description": "Brighter and more efficient interior, boot and number plate lights.",
+        "steps": [
+          "Carefully remove the light cover with a trim tool.",
+          "Take out the old bulb.",
+          "Insert the LED bulb; if it does not light up, turn it round (polarity).",
+          "Refit the cover."
+        ],
+        "tools": [
+          "Trim removal tool set"
+        ]
+      }
+    },
+    {
+      "id": "t-kamera",
+      "name": "Vgradnja avtokamere s trajnim priklopom",
+      "description": "Kamera snema samodejno ob vžigu, kabel je skrit pod obrobami.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Kamero pritrdite za notranjim ogledalom.",
+        "Kabel speljite pod obrobo stropa in A-stebrička (mimo zračne blazine, ne čez njo).",
+        "V varovalčni omarici poiščite varovalko, ki ima tok samo ob vžigu, in vstavite adapter varovalke.",
+        "Ozemljitev privijte na kovinski vijak karoserije in preizkusite delovanje."
+      ],
+      "tools": [
+        "Komplet orodja za obrobe",
+        "Tester napetosti",
+        "Kabelske vezice"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "DC-FHD",
+        "HW-KIT"
+      ],
+      "kind": "upgrade",
+      "en": {
+        "name": "Hard-wired dashcam",
+        "description": "The camera records automatically with the ignition, the cable is hidden behind the trim.",
+        "steps": [
+          "Mount the camera behind the rear-view mirror.",
+          "Route the cable under the headliner and the A-pillar trim (around the airbag, not across it).",
+          "In the fuse box find a fuse that is live only with the ignition on and fit the fuse tap.",
+          "Bolt the ground to a metal body bolt and test it."
+        ],
+        "tools": [
+          "Trim removal tool set",
+          "Voltage tester",
+          "Cable ties"
+        ]
+      }
+    },
+    {
+      "id": "t-parkirni-senzorji",
+      "name": "Vgradnja parkirnih senzorjev",
+      "description": "Zvočno opozorilo pri vzvratnem parkiranju.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Snemite zadnji odbijač ali delajte od spodaj, če je dostop dober.",
+        "Označite enakomerne razdalje in izvrtajte luknje s priloženo kronsko žago.",
+        "Vstavite senzorje, kable speljite v prtljažnik do krmilne enote.",
+        "Krmilno enoto priklopite na napajanje vzvratne luči in ozemljitev, piskač namestite v potniški prostor.",
+        "Preizkusite z vzvratno prestavo."
+      ],
+      "tools": [
+        "Vrtalnik",
+        "Kronska žaga (priložena)",
+        "Tester napetosti",
+        "Kabelske vezice"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "PS-4"
+      ],
+      "kind": "upgrade",
+      "en": {
+        "name": "Parking sensors",
+        "description": "Audible warning when reversing into a space.",
+        "steps": [
+          "Remove the rear bumper or work from below if access is good.",
+          "Mark even spacing and drill the holes with the supplied hole saw.",
+          "Fit the sensors and route the cables into the boot to the control unit.",
+          "Connect the control unit to the reversing light feed and ground, mount the buzzer inside the cabin.",
+          "Test with reverse gear engaged."
+        ],
+        "tools": [
+          "Drill",
+          "Hole saw (supplied)",
+          "Voltage tester",
+          "Cable ties"
         ]
       }
     }

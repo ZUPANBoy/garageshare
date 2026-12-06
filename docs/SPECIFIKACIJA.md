@@ -46,7 +46,7 @@ Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, p
 | US-01 | Kot uporabnik se želim registrirati in prijaviti z e-naslovom, da so moji podatki shranjeni in dostopni na vsaki napravi. | Must |
 | US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno) z izbiro znamke, modela in motorja s seznama ter ga pozneje urediti, da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
 | US-03 | Kot uporabnik želim v dnevnik zapisati opravljen servis, tudi pretekli (datum, kilometri, strošek), da imam pregled nad vzdrževanjem. | Must |
-| US-04 | Kot uporabnik želim za opravilo videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
+| US-04 | Kot uporabnik želim za opravilo (servis ali projekt za udobje in videz, npr. zvočniki, radio, sedeži) videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
 | US-05 | Kot uporabnik želim dele dati v košarico in oddati naročilo za izbrano vozilo, da mi jih ni treba iskati po več trgovinah. | Must |
 | US-06 | Kot uporabnik želim rezervirati termin v skupnostni delavnici, da imam za zahtevnejše delo dvigalo in orodje. | Should |
 | US-07 | Kot uporabnik želim, da mi aplikacija na podlagi zadnjih servisov predlaga, kaj naj zamenjam naslednje, da se odločim, kaj je nujno. | Must |
@@ -168,6 +168,17 @@ Scenario: ni združljivih delov
   When uporabnik odpre opravilo
   Then izpiše se »Za vaše vozilo ni združljivih delov«
   And gumb »V košarico« ni prikazan
+```
+
+Projekti za udobje in videz (`kind: upgrade`) nimajo intervala, zato nimajo stanja (Zamuda, Kmalu ...), niso med priporočili na »Domov« in ne sprožijo opomnikov. V S-07 so v razdelku »Udobje in videz«, v S-08 pa namesto »Dodaj zadnji servis« piše »Zapiši v servisni dnevnik« (strošek se tako šteje v vloženi denar).
+
+```gherkin
+Scenario: projekt za udobje in videz
+  Given ima uporabnik v garaži »VW Golf IV«
+  When odpre »Opravila« in v razdelku »Udobje in videz« tapne »Menjava zvočnikov«
+  Then vidi korake, orodje in dele, med njimi »Adapterji za zvočnike, VW Golf IV (par)«
+  And ne vidi stanja opravila
+  And na »Domov« projekt ni med priporočili
 ```
 
 #### US-05 Košarica in naročilo
@@ -417,7 +428,7 @@ flowchart TD
 | S-04 | Novo vozilo / Uredi vozilo | znamka, model in motor (neobvezno) s seznamom predlogov, ki se oži med tipkanjem (model z leti izdelave, motor s kW, KM in gorivom), letnik z opozorilom, km, nakupna cena (neobvezno), »Shrani« | US-02 |
 | S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški | US-03 |
 | S-06 | Nov zapis | opravilo, datum (tudi pretekli), km, strošek, opomba, »Shrani« | US-03 |
-| S-07 | Opravila | razdelka »Mali servis« in »Veliki servis«, v vsakem opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog; brez motorja poziv »Vnesite motor vozila« | US-07 |
+| S-07 | Opravila | razdelki »Mali servis«, »Veliki servis« in »Udobje in videz« (projekti brez intervala: zvočniki, radio, prevleke in gretje sedežev, LED osvetlitev, avtokamera, parkirni senzorji); v prvih dveh opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog; brez motorja poziv »Vnesite motor vozila« | US-07 |
 | S-08 | Podrobnosti opravila | koraki, orodje, deli s ponudbami, »V košarico«, »Dodaj zadnji servis« | US-04, US-05, US-07 |
 | S-09 | Košarica | artikli, količine, skupaj z DDV, izbira vozila, »Naprej« | US-05 |
 | S-10 | Potrditev naročila | naslov dostave, povzetek, »Oddaj naročilo« | US-05 |
@@ -573,7 +584,7 @@ Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mj
 |---|---|---|
 | `users/{uid}/vehicles/{vehicleId}` | vozila uporabnika (garaža) | lastnik |
 | `users/{uid}/vehicles/{vehicleId}/services/{serviceId}` | servisni zapisi | lastnik |
-| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible`, `kind` (`small` mali servis, `big` veliki servis), `engines` (neobvezno) | skrbnik |
+| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible`, `kind` (`small` mali servis, `big` veliki servis, `upgrade` projekt za udobje in videz brez intervala), `engines` (neobvezno) | skrbnik |
 | `parts/{partId}` | ponudbe delov: `partNumber`, cena z DDV, dobavitelj, `compatible`, zaloga | skrbnik |
 | `suppliers/{supplierId}` | dobavitelji, dobavni rok | skrbnik |
 | `workshops/{workshopId}` | delavnice, odpiralni čas, dolžina termina | skrbnik |
@@ -826,7 +837,7 @@ stateDiagram-v2
 | US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji: `login_screen_test`, `must_stories_test` | 🟡 |
 | US-02 | Must | S-03, S-04 | `vehicles`, katalog vozil | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `vehicle_catalog_test`, `validation_test` | 🟡 |
 | US-03 | Must | S-05, S-06 | `services` | 4 scenariji: `must_stories_test`, `validation_test` (offline: ročni test NFR-02) | 🟡 |
-| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija: `must_stories_test` | 🟡 |
+| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 3 scenariji: `must_stories_test`, `upgrades_test` | 🟡 |
 | US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
 | US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `service_due_test`, `vehicle_catalog_test` | 🟡 |
