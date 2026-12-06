@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "667511226727",
+    "project_id": "garageshare-c7a9d",
+    "storage_bucket": "garageshare-c7a9d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667511226727:android:862126b915fc6ffdd8afc2",
+        "android_client_info": {
+          "package_name": "com.example.garageshare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjoa6oRUzpZMpC8xVyoIkbOFZNnM3_Rzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
