@@ -1,0 +1,172 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../logic/investment.dart';
+import '../logic/service_due.dart';
+import '../models/catalog.dart';
+import '../models/order.dart';
+import '../models/service_record.dart';
+import '../models/vehicle.dart';
+import '../repositories/garage_repository.dart';
+import '../repositories/local_repository.dart';
+import '../repositories/order_repository.dart';
+import 'write_result.dart';
+
+class TaskDue {
+  const TaskDue(this.task, this.due, this.lastRecord);
+  final ServiceTask task;
+  final DueResult due;
+  final ServiceRecord? lastRecord;
+}
+
+/// Vehicles, the selected vehicle, service records and orders of the signed-in user.
+class GarageViewModel extends ChangeNotifier {
+  GarageViewModel(this._garage, this._orders, this._local, {DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now {
+    _init();
+  }
+
+  final GarageRepository _garage;
+  final OrderRepository _orders;
+  final LocalRepository _local;
+  final DateTime Function() _clock;
+
+  StreamSubscription<List<Vehicle>>? _vehiclesSub;
+  StreamSubscription<List<PartOrder>>? _ordersSub;
+  final Map<String, StreamSubscription<List<ServiceRecord>>> _serviceSubs = {};
+
+  List<Vehicle> vehicles = const [];
+  bool loading = true;
+  String? error;
+  String? _selectedId;
+
+  final Map<String, List<ServiceRecord>> _services = {};
+  List<PartOrder> orders = const [];
+  bool ordersLoading = true;
+  String? ordersError;
+
+  Vehicle? get selectedVehicle {
+    if (vehicles.isEmpty) return null;
+    return vehicles.firstWhere((v) => v.id == _selectedId, orElse: () => vehicles.first);
+  }
+
+  Vehicle? vehicleById(String id) {
+    for (final v in vehicles) {
+      if (v.id == id) return v;
+    }
+    return null;
+  }
+
+  List<ServiceRecord> servicesOf(String vehicleId) => _services[vehicleId] ?? const [];
+  bool servicesLoaded(String vehicleId) => _services.containsKey(vehicleId);
+
+  Future<void> _init() async {
+    _selectedId = await _local.loadSelectedVehicleId();
+    _vehiclesSub = _garage.watchVehicles().listen(_onVehicles, onError: (_) {
+      loading = false;
+      error = 'Vozil ni bilo mogoče naložiti';
+      notifyListeners();
+    });
+    _ordersSub = _orders.watchOrders().listen(
+      (list) {
+        orders = list;
+        ordersLoading = false;
+        ordersError = null;
+        notifyListeners();
+      },
+      onError: (_) {
+        ordersLoading = false;
+        ordersError = 'Naročil ni bilo mogoče naložiti';
+        notifyListeners();
+      },
+    );
+  }
+
+  void _onVehicles(List<Vehicle> list) {
+    vehicles = list;
+    loading = false;
+    error = null;
+    final ids = list.map((v) => v.id).toSet();
+    for (final id in ids) {
+      _serviceSubs[id] ??= _garage.watchServices(id).listen((records) {
+        _services[id] = records;
+        notifyListeners();
+      }, onError: (_) {});
+    }
+    for (final id in _serviceSubs.keys.toList()) {
+      if (!ids.contains(id)) {
+        _serviceSubs.remove(id)?.cancel();
+        _services.remove(id);
+      }
+    }
+    notifyListeners();
+  }
+
+  Future<void> selectVehicle(String id) async {
+    _selectedId = id;
+    notifyListeners();
+    await _local.saveSelectedVehicleId(id);
+  }
+
+  Future<WriteResult> addVehicle(Vehicle v) async {
+    final r = _garage.addVehicle(v);
+    if (_selectedId == null || vehicleById(_selectedId!) == null) {
+      await selectVehicle(r.id);
+    }
+    return awaitWrite(r.done);
+  }
+
+  Future<WriteResult> addService(Vehicle v, ServiceRecord record) =>
+      awaitWrite(_garage.addService(v, record));
+
+  // A4
+  double investedIn(Vehicle v) => computeInvested(
+    purchasePriceEur: v.purchasePriceEur,
+    serviceCosts: servicesOf(v.id).map((s) => s.costEur),
+    orders: orders.where((o) => o.vehicleId == v.id).map((o) => (o.totalEur, o.status)),
+  );
+
+  double serviceCostsOf(Vehicle v) =>
+      servicesOf(v.id).fold(0.0, (sum, s) => sum + (s.costEur ?? 0));
+
+  double ordersTotalOf(Vehicle v) => orders
+      .where((o) => o.vehicleId == v.id && o.status != 'cancelled')
+      .fold(0.0, (sum, o) => sum + o.totalEur);
+
+  GarageTotals garageTotals(double? Function(Vehicle) valueOf) =>
+      computeGarageTotals(vehicles.map((v) => (investedIn(v), valueOf(v))));
+
+  // A1: compatible tasks of the vehicle, most urgent first, tasks without records last.
+  List<TaskDue> dueTasks(Vehicle v, List<ServiceTask> compatibleTasks) {
+    final records = servicesOf(v.id);
+    final today = _clock();
+    final items = compatibleTasks.map((t) {
+      ServiceRecord? last;
+      for (final r in records) {
+        if (r.taskId != t.id) continue;
+        if (last == null || r.date.isAfter(last.date)) last = r;
+      }
+      final due = computeDue(
+        lastDate: last?.date,
+        lastKm: last?.odometerKm,
+        intervalKm: t.intervalKm,
+        intervalMonths: t.intervalMonths,
+        currentKm: v.odometerKm,
+        today: today,
+      );
+      return TaskDue(t, due, last);
+    });
+    return sortByUrgency(items, (i) => i.due);
+  }
+
+  @override
+  void dispose() {
+    _vehiclesSub?.cancel();
+    _ordersSub?.cancel();
+    for (final s in _serviceSubs.values) {
+      s.cancel();
+    }
+    super.dispose();
+  }
+}

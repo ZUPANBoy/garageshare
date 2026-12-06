@@ -11,15 +11,15 @@ Specifikacija: [docs/SPECIFIKACIJA.md](docs/SPECIFIKACIJA.md)
 
 | Zgodba | Opis | MoSCoW | Stanje |
 |---|---|---|---|
-| US-01 | Prijava in registracija | Must | ⬜ |
-| US-02 | Dodajanje vozila v garažo | Must | ⬜ |
-| US-03 | Servisni dnevnik (tudi pretekli servisi) | Must | ⬜ |
-| US-04 | Vodič po opravilu in seznam delov | Must | ⬜ |
-| US-05 | Košarica in naročilo delov | Must | ⬜ |
-| US-07 | Priporočilo, kaj zamenjati naslednje | Must | ⬜ |
-| US-08 | Iskanje delov in primerjava ponudb | Must | ⬜ |
-| US-09 | Ocena tržne vrednosti vozila | Must | ⬜ |
-| US-10 | Vloženi denar in vrednost garaže | Must | ⬜ |
+| US-01 | Prijava in registracija | Must | 🟡 |
+| US-02 | Dodajanje vozila v garažo | Must | 🟡 |
+| US-03 | Servisni dnevnik (tudi pretekli servisi) | Must | 🟡 |
+| US-04 | Vodič po opravilu in seznam delov | Must | 🟡 |
+| US-05 | Košarica in naročilo delov | Must | 🟡 |
+| US-07 | Priporočilo, kaj zamenjati naslednje | Must | 🟡 |
+| US-08 | Iskanje delov in primerjava ponudb | Must | 🟡 |
+| US-09 | Ocena tržne vrednosti vozila | Must | 🟡 |
+| US-10 | Vloženi denar in vrednost garaže | Must | 🟡 |
 | US-06 | Rezervacija delavnice | Should | ⬜ |
 | US-11 | Opomniki z obvestili | Should | ⬜ |
 | US-12 | Zgodovina naročil in rezervacij | Should | ⬜ |

@@ -1,0 +1,42 @@
+import 'package:flutter/foundation.dart';
+
+import '../repositories/auth_repository.dart';
+
+class AuthViewModel extends ChangeNotifier {
+  AuthViewModel(this._repo);
+  final AuthRepository _repo;
+
+  bool busy = false;
+  String? error;
+
+  Stream<String?> uidChanges() => _repo.uidChanges();
+  String? get email => _repo.currentEmail;
+
+  Future<void> signIn(String email, String password) => _run(() => _repo.signIn(email, password));
+
+  Future<void> register(String email, String password) =>
+      _run(() => _repo.register(email, password));
+
+  Future<void> signOut() => _repo.signOut();
+
+  void clearError() {
+    if (error == null) return;
+    error = null;
+    notifyListeners();
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    busy = true;
+    error = null;
+    notifyListeners();
+    try {
+      await action();
+    } on AuthFailure catch (e) {
+      error = e.message;
+    } catch (_) {
+      error = 'Prišlo je do napake. Poskusite znova.';
+    }
+    busy = false;
+    notifyListeners();
+  }
+}

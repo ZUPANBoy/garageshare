@@ -567,7 +567,7 @@ Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združlj
 | Polje | Tip | Obvezno | Omejitve |
 |---|---|---|---|
 | userId | string | da | enak `auth.uid` |
-| vehicleId | string | da | id vozila uporabnika |
+| vehicleId | string | da | id vozila uporabnika (pravila preverijo, da vozilo obstaja v `users/{uid}/vehicles`) |
 | items | array | da | vsaj 1 postavka (`partId`, `name`, `qty`, `unitPriceEur`) |
 | totalEur | double | da | vsota `qty * unitPriceEur` |
 | vatEur | double | da | glej A3 |
@@ -768,16 +768,16 @@ stateDiagram-v2
 
 | Zgodba | MoSCoW | Zasloni | Podatki, algoritmi | Testi | Stanje |
 |---|---|---|---|---|---|
-| US-01 | Must | S-01, S-02 | Firebase Auth | 3 scenariji | ⬜ |
-| US-02 | Must | S-03, S-04 | `vehicles` | 2 scenarija | ⬜ |
-| US-03 | Must | S-05, S-06 | `services` | 4 scenariji | ⬜ |
-| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija | ⬜ |
-| US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji | ⬜ |
+| US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji (widget test `login_screen_test`) | 🟡 |
+| US-02 | Must | S-03, S-04 | `vehicles` | 2 scenarija | 🟡 |
+| US-03 | Must | S-05, S-06 | `services` | 4 scenariji | 🟡 |
+| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija | 🟡 |
+| US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji | 🟡 |
 | US-06 | Should | S-11, S-12, S-14 | `bookings`, A2 | 3 scenariji | ⬜ |
-| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 4 scenariji | ⬜ |
-| US-08 | Must | S-16 | `parts`, A6 | 4 scenariji | ⬜ |
-| US-09 | Must | S-02, S-17 | `marketListings`, A5 | 3 scenariji | ⬜ |
-| US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji | ⬜ |
+| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 4 scenariji (unit test `service_due_test`) | 🟡 |
+| US-08 | Must | S-16 | `parts`, A6 | 4 scenariji (unit test `part_search_test`) | 🟡 |
+| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji (unit test `valuation_test`) | 🟡 |
+| US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji (unit test `money_test`) | 🟡 |
 | US-11 | Should | S-15 | A1 | 1 scenarij | ⬜ |
 | US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij | ⬜ |
 

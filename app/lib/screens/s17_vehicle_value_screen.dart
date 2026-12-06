@@ -1,0 +1,106 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../logic/valuation.dart';
+import '../viewmodels/catalog_view_model.dart';
+import '../viewmodels/garage_view_model.dart';
+import '../widgets/format.dart';
+import '../widgets/states.dart';
+
+/// S-17 Vrednost vozila: estimate (A5) with range, listing count and data month, and the money
+/// invested (A4) with a breakdown (US-09, US-10). Recomputed on every build, so new km count.
+class VehicleValueScreen extends StatelessWidget {
+  const VehicleValueScreen({super.key, required this.vehicleId});
+  final String vehicleId;
+
+  @override
+  Widget build(BuildContext context) {
+    final garage = context.watch<GarageViewModel>();
+    final catalog = context.watch<CatalogViewModel>();
+    final v = garage.vehicleById(vehicleId);
+    if (v == null) {
+      return Scaffold(appBar: AppBar(), body: const ErrorView(message: 'Vozilo ne obstaja'));
+    }
+    final valuation = catalog.loaded ? catalog.valuationFor(v) : null;
+    final invested = garage.investedIn(v);
+    final text = Theme.of(context).textTheme;
+
+    Widget row(String label, double value, {bool bold = false}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: bold ? text.titleMedium : null),
+          Text(eur(value), style: bold ? text.titleMedium : null),
+        ],
+      ),
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Vrednost vozila')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('${v.label} (${v.year}), ${km(v.odometerKm)}', style: text.titleMedium),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: catalog.loading
+                  ? const LoadingView()
+                  : catalog.error != null
+                  ? Text(catalog.error!)
+                  : valuation == null
+                  ? const Text('Za to vozilo ni dovolj tržnih podatkov')
+                  : _ValuationBody(valuation),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('Vloženo', style: text.titleMedium),
+                  const SizedBox(height: 8),
+                  row('Nakupna cena', v.purchasePriceEur ?? 0),
+                  row('Servisi', garage.serviceCostsOf(v)),
+                  row('Naročeni deli', garage.ordersTotalOf(v)),
+                  const Divider(),
+                  row('Vloženo skupaj', invested, bold: true),
+                  if (valuation != null) row('Razlika (ocena − vloženo)', valuation.value - invested, bold: true),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ValuationBody extends StatelessWidget {
+  const _ValuationBody(this.v);
+  final Valuation v;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Ocena', style: text.labelLarge),
+        Text(eur(v.value), style: text.displaySmall),
+        const SizedBox(height: 4),
+        Text('Razpon: ${eur(v.low)} do ${eur(v.high)}'),
+        const SizedBox(height: 8),
+        Text(
+          'Na podlagi ${v.listingCount} oglasov, podatki za ${dataMonth(v.dataMonth)}. '
+          'Tržni oglasi so demo podatki.',
+          style: text.bodySmall,
+        ),
+      ],
+    );
+  }
+}
