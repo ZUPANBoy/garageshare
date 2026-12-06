@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'emulator_config.dart';
 import 'firebase_options.dart';
 import 'repositories/auth_repository.dart';
+import 'repositories/booking_repository.dart';
 import 'repositories/catalog_repository.dart';
 import 'repositories/garage_repository.dart';
 import 'repositories/local_repository.dart';
@@ -16,6 +17,7 @@ import 'screens/home_shell.dart';
 import 'screens/s01_login_screen.dart';
 import 'session.dart';
 import 'viewmodels/auth_view_model.dart';
+import 'viewmodels/booking_view_model.dart';
 import 'viewmodels/cart_view_model.dart';
 import 'viewmodels/catalog_view_model.dart';
 import 'viewmodels/garage_view_model.dart';
@@ -96,6 +98,7 @@ class AuthGate extends StatelessWidget {
                 LocalRepository(uid),
               ),
             ),
+            ChangeNotifierProvider(create: (_) => BookingViewModel(BookingRepository(uid, db))),
             ChangeNotifierProvider(
               create: (_) => CartViewModel(LocalRepository(uid), OrderRepository(uid, db)),
             ),

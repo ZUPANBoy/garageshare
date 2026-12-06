@@ -1,0 +1,150 @@
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseException;
+import 'package:flutter/foundation.dart';
+
+import '../logic/slot_id.dart';
+import '../models/booking.dart';
+import '../repositories/booking_repository.dart';
+
+enum SlotState { free, taken, mine, past }
+
+/// Workshops, live occupied slots and the user's bookings (US-06, US-12).
+class BookingViewModel extends ChangeNotifier {
+  BookingViewModel(this._repo, {DateTime Function()? clock}) : _clock = clock ?? DateTime.now {
+    _mineSub = _repo.watchMyBookings().listen(
+      (list) {
+        myBookings = list;
+        myLoading = false;
+        myError = null;
+        notifyListeners();
+      },
+      onError: (_) {
+        myLoading = false;
+        myError = 'Rezervacij ni bilo mogoče naložiti';
+        notifyListeners();
+      },
+    );
+  }
+
+  final BookingRepository _repo;
+  final DateTime Function() _clock;
+  StreamSubscription<List<Booking>>? _mineSub;
+  StreamSubscription<List<Booking>>? _workshopSub;
+
+  List<Workshop> workshops = const [];
+  bool workshopsLoading = false;
+  String? workshopsError;
+
+  List<Booking> myBookings = const [];
+  bool myLoading = true;
+  String? myError;
+
+  String? _watchedWorkshop;
+  Set<String> _takenIds = {};
+  Set<String> _myIds = {};
+  bool busy = false;
+
+  DateTime get now => _clock();
+
+  Workshop? workshopById(String id) {
+    for (final w in workshops) {
+      if (w.id == id) return w;
+    }
+    return null;
+  }
+
+  Future<void> loadWorkshops() async {
+    if (workshopsLoading || workshops.isNotEmpty) return;
+    // No notify here: this is called from initState, and the flag is read by the first build.
+    workshopsLoading = true;
+    workshopsError = null;
+    try {
+      workshops = await _repo.loadWorkshops();
+    } catch (_) {
+      workshopsError = 'Delavnic ni bilo mogoče naložiti';
+    }
+    workshopsLoading = false;
+    notifyListeners();
+  }
+
+  /// Starts listening to the occupied slots of a workshop.
+  void watchWorkshop(String workshopId) {
+    if (_watchedWorkshop == workshopId) return;
+    _watchedWorkshop = workshopId;
+    _workshopSub?.cancel();
+    _takenIds = {};
+    _workshopSub = _repo.watchWorkshopBookings(workshopId).listen((list) {
+      _takenIds = list.map((b) => b.id).toSet();
+      _myIds = list.where((b) => b.userId == _repo.uid).map((b) => b.id).toSet();
+      notifyListeners();
+    }, onError: (_) {});
+  }
+
+  /// Days with at least one slot in the next [days] days.
+  List<DateTime> openDays(Workshop w, {int days = 14}) {
+    final today = DateTime(now.year, now.month, now.day);
+    return [
+      for (var i = 0; i < days; i++)
+        if (w.hours.openDays.contains(today.add(Duration(days: i)).weekday)) today.add(Duration(days: i)),
+    ];
+  }
+
+  List<(DateTime, SlotState)> slots(Workshop w, DateTime day) => [
+    for (final t in slotsOfDay(day, w.hours))
+      (t, _stateOf(w, t)),
+  ];
+
+  SlotState _stateOf(Workshop w, DateTime t) {
+    final id = slotId(w.id, t);
+    if (_myIds.contains(id)) return SlotState.mine;
+    if (_takenIds.contains(id)) return SlotState.taken;
+    if (!isBookableSlot(t, w.hours, now: now)) return SlotState.past;
+    return SlotState.free;
+  }
+
+  /// Returns null on success, otherwise the message to show.
+  Future<String?> book(Workshop w, DateTime start) async {
+    if (!isBookableSlot(start, w.hours, now: now)) return 'Termina ni mogoče izbrati';
+    busy = true;
+    notifyListeners();
+    String? error;
+    try {
+      await _repo.book(w.id, start).timeout(const Duration(seconds: 10));
+    } on SlotTakenException {
+      error = 'Termin je medtem že zaseden';
+    } on TimeoutException {
+      error = 'Ni povezave z internetom';
+    } on FirebaseException catch (e) {
+      error = switch (e.code) {
+        'unavailable' => 'Ni povezave z internetom',
+        // The rules deny a create on an existing document (someone else was faster).
+        'permission-denied' || 'aborted' || 'already-exists' => 'Termin je medtem že zaseden',
+        _ => 'Rezervacija ni uspela. Poskusite znova.',
+      };
+    } catch (_) {
+      error = 'Rezervacija ni uspela. Poskusite znova.';
+    }
+    busy = false;
+    notifyListeners();
+    return error;
+  }
+
+  Future<String?> cancel(Booking b) async {
+    try {
+      await _repo.cancel(b.id).timeout(const Duration(seconds: 3));
+    } on TimeoutException {
+      // Deleted locally, syncs when online.
+    } catch (_) {
+      return 'Preklic ni uspel. Poskusite znova.';
+    }
+    return null;
+  }
+
+  @override
+  void dispose() {
+    _mineSub?.cancel();
+    _workshopSub?.cancel();
+    super.dispose();
+  }
+}

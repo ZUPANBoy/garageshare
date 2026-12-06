@@ -2,12 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/auth_view_model.dart';
+import 's11_workshops_screen.dart';
 import 's13_my_orders_screen.dart';
+import 's14_my_bookings_screen.dart';
 
-/// S-15 Več: links (orders), profile and sign-out (US-01).
-/// Workshops, bookings and reminders (US-06, US-11) are Should stories and are added later.
+/// S-15 Več: workshops, orders, bookings, profile and sign-out (US-01, US-06, US-12).
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
+
+  void _open(BuildContext context, Widget screen) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +27,22 @@ class MoreScreen extends StatelessWidget {
           ),
           const Divider(),
           ListTile(
+            leading: const Icon(Icons.home_repair_service_outlined),
+            title: const Text('Delavnice'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _open(context, const WorkshopsScreen()),
+          ),
+          ListTile(
             leading: const Icon(Icons.receipt_long_outlined),
             title: const Text('Moja naročila'),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const MyOrdersScreen())),
+            onTap: () => _open(context, const MyOrdersScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.event_outlined),
+            title: const Text('Moje rezervacije'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _open(context, const MyBookingsScreen()),
           ),
           const Divider(),
           ListTile(
