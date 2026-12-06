@@ -1,5 +1,6 @@
-// Loads seed/katalog.json (tasks, parts, suppliers, workshops, demo marketListings) and
-// seed/market_listings.json (estimated marketListings from generate_listings.mjs) into Firestore.
+// Loads seed/katalog.json (tasks, parts, suppliers, workshops) and seed/market_listings.json
+// (estimated marketListings from generate_listings.mjs) into Firestore. The demo listings in
+// katalog.json are only test data; they are removed from Firestore if present.
 //
 // Run:
 //   1. Firebase console > Project settings > Service accounts > Generate new private key.
@@ -32,7 +33,9 @@ if (!emulator && !process.env.GOOGLE_APPLICATION_CREDENTIALS) {
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = JSON.parse(await readFile(join(here, '..', 'seed', 'katalog.json'), 'utf8'));
 const estimated = JSON.parse(await readFile(join(here, '..', 'seed', 'market_listings.json'), 'utf8'));
-catalog.marketListings = [...(catalog.marketListings ?? []), ...estimated.marketListings];
+// The demo listings in katalog.json are test data only (widget tests); Firestore gets the estimates.
+const demoListingIds = (catalog.marketListings ?? []).map((l) => l.id);
+catalog.marketListings = estimated.marketListings;
 
 initializeApp(emulator ? { projectId: 'demo-garageshare' } : { credential: applicationDefault() });
 const db = getFirestore();
@@ -50,4 +53,8 @@ for (const name of COLLECTIONS) {
   }
   console.log(`${name}: ${docs.length} documents`);
 }
+const removeDemo = db.batch();
+for (const id of demoListingIds) removeDemo.delete(db.collection('marketListings').doc(id));
+await removeDemo.commit();
+console.log(`removed ${demoListingIds.length} demo listings`);
 console.log('Done.');

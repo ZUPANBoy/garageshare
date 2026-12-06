@@ -72,4 +72,61 @@ void main() {
     expect(sameMakeModel(' vw ', 'golf  iv', 'VW', 'Golf IV'), isTrue);
     expect(sameMakeModel('VW', 'Golf V', 'VW', 'Golf IV'), isFalse);
   });
+
+  group('engine power (kW)', () {
+    ListingPoint withKw(int year, int km, int kw) => ListingPoint(
+      year: year,
+      odometerKm: km,
+      priceEur: 3200 + 190 * (year - 1998) - 7.5 * km / 1000 + 20 * (kw - 70),
+      listedOn: '2026-11',
+      kw: kw,
+    );
+    final listings = [
+      withKw(1998, 250000, 55),
+      withKw(1999, 180000, 66),
+      withKw(2000, 230000, 74),
+      withKw(2001, 160000, 55),
+      withKw(2002, 210000, 70),
+      withKw(2003, 140000, 66),
+      withKw(2004, 190000, 60),
+      withKw(2001, 220000, 74),
+      withKw(2001, 200000, 150),
+    ];
+
+    test('known kW: similar engines only, a weaker engine is valued lower', () {
+      final weak = estimateValue(year: 2001, odometerKm: 214000, listings: listings, kw: 60)!;
+      final strong = estimateValue(year: 2001, odometerKm: 214000, listings: listings, kw: 74)!;
+      expect(weak.value, closeTo(2165 - 20 * 10, 1));
+      expect(strong.value, closeTo(2165 + 20 * 4, 1));
+      expect(weak.sigma, closeTo(0, 1e-6));
+      expect(weak.listingCount, 8, reason: 'the 150 kW listing is not a similar engine');
+    });
+
+    test('too few similar engines or unknown kW: year and km on all listings', () {
+      final far = estimateValue(year: 2001, odometerKm: 214000, listings: listings, kw: 200)!;
+      final unknown = estimateValue(year: 2001, odometerKm: 214000, listings: listings)!;
+      expect(far.listingCount, 9);
+      expect(far.value, closeTo(unknown.value, 1e-9));
+    });
+
+    test('listings without kW: fit ignores the vehicle kW', () {
+      final plain = [
+        exact(1998, 250000),
+        exact(1999, 180000),
+        exact(2000, 230000),
+        exact(2001, 160000),
+        exact(2002, 210000),
+        exact(2003, 140000),
+        exact(2004, 190000),
+      ];
+      final v = estimateValue(year: 2001, odometerKm: 214000, listings: plain, kw: 55)!;
+      expect(v.value, closeTo(2165, 2165 * 0.01));
+    });
+
+    test('kW parsed from the engine label', () {
+      expect(kwFromEngine('1.4 16V 55 kW (75 hp)'), 55);
+      expect(kwFromEngine('1.9 TDI'), isNull);
+      expect(kwFromEngine(null), isNull);
+    });
+  });
 }

@@ -34,7 +34,20 @@ test('older generations are cheaper than newer ones of the same family', () => {
   const golf = (g) => median(listings.filter((l) => l.model === g).map((l) => l.priceEur));
   assert.ok(golf('Golf IV') < golf('Golf VI'));
   assert.ok(golf('Golf VI') < golf('Golf VIII'));
-  assert.ok(golf('Golf IV') > 1000 && golf('Golf IV') < 5000);
+  assert.ok(golf('Golf IV') > 1000 && golf('Golf IV') < 3000);
+});
+
+test('engine: every listing has an engine of its generation, stronger engines cost more', () => {
+  for (const l of listings) {
+    const g = catalog.makes.find((m) => m.name === l.make).models.find((x) => x.name === l.model);
+    assert.ok(g.engines.some((e) => e[0] === l.engine && e[2] === l.kw), `${l.id} ${l.engine}`);
+  }
+  // A 1999-2000 Golf IV 1.4 16V (55 kW, ~1.3k EUR real price) stays low; 1.9 TDI is worth more.
+  const old = listings.filter((l) => l.model === 'Golf IV' && l.year <= 2000);
+  const small = median(old.filter((l) => l.engine === '1.4 16V').map((l) => l.priceEur));
+  const tdi = median(old.filter((l) => l.engine.startsWith('1.9 TDI')).map((l) => l.priceEur));
+  assert.ok(small >= 700 && small <= 1600, `1.4 16V ${small}`);
+  assert.ok(tdi > small, `TDI ${tdi}`);
 });
 
 test('same month gives the same file, a later month lowers prices', () => {

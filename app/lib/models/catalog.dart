@@ -7,7 +7,8 @@ import '../logic/valuation.dart';
 List<String> _strings(dynamic v) => (v as List?)?.map((e) => e.toString()).toList() ?? const [];
 
 /// English texts of a catalog document live in its `en` map (e.g. `en.name`); Slovenian in the root.
-Map<String, dynamic> _en(Map<String, dynamic> m) => (m['en'] as Map?)?.cast<String, dynamic>() ?? const {};
+Map<String, dynamic> _en(Map<String, dynamic> m) =>
+    (m['en'] as Map?)?.cast<String, dynamic>() ?? const {};
 
 List<String>? _stringsOrNull(dynamic v) => v == null ? null : _strings(v);
 
@@ -169,6 +170,7 @@ class MarketListing {
     required this.odometerKm,
     required this.priceEur,
     required this.listedOn,
+    this.kw,
   });
 
   final String id;
@@ -178,6 +180,7 @@ class MarketListing {
   final int odometerKm;
   final double priceEur;
   final String listedOn;
+  final int? kw;
 
   factory MarketListing.fromMap(String id, Map<String, dynamic> m) => MarketListing(
     id: id,
@@ -187,8 +190,14 @@ class MarketListing {
     odometerKm: (m['odometerKm'] as num?)?.toInt() ?? 0,
     priceEur: (m['priceEur'] as num?)?.toDouble() ?? 0,
     listedOn: m['listedOn'] as String? ?? '',
+    kw: (m['kw'] as num?)?.toInt(),
   );
 
-  ListingPoint get point =>
-      ListingPoint(year: year, odometerKm: odometerKm, priceEur: priceEur, listedOn: listedOn);
+  ListingPoint get point => ListingPoint(
+    year: year,
+    odometerKm: odometerKm,
+    priceEur: priceEur,
+    listedOn: listedOn,
+    kw: kw,
+  );
 }

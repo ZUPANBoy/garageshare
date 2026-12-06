@@ -63,7 +63,8 @@ class CatalogViewModel extends ChangeNotifier {
   List<ServiceTask> tasksFor(Vehicle? v) => tasks.where((t) => !t.upgrade && _fits(t, v)).toList();
 
   /// Comfort and looks DIY projects for the vehicle (no interval).
-  List<ServiceTask> upgradesFor(Vehicle? v) => tasks.where((t) => t.upgrade && _fits(t, v)).toList();
+  List<ServiceTask> upgradesFor(Vehicle? v) =>
+      tasks.where((t) => t.upgrade && _fits(t, v)).toList();
 
   /// Big jobs for this model that stay hidden until the vehicle's engine is entered.
   bool hasEngineTasks(Vehicle v) =>
@@ -75,11 +76,12 @@ class CatalogViewModel extends ChangeNotifier {
   List<List<Offer>> offersForTask(ServiceTask task, Vehicle? v) {
     final groups = <List<Offer>>[];
     for (final pn in task.partNumbers) {
-      final offers = parts
-          .where((p) => p.partNumber == pn && isCompatible(p.compatible, v?.label))
-          .map(offerOf)
-          .toList()
-        ..sort((a, b) => a.part.priceEur.compareTo(b.part.priceEur));
+      final offers =
+          parts
+              .where((p) => p.partNumber == pn && isCompatible(p.compatible, v?.label))
+              .map(offerOf)
+              .toList()
+            ..sort((a, b) => a.part.priceEur.compareTo(b.part.priceEur));
       if (offers.isNotEmpty) groups.add(offers);
     }
     return groups;
@@ -122,6 +124,11 @@ class CatalogViewModel extends ChangeNotifier {
         .where((l) => sameMakeModel(l.make, l.model, v.make, v.model))
         .map((l) => l.point)
         .toList();
-    return estimateValue(year: v.year, odometerKm: v.odometerKm, listings: listings);
+    return estimateValue(
+      year: v.year,
+      odometerKm: v.odometerKm,
+      listings: listings,
+      kw: kwFromEngine(v.engine),
+    );
   }
 }

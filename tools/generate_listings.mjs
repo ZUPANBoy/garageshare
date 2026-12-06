@@ -3,7 +3,12 @@
 //
 // These are NOT real ads. Prices come from a simple depreciation model:
 //   new price of the model family (EUR, year 2000 level, +2.5 % per year for later years)
-//   x (0.06 + 0.94 * e^(-age / 10))           value curve by age
+//   x (0.005 + 0.995 * e^(-age / 10))         value curve by age
+//   x (kW / median kW of the generation)^0.35 engine: stronger engines cost a bit more
+//   x (1 + min(1.5, age / 18)) for sporty engines (kW >= 1.3 x median): they keep their value
+//                                             (GTI, 1.8T, 150 hp TDI), more so the older the car
+// No diesel bonus: in a hand-checked sample of Slovenian Golf IV listings (2026) a 1.9 TDI
+// sold for about the same as a 1.4 petrol; the curve was calibrated on that sample.
 //   x e^(-(km - typicalKm) / 600000)          more / fewer km than typical lowers / raises it,
 //                                             typicalKm = 300000 * (1 - e^(-age / 15))
 //   x (1 + noise), noise ~ N(0, 0.10)          spread between individual cars
@@ -85,16 +90,22 @@ export function generate(catalog, month) {
     for (const g of make.models) {
       const family = familyOf(make.name, g.name);
       const rand = rng(`${month}/${make.name}/${g.name}`);
+      const kws = g.engines.map((e) => e[2]).sort((a, b) => a - b);
+      const medianKw = kws[Math.floor(kws.length / 2)];
       const lastYear = Math.min(g.to ?? nowYear, nowYear);
       for (let i = 0; i < LISTINGS_PER_MODEL; i++) {
         const year = g.from + Math.floor(rand() * (lastYear - g.from + 1));
         const age = Math.max(0.3, now - (year + 0.5));
         const expectedKm = 300000 * (1 - Math.exp(-age / 15));
         const km = Math.max(1000, Math.round((expectedKm * Math.exp(0.3 * normal(rand))) / 1000) * 1000);
+        const engine = g.engines[Math.floor(rand() * g.engines.length)];
+        const [engineName, , kw] = engine;
         const newPrice = NEW_PRICE[family] * 1.025 ** (year - 2000);
         const value =
           newPrice *
-          (0.06 + 0.94 * Math.exp(-age / 10)) *
+          (0.005 + 0.995 * Math.exp(-age / 10)) *
+          (kw / medianKw) ** 0.35 *
+          (kw >= 1.3 * medianKw ? 1 + Math.min(1.5, age / 18) : 1) *
           Math.exp(-(km - expectedKm) / 600000) *
           (1 + Math.max(-0.25, Math.min(0.25, 0.1 * normal(rand))));
         out.push({
@@ -102,6 +113,8 @@ export function generate(catalog, month) {
           make: make.name,
           model: g.name,
           label: labelOf(make.name, g.name),
+          engine: engineName,
+          kw,
           year,
           odometerKm: km,
           priceEur: Math.max(400, Math.round(value / 50) * 50),

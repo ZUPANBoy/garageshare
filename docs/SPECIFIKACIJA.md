@@ -306,6 +306,14 @@ Scenario: sprememba kilometrov
   Given ima vozilo ocenjeno vrednost
   When uporabnik z novim servisnim zapisom poveča stanje kilometrov
   Then se ocena ob naslednjem odprtju preračuna z novimi kilometri
+
+Scenario: ocena upošteva motor
+  Given sta v garaži dva VW Golf IV, letnik 1999, 200000 km
+  And ima prvo vozilo motor »1.4 16V 55 kW (75 KM)«, drugo pa »1.9 TDI 110 kW (150 KM)«
+  And je v tržnih podatkih vsaj 7 oglasov s podobnim motorjem za vsako vozilo
+  When uporabnik odpre »Vrednost vozila« za vsako vozilo
+  Then je ocena prvega vozila nižja od ocene drugega
+  And ocena uporablja samo oglase s podobnim motorjem (moč v ±30 %)
 ```
 
 #### US-10 Vloženi denar in vrednost garaže
@@ -577,7 +585,7 @@ erDiagram
 ```
 `MARKET_LISTING` nima povezave z drugimi entitetami: ujema se po znamki in modelu vozila.
 
-Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mjs` za vsako generacijo modela iz kataloga vozil (S-04) ustvari 40 oglasov (skupaj okoli 5200) z modelom amortizacije: nova cena družine modela (raven leta 2000, +2,5 % na leto) × `(0,06 + 0,94 · e^(−starost/10))` × `e^(−(km − običajni km)/600000)` × naključni odmik ±10 %, kjer je običajni km `300000 · (1 − e^(−starost/15))`. Rezultat je v `seed/market_listings.json`. Delovni tok GitHub Actions `.github/workflows/refresh-prices.yml` vsake 3 mesece (1. januar, april, julij, oktober) oceno ponovi za tekoči mesec, jo naloži v Firestore in shrani v repozitorij, zato se ocene s staranjem vozil spreminjajo. Pravih oglasov (npr. avto.net, mobile.de) aplikacija ne zajema (glej obseg).
+Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mjs` za vsako generacijo modela iz kataloga vozil (S-04) ustvari 40 oglasov (skupaj okoli 5200) z modelom amortizacije: nova cena družine modela (raven leta 2000, +2,5 % na leto) × `(0,005 + 0,995 · e^(−starost/10))` × `(kW / mediana kW generacije)^0,35` × dodatek za športne motorje (kW ≥ 1,3 × mediana: `1 + min(1,5; starost/18)`) × `e^(−(km − običajni km)/600000)` × naključni odmik ±10 %, kjer je običajni km `300000 · (1 − e^(−starost/15))`. Vsak oglas dobi naključni motor svoje generacije (polji `engine`, `kw`). Krivulja je umerjena na ročno pregledanem vzorcu približno 50 oglasov za VW Golf IV v Sloveniji (december 2026): mediana 1.4 16V okoli 1100 €, 1.9 SDI/TDI okoli 1300 €, 110 kW in več okoli 4000–4500 €; dizel ni dražji od bencinskega motorja. Vzorec ni del repozitorija. Rezultat je v `seed/market_listings.json`. Delovni tok GitHub Actions `.github/workflows/refresh-prices.yml` vsake 3 mesece (1. januar, april, julij, oktober) oceno ponovi za tekoči mesec, jo naloži v Firestore in shrani v repozitorij, zato se ocene s staranjem vozil spreminjajo. Pravih oglasov (npr. avto.net, mobile.de) aplikacija ne zajema (glej obseg).
 
 ### Zbirke v Firestore
 | Pot | Vsebina | Pisanje |
@@ -649,7 +657,9 @@ Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motor
 | odometerKm | int | da | 0 ali več |
 | priceEur | double | da | večja od 0 |
 | listedOn | string | da | mesec podatkov, npr. `2026-11` |
-| source | string | da | `ocena` za oglase iz `generate_listings.mjs`, `demo` za ročne demo oglase v `seed/katalog.json` |
+| engine | string | ne | motor iz kataloga vozil, npr. `1.4 16V` |
+| kw | int | ne | moč motorja v kW; po njej A5 izbere podobne motorje |
+| source | string | da | `ocena` za oglase iz `generate_listings.mjs`, `demo` za ročne demo oglase v `seed/katalog.json` (samo testni podatki, v Firestore se ne nalagajo) |
 
 ---
 
@@ -805,10 +815,10 @@ stateDiagram-v2
 **A5: ocena tržne vrednosti**
 | | |
 |---|---|
-| Vhod | vozilo (`make`, `model`, `year`, `odometerKm`), oglasi z isto znamko in modelom |
+| Vhod | vozilo (`make`, `model`, `year`, `odometerKm`, moč motorja v kW iz `engine`, lahko prazna), oglasi z isto znamko in modelom (`kw` lahko prazen) |
 | Izhod | ocena `v` in razpon `[v − σ, v + σ]` v €, število oglasov `n`, mesec podatkov. Ali: ni dovolj podatkov. |
-| Pravilo | Če `n < 6`: ni dovolj podatkov. Sicer se z metodo najmanjših kvadratov prilagodi `cena = β0 + β1 · letnik + β2 · km / 1000` na oglasih. Ocena `v = max(0, β0 + β1 · year + β2 · odometerKm / 1000)`. `σ = sqrt(SSE / (n − 3))`, spodnja meja razpona je najmanj 0. |
-| Robni primeri | oglasi z enakim letnikom in km (singularna matrika): ni dovolj podatkov. Znamka in model se primerjata brez razlikovanja velikosti črk in odvečnih presledkov. |
+| Pravilo | Če `n < 6`: ni dovolj podatkov. Če je moč vozila znana (»55 kW« v polju `engine`) in ima vsaj 7 oglasov podoben motor (`|kw − moč| ≤ 0,3 · moč`), se uporabijo samo ti oglasi in z metodo najmanjših kvadratov prilagodi `cena = β0 + β1 · letnik + β2 · km / 1000 + β3 · kW`, `σ = sqrt(SSE / (n − 4))`. Sicer se na vseh oglasih prilagodi `cena = β0 + β1 · letnik + β2 · km / 1000`, `σ = sqrt(SSE / (n − 3))`. Ocena `v = max(0, napoved za vozilo)`, spodnja meja razpona je najmanj 0. |
+| Robni primeri | oglasi z enakim letnikom in km (singularna matrika): ni dovolj podatkov. Vsi podobni oglasi z enako močjo (singularna matrika z kW): ocena brez člena kW na teh oglasih. Znamka in model se primerjata brez razlikovanja velikosti črk in odvečnih presledkov. |
 | Primer | če vsi oglasi natančno sledijo `cena = 3200 + 190 · (letnik − 1998) − 7,5 · km / 1000`, je ocena za letnik 2001 in 214000 km enaka 2165 € (NFR-11) |
 
 **A6: iskanje delov**
@@ -842,7 +852,7 @@ stateDiagram-v2
 | US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
 | US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `service_due_test`, `vehicle_catalog_test` | 🟡 |
 | US-08 | Must | S-16 | `parts`, A6 | 4 scenariji: `must_stories_test`, `part_search_test` | 🟡 |
-| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji: `must_stories_test`, `valuation_test`, `generate_listings.test.mjs` | 🟡 |
+| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 4 scenariji: `must_stories_test`, `valuation_test`, `generate_listings.test.mjs` | 🟡 |
 | US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
 | US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij: `must_stories_test` | 🟡 |
