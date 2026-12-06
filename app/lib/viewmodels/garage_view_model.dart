@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../logic/investment.dart';
+import '../logic/reminders.dart';
 import '../logic/service_due.dart';
 import '../models/catalog.dart';
 import '../models/order.dart';
@@ -159,6 +160,14 @@ class GarageViewModel extends ChangeNotifier {
     });
     return sortByUrgency(items, (i) => i.due);
   }
+
+  /// Current state of every compatible task of every vehicle, for US-11.
+  List<ReminderItem> reminderItems(List<ServiceTask> Function(Vehicle) tasksFor) => [
+    for (final v in vehicles)
+      if (servicesLoaded(v.id))
+        for (final t in dueTasks(v, tasksFor(v)))
+          ReminderItem(key: '${v.id}/${t.task.id}', title: '${t.task.name} (${v.label})', status: t.due.status),
+  ];
 
   @override
   void dispose() {

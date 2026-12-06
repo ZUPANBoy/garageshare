@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/auth_view_model.dart';
+import '../viewmodels/reminder_view_model.dart';
 import 's11_workshops_screen.dart';
 import 's13_my_orders_screen.dart';
 import 's14_my_bookings_screen.dart';
 
-/// S-15 Več: workshops, orders, bookings, profile and sign-out (US-01, US-06, US-12).
+/// S-15 Več: workshops, orders, bookings, reminders, profile and sign-out (US-01, US-06, US-11, US-12).
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -16,6 +17,7 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.read<AuthViewModel>();
+    final reminders = context.watch<ReminderViewModel>();
     return Scaffold(
       appBar: AppBar(title: const Text('Več')),
       body: ListView(
@@ -43,6 +45,14 @@ class MoreScreen extends StatelessWidget {
             title: const Text('Moje rezervacije'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _open(context, const MyBookingsScreen()),
+          ),
+          const Divider(),
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_outlined),
+            title: const Text('Opomniki'),
+            subtitle: Text(reminders.statusText),
+            value: reminders.enabled,
+            onChanged: reminders.setEnabled,
           ),
           const Divider(),
           ListTile(

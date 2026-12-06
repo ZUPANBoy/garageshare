@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import '../viewmodels/catalog_view_model.dart';
+import '../viewmodels/garage_view_model.dart';
+import '../viewmodels/reminder_view_model.dart';
 import 's02_home_screen.dart';
 import 's03_garage_screen.dart';
 import 's07_tasks_screen.dart';
@@ -7,6 +11,7 @@ import 's15_more_screen.dart';
 import 's16_part_search_screen.dart';
 
 /// Bottom navigation: Domov, Garaža, Opravila, Deli, Več.
+/// Also runs the US-11 reminder check whenever the garage or the catalog changes.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -22,6 +27,29 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+  late final GarageViewModel _garage;
+  late final CatalogViewModel _catalog;
+  late final ReminderViewModel _reminders;
+
+  @override
+  void initState() {
+    super.initState();
+    _garage = context.read<GarageViewModel>()..addListener(_checkReminders);
+    _catalog = context.read<CatalogViewModel>()..addListener(_checkReminders);
+    _reminders = context.read<ReminderViewModel>();
+  }
+
+  void _checkReminders() {
+    if (!_catalog.loaded || _garage.loading) return;
+    _reminders.check(_garage.reminderItems(_catalog.tasksFor));
+  }
+
+  @override
+  void dispose() {
+    _garage.removeListener(_checkReminders);
+    _catalog.removeListener(_checkReminders);
+    super.dispose();
+  }
 
   void _select(int i) => setState(() => _index = i);
 

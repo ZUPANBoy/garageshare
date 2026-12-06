@@ -5,6 +5,7 @@ import '../logic/service_due.dart';
 import '../models/vehicle.dart';
 import '../viewmodels/catalog_view_model.dart';
 import '../viewmodels/garage_view_model.dart';
+import '../viewmodels/reminder_view_model.dart';
 import '../widgets/common.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
@@ -42,6 +43,7 @@ class HomeScreen extends StatelessWidget {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                const _ReminderBanner(),
                 const VehiclePicker(),
                 const SizedBox(height: 12),
                 _OdometerCard(vehicle),
@@ -145,6 +147,42 @@ class _ValueCard extends StatelessWidget {
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => VehicleValueScreen(vehicleId: vehicle.id)),
         ),
+      ),
+    );
+  }
+}
+
+/// US-11: reminders shown in the app when notifications are not allowed.
+class _ReminderBanner extends StatelessWidget {
+  const _ReminderBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final reminders = context.watch<ReminderViewModel>();
+    if (reminders.inApp.isEmpty) return const SizedBox.shrink();
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      color: cs.tertiaryContainer,
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.notifications_active_outlined),
+            title: const Text('Opomnik'),
+            trailing: IconButton(
+              tooltip: 'Zapri opomnik',
+              icon: const Icon(Icons.close),
+              onPressed: reminders.dismissInApp,
+            ),
+          ),
+          for (final r in reminders.inApp)
+            ListTile(
+              dense: true,
+              title: Text(r.title),
+              trailing: DueChip(r.status),
+            ),
+        ],
       ),
     );
   }

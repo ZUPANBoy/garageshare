@@ -32,4 +32,26 @@ class LocalRepository {
 
   Future<void> saveCart(List<CartItem> items) async => (await SharedPreferences.getInstance())
       .setString(_cartKey, jsonEncode(items.map((i) => i.toJson()).toList()));
+
+  String get _remindersKey => 'reminders_$uid';
+  String get _reminderStatesKey => 'reminderStates_$uid';
+
+  Future<bool> loadRemindersEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool(_remindersKey) ?? false;
+
+  Future<void> saveRemindersEnabled(bool on) async =>
+      (await SharedPreferences.getInstance()).setBool(_remindersKey, on);
+
+  Future<Map<String, String>> loadReminderStates() async {
+    final raw = (await SharedPreferences.getInstance()).getString(_reminderStatesKey);
+    if (raw == null) return {};
+    try {
+      return Map<String, String>.from(jsonDecode(raw) as Map);
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> saveReminderStates(Map<String, String> states) async =>
+      (await SharedPreferences.getInstance()).setString(_reminderStatesKey, jsonEncode(states));
 }

@@ -12,6 +12,7 @@ import 'repositories/booking_repository.dart';
 import 'repositories/catalog_repository.dart';
 import 'repositories/garage_repository.dart';
 import 'repositories/local_repository.dart';
+import 'repositories/notification_repository.dart';
 import 'repositories/order_repository.dart';
 import 'screens/home_shell.dart';
 import 'screens/s01_login_screen.dart';
@@ -21,6 +22,7 @@ import 'viewmodels/booking_view_model.dart';
 import 'viewmodels/cart_view_model.dart';
 import 'viewmodels/catalog_view_model.dart';
 import 'viewmodels/garage_view_model.dart';
+import 'viewmodels/reminder_view_model.dart';
 import 'widgets/states.dart';
 
 Future<void> main() async {
@@ -35,7 +37,11 @@ Future<void> main() async {
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
   await initLocale();
-  runApp(GarageShareApp(authRepository: FirebaseAuthRepository(), db: FirebaseFirestore.instance));
+  runApp(GarageShareApp(
+    authRepository: FirebaseAuthRepository(),
+    db: FirebaseFirestore.instance,
+    notifications: LocalNotificationRepository(),
+  ));
 }
 
 Future<void> initLocale() async {
@@ -44,15 +50,22 @@ Future<void> initLocale() async {
 }
 
 class GarageShareApp extends StatelessWidget {
-  const GarageShareApp({super.key, required this.authRepository, required this.db});
+  const GarageShareApp({
+    super.key,
+    required this.authRepository,
+    required this.db,
+    required this.notifications,
+  });
   final AuthRepository authRepository;
   final FirebaseFirestore db;
+  final NotificationRepository notifications;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider.value(value: db),
+        Provider.value(value: notifications),
         ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository)),
       ],
       child: const AuthGate(),
@@ -78,6 +91,7 @@ class AuthGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final db = context.read<FirebaseFirestore>();
+    final notifications = context.read<NotificationRepository>();
     return StreamBuilder<String?>(
       stream: context.read<AuthViewModel>().uidChanges(),
       builder: (context, snap) {
@@ -99,6 +113,9 @@ class AuthGate extends StatelessWidget {
               ),
             ),
             ChangeNotifierProvider(create: (_) => BookingViewModel(BookingRepository(uid, db))),
+            ChangeNotifierProvider(
+              create: (_) => ReminderViewModel(LocalRepository(uid), notifications),
+            ),
             ChangeNotifierProvider(
               create: (_) => CartViewModel(LocalRepository(uid), OrderRepository(uid, db)),
             ),

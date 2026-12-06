@@ -9,6 +9,7 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:garageshare/main.dart';
 import 'package:garageshare/repositories/auth_repository.dart';
+import 'package:garageshare/repositories/notification_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -39,6 +40,25 @@ class FakeAuth implements AuthRepository {
     _current = v;
     _changes.add(v);
   }
+}
+
+class FakeNotifications implements NotificationRepository {
+  FakeNotifications({this.grant = true});
+  final bool grant;
+  int permissionRequests = 0;
+  final shown = <String>[];
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return grant;
+  }
+
+  @override
+  Future<bool> isPermitted() async => grant;
+
+  @override
+  Future<void> show(int id, String title, String body) async => shown.add('$title: $body');
 }
 
 /// Loads seed/katalog.json (catalog, suppliers, workshops, market listings) into [db].
@@ -103,6 +123,7 @@ Future<FakeFirebaseFirestore> pumpApp(
   FakeFirebaseFirestore? db,
   bool signedIn = true,
   Map<String, Object> prefs = const {},
+  FakeNotifications? notifications,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   await initLocale();
@@ -110,7 +131,11 @@ Future<FakeFirebaseFirestore> pumpApp(
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(GarageShareApp(authRepository: FakeAuth(signedIn ? uid : null), db: store));
+  await tester.pumpWidget(GarageShareApp(
+    authRepository: FakeAuth(signedIn ? uid : null),
+    db: store,
+    notifications: notifications ?? FakeNotifications(),
+  ));
   await settle(tester);
   return store;
 }
