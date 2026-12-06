@@ -1,0 +1,46 @@
+# Every 3 months: re-estimate the market listings (tools/generate_listings.mjs) for the current
+# month, upload them to Firestore and commit seed/market_listings.json.
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT (service account key JSON, never committed).
+name: Refresh price estimates
+
+on:
+  schedule:
+    - cron: '0 4 1 1,4,7,10 *' # 1 Jan, Apr, Jul, Oct at 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Generate estimates for this month
+        run: node generate_listings.mjs
+      - run: node --test generate_listings.test.mjs
+      - name: Upload to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT is not set, skipping the upload."
+            exit 0
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" node seed.mjs
+          rm -f "$RUNNER_TEMP/sa.json"
+      - name: Commit the new estimates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ../seed/market_listings.json
+          git diff --cached --quiet || git commit -m "Price estimates for $(date +%Y-%m)"
+          git push

@@ -14,7 +14,18 @@ class CatalogViewModel extends ChangeNotifier {
 
   Catalog? _catalog;
   bool loading = false;
+
+  /// Market listings per normalized "make model", read on first use.
+  final _listings = <String, List<MarketListing>>{};
+  final _fetching = <String>{};
+  bool _disposed = false;
   String? error;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 
   bool get loaded => _catalog != null;
   List<ServiceTask> get tasks => _catalog?.tasks ?? const [];
@@ -25,6 +36,7 @@ class CatalogViewModel extends ChangeNotifier {
     loading = true;
     error = null;
     notifyListeners();
+    if (force) _listings.clear();
     try {
       _catalog = await _repo.load();
     } catch (_) {
@@ -76,9 +88,31 @@ class CatalogViewModel extends ChangeNotifier {
     onlyCompatible: onlyCompatible,
   ).map(offerOf).toList();
 
-  /// A5 for one vehicle; null when there are not enough listings.
+  static String _labelKey(Vehicle v) => normalizeName('${v.make} ${v.model}');
+
+  /// True while the listings for this vehicle are still being read.
+  bool valuationLoading(Vehicle v) => !_listings.containsKey(_labelKey(v));
+
+  void _fetchListings(String key) {
+    if (!_fetching.add(key)) return;
+    _repo
+        .listingsFor(key)
+        .then((l) => _listings[key] = l, onError: (_) => _listings[key] = const <MarketListing>[])
+        .whenComplete(() {
+          _fetching.remove(key);
+          if (!_disposed) notifyListeners();
+        });
+  }
+
+  /// A5 for one vehicle; null when there are not enough listings (or they are still loading).
   Valuation? valuationFor(Vehicle v) {
-    final listings = (_catalog?.listings ?? const <MarketListing>[])
+    final key = _labelKey(v);
+    final loaded = _listings[key];
+    if (loaded == null) {
+      _fetchListings(key);
+      return null;
+    }
+    final listings = loaded
         .where((l) => sameMakeModel(l.make, l.model, v.make, v.model))
         .map((l) => l.point)
         .toList();

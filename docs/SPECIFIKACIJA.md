@@ -471,6 +471,8 @@ Poslovna logika (`logic/`) so čiste funkcije brez Firebase in Flutter odvisnost
 | provider + ChangeNotifier | Preprost vzorec ViewModel brez dodatne ceremonije. |
 | Iskanje delov na napravi | Firestore nima iskanja po besedilu. Katalog je majhen in v predpomnilniku, zato se filtrira v pomnilniku (NFR-10). |
 | Vrednotenje z lastnim modelom nad tržnimi oglasi | Zunanji API-ji za vrednotenje so komercialni. Linearna regresija nad oglasi v zbirki je razložljiva in preizkusljiva (A5). |
+| Ocenjeni oglasi namesto zajemanja z oglasnikov | Zajemanje oglasov (npr. avto.net, mobile.de) je izven obsega in v nasprotju s pogoji teh strani. Model amortizacije pokrije vse modele iz kataloga vozil in se samodejno osvežuje vsake 3 mesece. |
+| Branje oglasov samo za vozila v garaži | Oglasov je več tisoč; branje vseh ob vsakem zagonu bi porabilo brezplačno kvoto Firestore. |
 | Košarica samo lokalno | Ni potrebe po sinhronizaciji, košarica je začasna. |
 | Katalog vozil kot datoteka v aplikaciji | Seznam znamk, modelov in motorjev je statičen in potreben tudi brez povezave; plačljivih API-jev za podatke o vozilih ne uporabljamo. |
 
@@ -552,6 +554,7 @@ erDiagram
     string id PK
     string make
     string model
+    string label
     int year
     int odometerKm
     float priceEur
@@ -559,6 +562,8 @@ erDiagram
   }
 ```
 `MARKET_LISTING` nima povezave z drugimi entitetami: ujema se po znamki in modelu vozila.
+
+Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mjs` za vsako generacijo modela iz kataloga vozil (S-04) ustvari 40 oglasov (skupaj okoli 5200) z modelom amortizacije: nova cena družine modela (raven leta 2000, +2,5 % na leto) × `(0,06 + 0,94 · e^(−starost/10))` × `e^(−(km − običajni km)/600000)` × naključni odmik ±10 %, kjer je običajni km `300000 · (1 − e^(−starost/15))`. Rezultat je v `seed/market_listings.json`. Delovni tok GitHub Actions `.github/workflows/refresh-prices.yml` vsake 3 mesece (1. januar, april, julij, oktober) oceno ponovi za tekoči mesec, jo naloži v Firestore in shrani v repozitorij, zato se ocene s staranjem vozil spreminjajo. Pravih oglasov (npr. avto.net, mobile.de) aplikacija ne zajema (glej obseg).
 
 ### Zbirke v Firestore
 | Pot | Vsebina | Pisanje |
@@ -569,7 +574,7 @@ erDiagram
 | `parts/{partId}` | ponudbe delov: `partNumber`, cena z DDV, dobavitelj, `compatible`, zaloga | skrbnik |
 | `suppliers/{supplierId}` | dobavitelji, dobavni rok | skrbnik |
 | `workshops/{workshopId}` | delavnice, odpiralni čas, dolžina termina | skrbnik |
-| `marketListings/{id}` | tržni oglasi (demo, sintetični): znamka, model, letnik, km, cena | skrbnik |
+| `marketListings/{id}` | ocenjeni tržni oglasi: znamka, model, `label` (znamka in model z malimi črkami), letnik, km, cena; aplikacija bere samo oglase za modele vozil v garaži (`where label ==`) | skrbnik |
 | `orders/{orderId}` | naročila z `items[]` in `vehicleId` | uporabnik (ustvari), skrbnik (stanje) |
 | `bookings/{workshopId}_{yyyyMMdd_HHmm}` | rezervacije, id jamči en termin = ena rezervacija | uporabnik |
 
@@ -623,11 +628,12 @@ Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motor
 | Polje | Tip | Obvezno | Omejitve |
 |---|---|---|---|
 | make, model | string | da | enako zapisano kot pri vozilu (primerjava brez razlikovanja velikosti črk) |
+| label | string | da | `"<make> <model>"` z malimi črkami in enojnimi presledki, npr. `vw golf iv`; po njem se oglasi berejo |
 | year | int | da | 1950 do tekoče leto |
 | odometerKm | int | da | 0 ali več |
 | priceEur | double | da | večja od 0 |
 | listedOn | string | da | mesec podatkov, npr. `2026-11` |
-| source | string | da | `demo` za sintetične podatke |
+| source | string | da | `ocena` za oglase iz `generate_listings.mjs`, `demo` za ročne demo oglase v `seed/katalog.json` |
 
 ---
 
@@ -820,7 +826,7 @@ stateDiagram-v2
 | US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
 | US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `service_due_test`, `vehicle_catalog_test` | 🟡 |
 | US-08 | Must | S-16 | `parts`, A6 | 4 scenariji: `must_stories_test`, `part_search_test` | 🟡 |
-| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji: `must_stories_test`, `valuation_test` | 🟡 |
+| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji: `must_stories_test`, `valuation_test`, `generate_listings.test.mjs` | 🟡 |
 | US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
 | US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij: `must_stories_test` | 🟡 |
@@ -835,5 +841,5 @@ Stanje: ⬜ ni narejeno, 🟡 v delu, ✅ narejeno in preizkušeno.
 
 - Paketi: `firebase_core`, `firebase_auth`, `cloud_firestore`, `provider`, `shared_preferences`, `intl`, `flutter_local_notifications` (US-11). Za teste: `fake_cloud_firestore`, v `tools/` pa `firebase-admin` (seed) in `@firebase/rules-unit-testing` (testi pravil).
 - Razvoj brez pravega projekta: `firebase emulators:start --project demo-garageshare` in `flutter run --dart-define=USE_EMULATOR=true` (aplikacija se poveže na Auth in Firestore emulator).
-- Demo podatki (katalog, delavnice, tržni oglasi) so izmišljeni (`seed/katalog.json`). Tržni oglasi so sintetični, zato je ocena vrednosti v demu ponazoritev delovanja in ne prava tržna cena.
+- Demo podatki (katalog delov, delavnice) so izmišljeni (`seed/katalog.json`). Tržni oglasi so ocene modela amortizacije (`seed/market_listings.json`), zato je ocena vrednosti približek in ne prava tržna cena. Na zaslonu S-17 je to izrecno navedeno.
 - Odprto: priključitev resničnih tržnih podatkov (uvoz oglasov ali komercialni API za vrednotenje), vir podatkov o združljivosti delov (v tej različici ročno vzdrževan katalog za nekaj modelov), poslovni model (npr. provizija od naročil in rezervacij), resnično plačilo.

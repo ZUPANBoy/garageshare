@@ -37,8 +37,8 @@ flutter pub get
 flutter run
 ```
 Aplikacija uporablja Firebase projekt, nastavljen v `app/lib/firebase_options.dart` (javna odjemalska
-konfiguracija, dostop varujejo `firestore.rules`). Demo podatke (katalog delov, opravila, delavnice, sintetični
-tržni oglasi) naloži `tools/seed.mjs` (navodila v zgornjem delu datoteke).
+konfiguracija, dostop varujejo `firestore.rules`). Demo podatke (katalog delov, opravila, delavnice) in ocenjene
+tržne oglase (`seed/market_listings.json`, ustvari `tools/generate_listings.mjs`) naloži `tools/seed.mjs` (navodila v zgornjem delu datoteke).
 
 ## Testi
 ```
@@ -58,10 +58,12 @@ cd app && flutter run --dart-define=USE_EMULATOR=true
 app/        Flutter aplikacija
 docs/       SPECIFIKACIJA.md, slike skic zaslonov
 seed/       demo podatki (katalog delov, opravila, delavnice, tržni oglasi)
-tools/      skripta za nalaganje demo podatkov
+tools/      nalaganje podatkov, ocena tržnih oglasov, testi pravil
+.github/    vsake 3 mesece osveži ocene tržnih oglasov (potrebuje skrivnost FIREBASE_SERVICE_ACCOUNT)
 firestore.rules   varnostna pravila baze
 ```
 
 ## Opomba o podatkih
-Katalog, delavnice in tržni oglasi so izmišljeni (demo). Ocena vrednosti vozila je izračunana iz teh podatkov z
-linearno regresijo in je namenjena prikazu delovanja, ne pravi tržni ceni.
+Katalog delov in delavnice so izmišljeni (demo). Tržni oglasi niso pravi oglasi, ampak ocene modela amortizacije
+za okoli 130 generacij modelov (`tools/generate_listings.mjs`), ki se samodejno osvežijo vsake 3 mesece. Ocena
+vrednosti vozila je izračunana iz njih z linearno regresijo in je približek, ne prava tržna cena.

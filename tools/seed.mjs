@@ -1,4 +1,5 @@
-// Loads seed/katalog.json into Firestore (collections tasks, parts, suppliers, workshops, marketListings).
+// Loads seed/katalog.json (tasks, parts, suppliers, workshops, demo marketListings) and
+// seed/market_listings.json (estimated marketListings from generate_listings.mjs) into Firestore.
 //
 // Run:
 //   1. Firebase console > Project settings > Service accounts > Generate new private key.
@@ -30,18 +31,23 @@ if (!emulator && !process.env.GOOGLE_APPLICATION_CREDENTIALS) {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = JSON.parse(await readFile(join(here, '..', 'seed', 'katalog.json'), 'utf8'));
+const estimated = JSON.parse(await readFile(join(here, '..', 'seed', 'market_listings.json'), 'utf8'));
+catalog.marketListings = [...(catalog.marketListings ?? []), ...estimated.marketListings];
 
 initializeApp(emulator ? { projectId: 'demo-garageshare' } : { credential: applicationDefault() });
 const db = getFirestore();
 
 for (const name of COLLECTIONS) {
   const docs = catalog[name] ?? [];
-  const batch = db.batch();
-  for (const { id, ...data } of docs) {
-    if (!id) throw new Error(`Document without id in ${name}`);
-    batch.set(db.collection(name).doc(id), data);
+  // A batch holds at most 500 writes.
+  for (let i = 0; i < docs.length; i += 400) {
+    const batch = db.batch();
+    for (const { id, ...data } of docs.slice(i, i + 400)) {
+      if (!id) throw new Error(`Document without id in ${name}`);
+      batch.set(db.collection(name).doc(id), data);
+    }
+    await batch.commit();
   }
-  await batch.commit();
   console.log(`${name}: ${docs.length} documents`);
 }
 console.log('Done.');

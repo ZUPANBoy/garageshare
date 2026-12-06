@@ -8,12 +8,10 @@ class Catalog {
     required this.tasks,
     required this.parts,
     required this.suppliers,
-    required this.listings,
   });
   final List<ServiceTask> tasks;
   final List<Part> parts;
   final Map<String, Supplier> suppliers;
-  final List<MarketListing> listings;
 }
 
 /// Read-only catalog collections. Loaded once per session; Firestore falls back to the
@@ -32,14 +30,19 @@ class CatalogRepository {
       _all('tasks', ServiceTask.fromMap),
       _all('parts', Part.fromMap),
       _all('suppliers', Supplier.fromMap),
-      _all('marketListings', MarketListing.fromMap),
     ]);
     final suppliers = results[2] as List<Supplier>;
     return Catalog(
       tasks: results[0] as List<ServiceTask>,
       parts: results[1] as List<Part>,
       suppliers: {for (final s in suppliers) s.id: s},
-      listings: results[3] as List<MarketListing>,
     );
+  }
+
+  /// Market listings of one make and model (A5). There are thousands of listings, so only the
+  /// ones for the user's vehicles are read, by the normalized `label` ("vw golf iv").
+  Future<List<MarketListing>> listingsFor(String label) async {
+    final s = await _db.collection('marketListings').where('label', isEqualTo: label).get();
+    return s.docs.map((d) => MarketListing.fromMap(d.id, decode(d.data()))).toList();
   }
 }

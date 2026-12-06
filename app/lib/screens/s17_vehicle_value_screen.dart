@@ -47,7 +47,7 @@ class VehicleValueScreen extends StatelessWidget {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: catalog.loading
+              child: catalog.loading || (valuation == null && catalog.valuationLoading(v))
                   ? const LoadingView()
                   : catalog.error != null
                   ? Text(catalog.error!)
@@ -98,7 +98,7 @@ class _ValuationBody extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Na podlagi ${v.listingCount} oglasov, podatki za ${dataMonth(v.dataMonth)}. '
-          'Tržni oglasi so demo podatki.',
+          'Oglasi so ocenjeni z modelom amortizacije (niso pravi oglasi), osvežujejo se vsake 3 mesece.',
           style: text.bodySmall,
         ),
       ],

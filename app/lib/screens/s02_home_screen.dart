@@ -139,7 +139,13 @@ class _ValueCard extends StatelessWidget {
     return Card(
       child: ListTile(
         leading: const Icon(Icons.euro),
-        title: Text(valuation == null ? 'Ocena ni na voljo' : 'Ocena: ${eur(valuation.value)}'),
+        title: Text(
+          valuation != null
+              ? 'Ocena: ${eur(valuation.value)}'
+              : catalog.valuationLoading(vehicle)
+              ? 'Ocena: nalagam …'
+              : 'Ocena ni na voljo',
+        ),
         subtitle: Text('Vloženo: ${eur(invested)}'
             '${valuation == null ? '' : '\nRazlika: ${eur(valuation.value - invested)}'}'),
         isThreeLine: valuation != null,

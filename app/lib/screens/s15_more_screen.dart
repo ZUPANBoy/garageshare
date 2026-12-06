@@ -82,7 +82,7 @@ class MoreScreen extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.all(16),
             child: Text(
-              'Katalog delov, delavnice in tržni oglasi so demo podatki. '
+              'Katalog delov in delavnice so demo podatki, tržni oglasi so ocene modela amortizacije. '
               'Ocena vrednosti vozila je izračunana iz teh podatkov.',
             ),
           ),

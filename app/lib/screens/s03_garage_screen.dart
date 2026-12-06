@@ -118,7 +118,11 @@ class _VehicleCard extends StatelessWidget {
             subtitle: Text([
               if ((v.engine ?? '').isNotEmpty) v.engine!,
               km(v.odometerKm),
-              valuation == null ? 'Ocena: ni dovolj podatkov' : 'Ocena: ${eur(valuation.value)}',
+              valuation != null
+                  ? 'Ocena: ${eur(valuation.value)}'
+                  : context.read<CatalogViewModel>().valuationLoading(v)
+                  ? 'Ocena: nalagam …'
+                  : 'Ocena: ni dovolj podatkov',
               'Vloženo: ${eur(garage.investedIn(v))}',
             ].join('\n')),
             isThreeLine: true,

@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "seed": "node seed.mjs",
+    "prices": "node generate_listings.mjs",
+    "test:prices": "node --test generate_listings.test.mjs",
     "test": "firebase emulators:exec --only firestore --project demo-garageshare --config ../firebase.json \"node --test rules.test.mjs\""
   },
   "dependencies": {
