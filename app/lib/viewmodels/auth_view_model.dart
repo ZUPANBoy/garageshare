@@ -3,13 +3,14 @@ import 'package:flutter/foundation.dart';
 import '../repositories/auth_repository.dart';
 
 class AuthViewModel extends ChangeNotifier {
-  AuthViewModel(this._repo);
+  AuthViewModel(this._repo) : _uid = _repo.uidChanges();
   final AuthRepository _repo;
+  final Stream<String?> _uid;
 
   bool busy = false;
   String? error;
 
-  Stream<String?> uidChanges() => _repo.uidChanges();
+  Stream<String?> uidChanges() => _uid;
   String? get email => _repo.currentEmail;
 
   Future<void> signIn(String email, String password) => _run(() => _repo.signIn(email, password));

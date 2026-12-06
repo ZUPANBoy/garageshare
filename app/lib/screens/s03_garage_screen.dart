@@ -71,7 +71,11 @@ class _TotalsCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [Text(label), Text(value, style: style.titleMedium)],
+        children: [
+          Expanded(child: Text(label)),
+          const SizedBox(width: 8),
+          Text(value, style: style.titleMedium),
+        ],
       ),
     );
     return Card(

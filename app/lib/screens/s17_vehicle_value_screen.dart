@@ -30,7 +30,8 @@ class VehicleValueScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: bold ? text.titleMedium : null),
+          Expanded(child: Text(label, style: bold ? text.titleMedium : null)),
+          const SizedBox(width: 8),
           Text(eur(value), style: bold ? text.titleMedium : null),
         ],
       ),

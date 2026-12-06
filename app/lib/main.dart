@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'emulator_config.dart';
 import 'firebase_options.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/catalog_repository.dart';
@@ -22,69 +23,84 @@ import 'widgets/states.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(
+    options: useEmulator ? demoOptions : DefaultFirebaseOptions.currentPlatform,
+  );
+  if (useEmulator) await connectEmulators();
   // Offline cache (NFR-01, NFR-02). On Android it is on by default; set it explicitly.
   FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: true,
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
+  await initLocale();
+  runApp(GarageShareApp(authRepository: FirebaseAuthRepository(), db: FirebaseFirestore.instance));
+}
+
+Future<void> initLocale() async {
   Intl.defaultLocale = 'sl_SI';
   await initializeDateFormatting('sl_SI');
-  runApp(GarageShareApp(authRepository: FirebaseAuthRepository()));
 }
 
 class GarageShareApp extends StatelessWidget {
-  const GarageShareApp({super.key, required this.authRepository});
+  const GarageShareApp({super.key, required this.authRepository, required this.db});
   final AuthRepository authRepository;
+  final FirebaseFirestore db;
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AuthViewModel(authRepository),
-      child: MaterialApp(
-        title: 'GarageShare',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color(0xFF1B6E5A))),
-        locale: const Locale('sl'),
-        supportedLocales: const [Locale('sl')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const AuthGate(),
-      ),
+    return MultiProvider(
+      providers: [
+        Provider.value(value: db),
+        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository)),
+      ],
+      child: const AuthGate(),
     );
   }
 }
 
+MaterialApp _materialApp(Widget home) => MaterialApp(
+  title: 'GarageShare',
+  debugShowCheckedModeBanner: false,
+  theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color(0xFF1B6E5A))),
+  locale: const Locale('sl'),
+  supportedLocales: const [Locale('sl')],
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  home: home,
+);
+
 /// Shows S-01 when signed out, otherwise the app with per-user view models.
+/// The per-user providers sit above MaterialApp so every pushed route can read them.
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final db = context.read<FirebaseFirestore>();
     return StreamBuilder<String?>(
       stream: context.read<AuthViewModel>().uidChanges(),
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return const Scaffold(body: LoadingView());
+          return _materialApp(const Scaffold(body: LoadingView()));
         }
         final uid = snap.data;
-        if (uid == null) return const LoginScreen();
+        if (uid == null) return _materialApp(const LoginScreen());
         return MultiProvider(
           key: ValueKey(uid),
           providers: [
             Provider.value(value: Session(uid)),
-            ChangeNotifierProvider(create: (_) => CatalogViewModel(CatalogRepository())..load()),
+            ChangeNotifierProvider(create: (_) => CatalogViewModel(CatalogRepository(db))..load()),
             ChangeNotifierProvider(
               create: (_) => GarageViewModel(
-                GarageRepository(uid),
-                OrderRepository(uid),
+                GarageRepository(uid, db),
+                OrderRepository(uid, db),
                 LocalRepository(uid),
               ),
             ),
             ChangeNotifierProvider(
-              create: (_) => CartViewModel(LocalRepository(uid), OrderRepository(uid)),
+              create: (_) => CartViewModel(LocalRepository(uid), OrderRepository(uid, db)),
             ),
           ],
-          child: const HomeShell(),
+          child: _materialApp(const HomeShell()),
         );
       },
     );
