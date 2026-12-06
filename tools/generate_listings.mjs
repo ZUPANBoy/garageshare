@@ -15,9 +15,9 @@
 //                                             (about 160k km at 6 years, 240k km at 15+ years)
 //   x (1 + noise), noise ~ N(0, 0.10)          spread between individual cars
 // Engines are drawn with weight 1, sporty ones with weight 0.25 (they are rarer in real ads).
-// Calibration (December 2026): the curve parameters and the new prices of 19 families were
-// fitted (mean absolute log error 0.21) on about 2450 hand-collected Slovenian used-car
-// prices, 46 generations from 1997 to 2023. The raw sample is not part of the repository.
+// Calibration (December 2026): the curve parameters and the new prices of 20 families were
+// fitted (mean absolute log error 0.21) on about 2460 hand-collected Slovenian used-car
+// prices, 47 generations from 1997 to 2023. The raw sample is not part of the repository.
 // Generations that differed by more than 10 % get their own factor (GENERATION_FACTOR).
 // Families outside the sample use their list price scaled by the average of their class.
 // The result is rounded to 50 EUR, at least 400 EUR. The app fits A5 on these points.
@@ -50,6 +50,7 @@ const NEW_PRICE = {
   'Nissan Micra': 12400, 'Nissan Qashqai': 14200,
   'Opel Astra': 9600, 'Opel Corsa': 7500, 'Opel Vectra': 13800, 'Opel Insignia': 16300, 'Opel Zafira': 13200,
   'Peugeot 206': 6800, 'Peugeot 207': 8200, 'Peugeot 208': 8800, 'Peugeot 307': 10300, 'Peugeot 308': 11600,
+  'Porsche Cayenne': 47000,
   'Renault Clio': 10000, 'Renault Mégane': 10300, 'Renault Scénic': 12000, 'Renault Kangoo': 9500,
   'Seat Ibiza': 10400, 'Seat Leon': 14600,
   'Škoda Fabia': 9700, 'Škoda Octavia': 15900, 'Škoda Superb': 21700,
@@ -71,7 +72,7 @@ const GENERATION_FACTOR = {
 /// Years after which a car of the class has lost about 63 % of its value (curve time constant).
 const TAU = { normal: 9, premium: 10, budget: 10, japanese: 8, suv: 12 };
 const SUVS = new Set(['BMW X3', 'Dacia Duster', 'Hyundai Tucson', 'Kia Sportage', 'Nissan Qashqai',
-  'Suzuki Vitara', 'Toyota RAV4', 'Volvo XC60', 'VW Tiguan']);
+  'Porsche Cayenne', 'Suzuki Vitara', 'Toyota RAV4', 'Volvo XC60', 'VW Tiguan']);
 
 /// Weighted pick: sporty engines (kW >= 1.3 x median) are a quarter as likely as the others.
 function pickEngine(engines, medianKw, u) {
@@ -83,7 +84,7 @@ function pickEngine(engines, medianKw, u) {
 
 export function classOf(make, family) {
   if (SUVS.has(family)) return 'suv';
-  if (['Audi', 'BMW', 'Mercedes-Benz', 'Volvo'].includes(make)) return 'premium';
+  if (['Audi', 'BMW', 'Mercedes-Benz', 'Porsche', 'Volvo'].includes(make)) return 'premium';
   if (make === 'Dacia') return 'budget';
   if (['Toyota', 'Honda', 'Mazda', 'Suzuki', 'Nissan'].includes(make)) return 'japanese';
   return 'normal';
