@@ -18,6 +18,11 @@ subprojects {
 subprojects {
     project.evaluationDependsOn(":app")
 }
+// Android lint crashes on a Firebase plugin source file during release builds (a lint bug, not our code).
+// Skip only the release-time lint check; `flutter analyze` still checks the Dart code.
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
