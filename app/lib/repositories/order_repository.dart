@@ -22,4 +22,7 @@ class OrderRepository {
   /// Creates the order (status placed). Completes when the server confirms.
   Future<void> placeOrder(PartOrder order) =>
       _orders.doc().set({...order.toMap(), 'createdAt': FieldValue.serverTimestamp()});
+
+  /// US-12: the rules allow only placed -> cancelled, and only the status field.
+  Future<void> cancelOrder(String orderId) => _orders.doc(orderId).update({'status': 'cancelled'});
 }

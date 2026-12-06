@@ -543,6 +543,60 @@ void main() {
     expect(find.text('potrjeno'), findsOneWidget);
   });
 
+  group('US-12 preklic naročila', () {
+    Future<(FakeFirebaseFirestore, String)> withOrder(String status) async {
+      final db = await seeded();
+      final vid = await addVehicle(db, price: 1800);
+      final ref = await db.collection('orders').add({
+        'userId': uid,
+        'vehicleId': vid,
+        'items': [{'partId': 'p', 'name': 'Zavorne ploščice', 'qty': 1, 'unitPriceEur': 37.8}],
+        'totalEur': 37.8,
+        'vatEur': 6.82,
+        'deliveryAddress': 'a',
+        'status': status,
+      });
+      return (db, ref.id);
+    }
+
+    Future<void> openOrders(WidgetTester tester) async {
+      await goToTab(tester, 'Več');
+      await tester.tap(find.text('Moja naročila'));
+      await settle(tester);
+    }
+
+    testWidgets('preklic oddanega naročila: cancelled, not counted as invested', (tester) async {
+      final (db, id) = await withOrder('placed');
+      await pumpApp(tester, db: db);
+      await goToTab(tester, 'Garaža');
+      expect(textContaining('Vloženo: 1.837,80'), findsOneWidget);
+      await openOrders(tester);
+
+      await tester.tap(find.text('Prekliči'));
+      await settle(tester);
+      expect(find.text('Prekliči naročilo?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Prekliči'));
+      await settle(tester);
+
+      expect((await db.collection('orders').doc(id).get()).data()!['status'], 'cancelled');
+      expect(find.text('preklicano'), findsOneWidget);
+      expect(find.text('Prekliči'), findsNothing);
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      await goToTab(tester, 'Garaža');
+      expect(textContaining('Vloženo: 1.800,00'), findsOneWidget);
+    });
+
+    for (final status in ['confirmed', 'shipped', 'delivered']) {
+      testWidgets('potrjenega naročila ni mogoče preklicati: $status', (tester) async {
+        final (db, _) = await withOrder(status);
+        await pumpApp(tester, db: db);
+        await openOrders(tester);
+        expect(find.text('Prekliči'), findsNothing);
+      });
+    }
+  });
+
   test('Offer model exposes supplier delivery days', () {
     const p = Part(
       id: 'p', partNumber: 'n', name: 'x', sku: 's', category: 'c',

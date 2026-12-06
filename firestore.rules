@@ -28,7 +28,11 @@ service cloud.firestore {
         && request.resource.data.items.size() > 0
         && request.resource.data.vehicleId is string
         && exists(/databases/$(database)/documents/users/$(request.auth.uid)/vehicles/$(request.resource.data.vehicleId));
-      allow update, delete: if false;
+      // US-12: the owner may only cancel an order that is still placed, and change nothing else.
+      allow update: if signedIn() && resource.data.userId == request.auth.uid
+        && resource.data.status == 'placed' && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if false;
     }
 
     // Rezervacije: id dokumenta = workshopId_yyyyMMdd_HHmm, zato je en termin lahko zaseden samo enkrat.

@@ -137,6 +137,11 @@ class GarageViewModel extends ChangeNotifier {
   Future<WriteResult> deleteService(Vehicle v, ServiceRecord record) =>
       awaitWrite(_garage.deleteService(v.id, record.id));
 
+  /// US-12: only orders that are still placed can be cancelled by the user.
+  bool canCancel(PartOrder o) => o.status == 'placed';
+
+  Future<WriteResult> cancelOrder(PartOrder o) => awaitWrite(_orders.cancelOrder(o.id));
+
   // A4
   double investedIn(Vehicle v) => computeInvested(
     purchasePriceEur: v.purchasePriceEur,

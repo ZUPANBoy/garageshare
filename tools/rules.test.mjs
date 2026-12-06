@@ -124,12 +124,29 @@ describe('orders', () => {
     await assertFails(setDoc(doc(alice(), 'orders/o6'), noVehicle));
   });
 
-  test('user cannot change status or delete', async () => {
-    await env.withSecurityRulesDisabled((ctx) =>
-      setDoc(doc(ctx.firestore(), 'orders/mine'), { ...order(), createdAt: Timestamp.now() }),
+  const seedOrder = (id, overrides = {}) =>
+    env.withSecurityRulesDisabled((ctx) =>
+      setDoc(doc(ctx.firestore(), `orders/${id}`), { ...order(overrides), createdAt: Timestamp.now() }),
     );
+
+  test('user cannot set any other status or delete', async () => {
+    await seedOrder('mine');
     await assertFails(updateDoc(doc(alice(), 'orders/mine'), { status: 'delivered' }));
+    await assertFails(updateDoc(doc(alice(), 'orders/mine'), { status: 'confirmed' }));
     await assertFails(deleteDoc(doc(alice(), 'orders/mine')));
+  });
+
+  test('owner can cancel a placed order (US-12)', async () => {
+    await seedOrder('mine');
+    await assertSucceeds(updateDoc(doc(alice(), 'orders/mine'), { status: 'cancelled' }));
+  });
+
+  test('cancel is denied once confirmed, for other users, or with other fields', async () => {
+    await seedOrder('conf', { status: 'confirmed' });
+    await assertFails(updateDoc(doc(alice(), 'orders/conf'), { status: 'cancelled' }));
+    await seedOrder('mine');
+    await assertFails(updateDoc(doc(bob(), 'orders/mine'), { status: 'cancelled' }));
+    await assertFails(updateDoc(doc(alice(), 'orders/mine'), { status: 'cancelled', totalEur: 0 }));
   });
 
   test("reading: own orders with where userId == uid, not other users' orders", async () => {
