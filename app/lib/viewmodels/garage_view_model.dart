@@ -118,6 +118,8 @@ class GarageViewModel extends ChangeNotifier {
     return awaitWrite(r.done);
   }
 
+  Future<WriteResult> updateVehicle(Vehicle v) => awaitWrite(_garage.updateVehicle(v));
+
   Future<WriteResult> addService(Vehicle v, ServiceRecord record) =>
       awaitWrite(_garage.addService(v, record));
 

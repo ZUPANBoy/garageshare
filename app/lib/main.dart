@@ -14,6 +14,7 @@ import 'repositories/garage_repository.dart';
 import 'repositories/local_repository.dart';
 import 'repositories/notification_repository.dart';
 import 'repositories/order_repository.dart';
+import 'repositories/settings_repository.dart';
 import 'screens/home_shell.dart';
 import 'screens/s01_login_screen.dart';
 import 'session.dart';
@@ -23,6 +24,7 @@ import 'viewmodels/cart_view_model.dart';
 import 'viewmodels/catalog_view_model.dart';
 import 'viewmodels/garage_view_model.dart';
 import 'viewmodels/reminder_view_model.dart';
+import 'viewmodels/theme_view_model.dart';
 import 'widgets/states.dart';
 
 Future<void> main() async {
@@ -67,21 +69,35 @@ class GarageShareApp extends StatelessWidget {
         Provider.value(value: db),
         Provider.value(value: notifications),
         ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository)),
+        ChangeNotifierProvider(create: (_) => ThemeViewModel(SettingsRepository())..load()),
       ],
       child: const AuthGate(),
     );
   }
 }
 
-MaterialApp _materialApp(Widget home) => MaterialApp(
-  title: 'GarageShare',
-  debugShowCheckedModeBanner: false,
-  theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color(0xFF1B6E5A))),
-  locale: const Locale('sl'),
-  supportedLocales: const [Locale('sl')],
-  localizationsDelegates: GlobalMaterialLocalizations.delegates,
-  home: home,
-);
+const _seed = Color(0xFF1B6E5A);
+
+/// MaterialApp with light and dark themes; the mode comes from ThemeViewModel.
+class _AppFrame extends StatelessWidget {
+  const _AppFrame(this.home);
+  final Widget home;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'GarageShare',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorScheme: .fromSeed(seedColor: _seed)),
+    darkTheme: ThemeData(colorScheme: .fromSeed(seedColor: _seed, brightness: Brightness.dark)),
+    themeMode: context.watch<ThemeViewModel>().mode,
+    locale: const Locale('sl'),
+    supportedLocales: const [Locale('sl')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    home: home,
+  );
+}
+
+Widget _materialApp(Widget home) => _AppFrame(home);
 
 /// Shows S-01 when signed out, otherwise the app with per-user view models.
 /// The per-user providers sit above MaterialApp so every pushed route can read them.

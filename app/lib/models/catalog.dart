@@ -16,6 +16,8 @@ class ServiceTask {
     this.tools = const [],
     this.compatible = const [],
     this.partNumbers = const [],
+    this.big = false,
+    this.engines = const [],
   });
 
   final String id;
@@ -28,6 +30,12 @@ class ServiceTask {
   final List<String> compatible;
   final List<String> partNumbers;
 
+  /// `kind: "big"` in Firestore: a major job (timing belt, clutch), shown in its own section.
+  final bool big;
+
+  /// Engines the task applies to (name prefixes, e.g. "1.9 TDI"); empty = every engine.
+  final List<String> engines;
+
   factory ServiceTask.fromMap(String id, Map<String, dynamic> m) => ServiceTask(
     id: id,
     name: m['name'] as String? ?? '',
@@ -38,6 +46,8 @@ class ServiceTask {
     tools: _strings(m['tools']),
     compatible: _strings(m['compatible']),
     partNumbers: _strings(m['partNumbers']),
+    big: m['kind'] == 'big',
+    engines: _strings(m['engines']),
   );
 }
 

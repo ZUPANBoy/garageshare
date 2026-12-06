@@ -43,8 +43,14 @@ class CatalogViewModel extends ChangeNotifier {
 
   Offer offerOf(Part p) => Offer(p, _catalog?.suppliers[p.supplierId]);
 
-  List<ServiceTask> tasksFor(Vehicle? v) =>
-      tasks.where((t) => isCompatible(t.compatible, v?.label)).toList();
+  List<ServiceTask> tasksFor(Vehicle? v) => tasks
+      .where((t) => isCompatible(t.compatible, v?.label) && engineMatches(t.engines, v?.engine))
+      .toList();
+
+  /// Big jobs for this model that stay hidden until the vehicle's engine is entered.
+  bool hasEngineTasks(Vehicle v) =>
+      (v.engine ?? '').trim().isEmpty &&
+      tasks.any((t) => t.engines.isNotEmpty && isCompatible(t.compatible, v.label));
 
   /// Compatible offers of the task's parts, grouped by partNumber (in task order), each group
   /// sorted by price ascending. Parts without compatible offers are left out.

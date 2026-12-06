@@ -149,7 +149,7 @@
       "name": "Komplet zobatega jermena z napenjalcem",
       "sku": "MP-TB-KIT-004",
       "category": "Pogon",
-      "priceEur": 119.0,
+      "priceEur": 119,
       "supplierId": "s-motopart",
       "compatible": [
         "VW Golf IV"
@@ -165,42 +165,223 @@
       "priceEur": 11.2,
       "supplierId": "s-avtodeli",
       "compatible": [
-        "BMW 320d"
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-ploscice-sp-bmw",
+      "partNumber": "BP-F-E46",
+      "name": "Zavorne ploščice spredaj, E46 (komplet)",
+      "sku": "MP-BP-F-E46",
+      "category": "Zavore",
+      "priceEur": 45.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-ploscice-zad-ad",
+      "partNumber": "BP-R-012",
+      "name": "Zadnje zavorne ploščice (komplet)",
+      "sku": "AD-BP-R-012",
+      "category": "Zavore",
+      "priceEur": 29.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-ploscice-zad-mp",
+      "partNumber": "BP-R-012",
+      "name": "Zadnje zavorne ploščice (komplet)",
+      "sku": "MP-BP-R-012",
+      "category": "Zavore",
+      "priceEur": 27.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-filter-kabina-ad",
+      "partNumber": "CF-005",
+      "name": "Kabinski filter",
+      "sku": "AD-CF-005",
+      "category": "Filtri",
+      "priceEur": 14.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-filter-kabina-mp",
+      "partNumber": "CF-005",
+      "name": "Kabinski filter",
+      "sku": "MP-CF-005",
+      "category": "Filtri",
+      "priceEur": 12.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-filter-kabina-bmw",
+      "partNumber": "CF-E46",
+      "name": "Kabinski filter z aktivnim ogljem",
+      "sku": "AD-CF-E46",
+      "category": "Filtri",
+      "priceEur": 21.5,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-filter-zrak-bmw",
+      "partNumber": "AF-E46",
+      "name": "Zračni filter",
+      "sku": "AD-AF-E46",
+      "category": "Filtri",
+      "priceEur": 18.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-brisalci-ad",
+      "partNumber": "WB-600",
+      "name": "Metlice brisalcev (par)",
+      "sku": "AD-WB-600",
+      "category": "Brisalci",
+      "priceEur": 19.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-brisalci-mp",
+      "partNumber": "WB-600",
+      "name": "Metlice brisalcev (par)",
+      "sku": "MP-WB-600",
+      "category": "Brisalci",
+      "priceEur": 17.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-zavorna-tek-ad",
+      "partNumber": "BF-DOT4-1L",
+      "name": "Zavorna tekočina DOT 4, 1 L",
+      "sku": "AD-BF-DOT4",
+      "category": "Tekočine",
+      "priceEur": 9.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-zavorna-tek-mp",
+      "partNumber": "BF-DOT4-1L",
+      "name": "Zavorna tekočina DOT 4, 1 L",
+      "sku": "MP-BF-DOT4",
+      "category": "Tekočine",
+      "priceEur": 8.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p-sklopka-mp",
+      "partNumber": "CL-KIT-006",
+      "name": "Komplet sklopke z dvomasnim vztrajnikom",
+      "sku": "MP-CL-KIT-006",
+      "category": "Pogon",
+      "priceEur": 389,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
       ],
       "inStock": true
     }
   ],
   "tasks": [
     {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
       "id": "t-olje",
-      "name": "Menjava olja in oljnega filtra",
-      "description": "Redna menjava motornega olja in filtra.",
+      "name": "Menjava motornega olja",
+      "description": "Redna menjava motornega olja. Oljni filter je ločeno opravilo, običajno se menjata skupaj.",
       "intervalKm": 15000,
       "intervalMonths": 12,
       "steps": [
         "Segrejte motor, nato ga ugasnite in vozilo varno dvignite ali postavite na podstavke.",
         "Pod motor postavite posodo in odvijte odtočni čep.",
-        "Odvijte oljni filter in vstavite novega, tesnilo rahlo namažite z oljem.",
         "Privijte odtočni čep z novim tesnilom z momentom po priročniku vozila.",
         "Nalijte olje, preverite nivo na merilni palici in tesnjenje, nato zaženite motor."
       ],
       "tools": [
-        "Ključ za oljni filter",
         "Posoda za izpust olja",
         "Momentni ključ",
         "Dvigalo ali podstavki"
       ],
-      "compatible": [
-        "*"
-      ],
       "partNumbers": [
         "OIL-5W30-5L",
-        "OF-001",
-        "OF-320D",
         "DP-002"
       ]
     },
     {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
+      "id": "t-oljni-filter",
+      "name": "Menjava oljnega filtra",
+      "description": "Zamenjava oljnega filtra, običajno skupaj z menjavo olja.",
+      "intervalKm": 15000,
+      "intervalMonths": 12,
+      "steps": [
+        "Izpustite olje (glejte menjavo motornega olja).",
+        "Odvijte oljni filter ali pokrov ohišja filtra.",
+        "Vstavite nov filter, tesnilo rahlo namažite z oljem in privijte z roko oziroma z momentom po priročniku."
+      ],
+      "tools": [
+        "Ključ za oljni filter",
+        "Posoda za izpust olja"
+      ],
+      "partNumbers": [
+        "OF-001",
+        "OF-320D"
+      ]
+    },
+    {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
       "id": "t-zavore",
       "name": "Menjava sprednjih zavornih ploščic",
       "description": "Zamenjava ploščic (in po potrebi kolutov) na sprednji osi.",
@@ -219,15 +400,67 @@
         "Ključ za kolesa",
         "Spenjač za bat"
       ],
-      "compatible": [
-        "VW Golf IV"
-      ],
       "partNumbers": [
         "BP-F-010",
-        "BD-F-011"
+        "BD-F-011",
+        "BP-F-E46"
       ]
     },
     {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
+      "id": "t-zavore-zadaj",
+      "name": "Menjava zadnjih zavornih ploščic",
+      "description": "Zamenjava ploščic na zadnji osi. Pri nekaterih vozilih so zadaj bobni.",
+      "intervalKm": 60000,
+      "intervalMonths": 0,
+      "steps": [
+        "Vozilo varno dvignite in snemite zadnji kolesi.",
+        "Sprostite ročno zavoro in odvijte zavorni jarem.",
+        "Bat potisnite nazaj (pri nekaterih jarmih ga je treba zavrteti) in zamenjajte ploščice.",
+        "Vrnite jarem, privijte z momentom po priročniku in namestite kolesa.",
+        "Nekajkrat pritisnite zavorni pedal in preverite delovanje ročne zavore."
+      ],
+      "tools": [
+        "Dvigalo ali podstavki",
+        "Momentni ključ",
+        "Ključ za kolesa",
+        "Orodje za vračanje bata"
+      ],
+      "partNumbers": [
+        "BP-R-012"
+      ]
+    },
+    {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
+      "id": "t-kabinski-filter",
+      "name": "Menjava kabinskega filtra",
+      "description": "Filter zraka za potniški prostor (cvetni prah, prah).",
+      "intervalKm": 15000,
+      "intervalMonths": 12,
+      "steps": [
+        "Odprite pokrov ohišja filtra (pogosto za predalom pred sovoznikom ali pod vetrobranskim steklom).",
+        "Izvlecite star filter in očistite ohišje.",
+        "Vstavite nov filter v pravi smeri pretoka (puščica) in zaprite pokrov."
+      ],
+      "tools": [
+        "Izvijač"
+      ],
+      "partNumbers": [
+        "CF-005",
+        "CF-E46"
+      ]
+    },
+    {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
       "id": "t-zrak",
       "name": "Menjava zračnega filtra",
       "description": "Zamenjava filtra zraka v ohišju.",
@@ -241,11 +474,53 @@
       "tools": [
         "Izvijač"
       ],
+      "partNumbers": [
+        "AF-003",
+        "AF-E46"
+      ]
+    },
+    {
+      "kind": "small",
       "compatible": [
-        "VW Golf IV"
+        "*"
+      ],
+      "id": "t-brisalci",
+      "name": "Menjava metlic brisalcev",
+      "description": "Gumijaste metlice se starajo, menjava enkrat letno.",
+      "intervalKm": 0,
+      "intervalMonths": 12,
+      "steps": [
+        "Dvignite ročico brisalca.",
+        "Odpnite staro metlico.",
+        "Pripnite novo metlico in ročico previdno spustite."
+      ],
+      "tools": [],
+      "partNumbers": [
+        "WB-600"
+      ]
+    },
+    {
+      "kind": "small",
+      "compatible": [
+        "*"
+      ],
+      "id": "t-zavorna-tekocina",
+      "name": "Menjava zavorne tekočine",
+      "description": "Zavorna tekočina vpija vlago, menjava na dve leti.",
+      "intervalKm": 0,
+      "intervalMonths": 24,
+      "steps": [
+        "Iz posode izsesajte staro tekočino in nalijte novo.",
+        "Zračite zavore od najbolj oddaljenega kolesa proti najbližjemu, dokler ne priteče čista tekočina.",
+        "Preverite nivo in trdnost zavornega pedala."
+      ],
+      "tools": [
+        "Ključ za odzračevalni vijak",
+        "Cevka in posoda",
+        "Pomočnik ali naprava za zračenje"
       ],
       "partNumbers": [
-        "AF-003"
+        "BF-DOT4-1L"
       ]
     },
     {
@@ -271,6 +546,44 @@
       ],
       "partNumbers": [
         "TB-KIT-004"
+      ],
+      "kind": "big",
+      "engines": [
+        "1.9 TDI",
+        "1.9 SDI"
+      ]
+    },
+    {
+      "id": "t-sklopka",
+      "name": "Menjava sklopke in dvomasnega vztrajnika",
+      "description": "Zahtevno opravilo: menjalnik je treba sneti. Priporočena je delavnica z dvigalom.",
+      "intervalKm": 150000,
+      "intervalMonths": 0,
+      "steps": [
+        "Vozilo dvignite na dvigalo in odklopite akumulator.",
+        "Odstranite pogonske gredi in podprite motor.",
+        "Odvijte in snemite menjalnik.",
+        "Zamenjajte vztrajnik, lamelo, potisno ploščo in izklopni ležaj.",
+        "Centrirajte lamelo, namestite menjalnik in privijte z momenti po priročniku."
+      ],
+      "tools": [
+        "Dvigalo",
+        "Dvigalka za menjalnik",
+        "Centrirni trn",
+        "Momentni ključ"
+      ],
+      "kind": "big",
+      "compatible": [
+        "VW Golf IV",
+        "BMW Serija 3 (E46)"
+      ],
+      "engines": [
+        "1.9 TDI",
+        "320d",
+        "330d"
+      ],
+      "partNumbers": [
+        "CL-KIT-006"
       ]
     }
   ],
@@ -279,7 +592,7 @@
       "id": "w-skupnostna",
       "name": "Skupnostna delavnica (demo)",
       "address": "Ljubljana",
-      "pricePerHourEur": 12.0,
+      "pricePerHourEur": 12,
       "tools": [
         "Dvigalo",
         "Momentni ključi",
@@ -301,7 +614,7 @@
       "id": "w-garaza",
       "name": "Samopostrežna garaža (demo)",
       "address": "Ljubljana",
-      "pricePerHourEur": 9.0,
+      "pricePerHourEur": 9,
       "tools": [
         "Jama",
         "Osnovno orodje"
@@ -439,7 +752,7 @@
     {
       "id": "m-320d-01",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2005,
       "odometerKm": 185000,
       "priceEur": 4500,
@@ -449,7 +762,7 @@
     {
       "id": "m-320d-02",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2006,
       "odometerKm": 240000,
       "priceEur": 4090,
@@ -459,7 +772,7 @@
     {
       "id": "m-320d-03",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2003,
       "odometerKm": 210000,
       "priceEur": 3650,
@@ -469,7 +782,7 @@
     {
       "id": "m-320d-04",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2001,
       "odometerKm": 240000,
       "priceEur": 2920,
@@ -479,7 +792,7 @@
     {
       "id": "m-320d-05",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 1999,
       "odometerKm": 220000,
       "priceEur": 2790,
@@ -489,7 +802,7 @@
     {
       "id": "m-320d-06",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2005,
       "odometerKm": 265000,
       "priceEur": 3560,
@@ -499,7 +812,7 @@
     {
       "id": "m-320d-07",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2000,
       "odometerKm": 265000,
       "priceEur": 2380,
@@ -509,7 +822,7 @@
     {
       "id": "m-320d-08",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 1999,
       "odometerKm": 200000,
       "priceEur": 3040,
@@ -519,7 +832,7 @@
     {
       "id": "m-320d-09",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2006,
       "odometerKm": 225000,
       "priceEur": 4330,
@@ -529,7 +842,7 @@
     {
       "id": "m-320d-10",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2006,
       "odometerKm": 220000,
       "priceEur": 4430,
@@ -539,7 +852,7 @@
     {
       "id": "m-320d-11",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2003,
       "odometerKm": 165000,
       "priceEur": 4040,
@@ -549,7 +862,7 @@
     {
       "id": "m-320d-12",
       "make": "BMW",
-      "model": "320d",
+      "model": "Serija 3 (E46)",
       "year": 2003,
       "odometerKm": 275000,
       "priceEur": 3200,

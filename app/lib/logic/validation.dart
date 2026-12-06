@@ -60,6 +60,13 @@ String? validateKm(String? input) {
   return null;
 }
 
+/// Editing a vehicle: the odometer cannot go below its current value.
+String? validateKmNotBelow(String? input, int minKm) {
+  final v = parseInt(input);
+  if (v != null && v < minKm) return 'Stanje ne sme biti manjše od $minKm km';
+  return null;
+}
+
 /// Optional money field (purchase price, cost).
 String? validateOptionalMoney(String? input) {
   final s = (input ?? '').trim();

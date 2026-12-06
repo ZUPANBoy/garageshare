@@ -44,7 +44,7 @@ Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, p
 | ID | Zgodba | MoSCoW |
 |---|---|---|
 | US-01 | Kot uporabnik se želim registrirati in prijaviti z e-naslovom, da so moji podatki shranjeni in dostopni na vsaki napravi. | Must |
-| US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno), da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
+| US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno) z izbiro znamke, modela in motorja s seznama ter ga pozneje urediti, da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
 | US-03 | Kot uporabnik želim v dnevnik zapisati opravljen servis, tudi pretekli (datum, kilometri, strošek), da imam pregled nad vzdrževanjem. | Must |
 | US-04 | Kot uporabnik želim za opravilo videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
 | US-05 | Kot uporabnik želim dele dati v košarico in oddati naročilo za izbrano vozilo, da mi jih ni treba iskati po več trgovinah. | Must |
@@ -101,15 +101,36 @@ Scenario: neveljavni podatki
   When tapne »Shrani«
   Then vozilo se ne shrani
   And ob polju se izpiše razlog napake
+
+Scenario: izbira s seznama
+  Given uporabnik je na zaslonu »Novo vozilo«
+  When v polje »Znamka« vpiše »vw« in s seznama izbere »VW«
+  And v polje »Model« vpiše »golf« in izbere »Golf IV« (1997–2003)
+  And vpiše letnik 2001
+  And v polje »Motor« vpiše »tdi« in izbere »1.9 TDI 66 kW (90 KM)« (dizel)
+  Then se vozilo shrani z motorjem »1.9 TDI 66 kW (90 KM)«
+
+Scenario: vozila ni na seznamu
+  Given uporabnik je na zaslonu »Novo vozilo«
+  When vpiše znamko in model, ki ju ni na seznamu (npr. »Lada«, »Niva«)
+  Then se vozilo vseeno shrani s prosto vpisanim besedilom
+
+Scenario: urejanje vozila
+  Given ima vozilo v »Garaži« stanje 214000 km in nima vpisanega motorja
+  When uporabnik tapne »Uredi«, izbere motor in tapne »Shrani«
+  Then se motor shrani
+  And stanja km ni mogoče zmanjšati pod 214000 (sporočilo »Stanje ne sme biti manjše od 214000 km«)
 ```
 Nakupna cena je neobvezna. Brez nje se v vloženi denar šteje 0 €.
+
+Seznam znamk, modelov (generacij z leti izdelave) in motorjev (moč v kW in KM, gorivo) je ročno pripravljen katalog v aplikaciji (`app/assets/vehicle_catalog.json`). Seznam se med tipkanjem oži (male/velike črke in šumniki se ne upoštevajo). Ob izbiri druge znamke se model in motor počistita, ob izbiri drugega modela pa motor. Če letnik ni v letih izdelave izbrane generacije, se pod poljem izpiše opozorilo (npr. »Golf IV se je izdeloval 1997–2003«), shranjevanje pa ni blokirano.
 
 #### US-03 Servisni dnevnik
 ```gherkin
 Scenario: nov zapis
   Given vozilo ima 214000 km
   And uporabnik je na zaslonu »Nov zapis«
-  When izbere opravilo »Menjava olja in oljnega filtra«, vnese današnji datum, 214500 km in strošek 45,90 €
+  When izbere opravilo »Menjava motornega olja«, vnese današnji datum, 214500 km in strošek 45,90 €
   And tapne »Shrani«
   Then zapis se pojavi v dnevniku
   And stanje kilometrov vozila je 214500
@@ -199,7 +220,7 @@ Scenario: zamuda
   And je interval opravila 15000 km ali 12 mesecev
   And ima vozilo 220000 km
   When uporabnik odpre »Opravila«
-  Then je »Menjava olja in oljnega filtra« na vrhu s stanjem »Zamuda«
+  Then je »Menjava motornega olja« na vrhu s stanjem »Zamuda«
   And razlog pove, da je mesečni interval potekel pred 2 mesecema
 
 Scenario: kmalu
@@ -218,6 +239,14 @@ Scenario: povzetek na začetnem zaslonu
   Given ima vozilo več opravil v stanju »Zamuda« ali »Kmalu«
   When uporabnik odpre »Domov«
   Then vidi največ 3 najnujnejša opravila
+
+Scenario: veliki servis glede na motor
+  Given ima vozilo »VW Golf IV« brez vpisanega motorja
+  When uporabnik odpre »Opravila«
+  Then vidi razdelek »Mali servis« (olje, oljni filter, sprednje in zadnje zavore, kabinski in zračni filter, brisalci, zavorna tekočina)
+  And namesto velikih servisov poziv »Vnesite motor vozila«
+  When vozilu vpiše motor »1.9 TDI 81 kW (110 KM)«
+  Then se v razdelku »Veliki servis« prikažeta »Menjava zobatega jermena« in »Menjava sklopke in dvomasnega vztrajnika«
 ```
 
 #### US-08 Iskanje delov
@@ -352,6 +381,8 @@ Skice zaslonov: `docs/img/` (TODO: dodaj skice ali posnetke zaslona, npr. Figma,
 
 Spodnja navigacija: **Domov**, **Garaža**, **Opravila**, **Deli**, **Več** (delavnice, naročila, rezervacije, profil).
 
+Videz: svetla ali temna tema (Material 3, ista barva) ali sledenje nastavitvi telefona. Izbira v S-15 »Videz« se shrani lokalno na napravi.
+
 ### Tok zaslonov
 ```mermaid
 flowchart TD
@@ -380,11 +411,11 @@ flowchart TD
 |---|---|---|---|
 | S-01 | Prijava | e-naslov, geslo, »Prijava«, »Registracija« | US-01 |
 | S-02 | Domov | opomnik v aplikaciji (US-11), izbrano vozilo, stanje km, največ 3 priporočila, vrednost in vloženo | US-01, US-07, US-09, US-10, US-11 |
-| S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo« | US-02, US-10 |
-| S-04 | Novo vozilo | znamka, model, letnik, motor (neobvezno), km, nakupna cena (neobvezno), »Shrani« | US-02 |
+| S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo«, pri vozilu motor in »Uredi« | US-02, US-10 |
+| S-04 | Novo vozilo / Uredi vozilo | znamka, model in motor (neobvezno) s seznamom predlogov, ki se oži med tipkanjem (model z leti izdelave, motor s kW, KM in gorivom), letnik z opozorilom, km, nakupna cena (neobvezno), »Shrani« | US-02 |
 | S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški | US-03 |
 | S-06 | Nov zapis | opravilo, datum (tudi pretekli), km, strošek, opomba, »Shrani« | US-03 |
-| S-07 | Opravila | opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog | US-07 |
+| S-07 | Opravila | razdelka »Mali servis« in »Veliki servis«, v vsakem opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog; brez motorja poziv »Vnesite motor vozila« | US-07 |
 | S-08 | Podrobnosti opravila | koraki, orodje, deli s ponudbami, »V košarico«, »Dodaj zadnji servis« | US-04, US-05, US-07 |
 | S-09 | Košarica | artikli, količine, skupaj z DDV, izbira vozila, »Naprej« | US-05 |
 | S-10 | Potrditev naročila | naslov dostave, povzetek, »Oddaj naročilo« | US-05 |
@@ -392,7 +423,7 @@ flowchart TD
 | S-12 | Izbira termina | izbira dneva (naslednjih 14 dni, samo odprti dnevi), termini s stanjem prosto, zasedeno, vaš termin, minilo (sprotno), »Rezerviraj« | US-06 |
 | S-13 | Moja naročila | seznam naročil in stanja | US-05, US-12 |
 | S-14 | Moje rezervacije | seznam rezervacij, »Prekliči« | US-06, US-12 |
-| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, odjava | US-01, US-06, US-11, US-12 |
+| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, »Videz« (Sistem, Svetla, Temna), odjava | US-01, US-06, US-11, US-12 |
 | S-16 | Iskanje delov | iskalno polje, stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
 | S-17 | Vrednost vozila | ocena in razpon, število oglasov, mesec podatkov, vloženo, razlika, razčlenitev vloženega | US-09, US-10 |
 
@@ -441,6 +472,7 @@ Poslovna logika (`logic/`) so čiste funkcije brez Firebase in Flutter odvisnost
 | Iskanje delov na napravi | Firestore nima iskanja po besedilu. Katalog je majhen in v predpomnilniku, zato se filtrira v pomnilniku (NFR-10). |
 | Vrednotenje z lastnim modelom nad tržnimi oglasi | Zunanji API-ji za vrednotenje so komercialni. Linearna regresija nad oglasi v zbirki je razložljiva in preizkusljiva (A5). |
 | Košarica samo lokalno | Ni potrebe po sinhronizaciji, košarica je začasna. |
+| Katalog vozil kot datoteka v aplikaciji | Seznam znamk, modelov in motorjev je statičen in potreben tudi brez povezave; plačljivih API-jev za podatke o vozilih ne uporabljamo. |
 
 ---
 
@@ -484,6 +516,7 @@ erDiagram
   TASK {
     string id PK
     string name
+    string kind
     int intervalKm
     int intervalMonths
   }
@@ -532,7 +565,7 @@ erDiagram
 |---|---|---|
 | `users/{uid}/vehicles/{vehicleId}` | vozila uporabnika (garaža) | lastnik |
 | `users/{uid}/vehicles/{vehicleId}/services/{serviceId}` | servisni zapisi | lastnik |
-| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible` | skrbnik |
+| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible`, `kind` (`small` mali servis, `big` veliki servis), `engines` (neobvezno) | skrbnik |
 | `parts/{partId}` | ponudbe delov: `partNumber`, cena z DDV, dobavitelj, `compatible`, zaloga | skrbnik |
 | `suppliers/{supplierId}` | dobavitelji, dobavni rok | skrbnik |
 | `workshops/{workshopId}` | delavnice, odpiralni čas, dolžina termina | skrbnik |
@@ -540,7 +573,9 @@ erDiagram
 | `orders/{orderId}` | naročila z `items[]` in `vehicleId` | uporabnik (ustvari), skrbnik (stanje) |
 | `bookings/{workshopId}_{yyyyMMdd_HHmm}` | rezervacije, id jamči en termin = ena rezervacija | uporabnik |
 
-Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združljivost: vozilo ima oznako `"<make> <model>"`, del ali opravilo je združljivo, če `compatible` vsebuje to oznako ali `"*"`.
+Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združljivost: vozilo ima oznako `"<make> <model>"`, del ali opravilo je združljivo, če `compatible` vsebuje to oznako ali `"*"`. Opravilo z neprazno tabelo `engines` (npr. `["1.9 TDI"]`) velja samo za vozila, katerih motor se začne s katerim od teh nizov (male/velike črke in presledki se ne upoštevajo); vozilo brez vpisanega motorja takih opravil ne vidi.
+
+Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motorji z gorivom, kW in KM) ni v Firestore, ampak je statična datoteka v aplikaciji (`app/assets/vehicle_catalog.json`): podatki se ne spreminjajo, delujejo brez povezave in ne potrebujejo pravil. Shrani se samo izbrano besedilo v polja `make`, `model` in `engine`.
 
 ### Tabele atributov (izbrane)
 **vehicle**
@@ -549,7 +584,7 @@ Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združlj
 | make | string | da | 1 do 40 znakov |
 | model | string | da | 1 do 40 znakov |
 | year | int | da | 1950 do tekoče leto |
-| engine | string | ne | do 60 znakov |
+| engine | string | ne | do 60 znakov; ob izbiri s seznama oblika »1.9 TDI 66 kW (90 KM)« |
 | odometerKm | int | da | 0 ali več |
 | purchasePriceEur | double | ne | 0 ali več |
 | createdAt | timestamp | da | strežniški čas |
@@ -759,7 +794,7 @@ stateDiagram-v2
 |---|---|
 | Vhod | iskalni niz, vozilo (lahko prazno), stikalo »Samo za moje vozilo«, katalog delov |
 | Izhod | seznam ponudb, razvrščen po ceni naraščajoče |
-| Pravilo | Niz in polja `name`, `sku`, `partNumber`, `category` se normalizirajo (male črke, brez šumnikov in presledkov na robovih). Del se prikaže, če normaliziran niz najde v katerem polju. Če je stikalo vklopljeno, mora biti `compatible` enak `"*"` ali oznaki vozila. |
+| Pravilo | Niz in polja `name`, `sku`, `partNumber`, `category` se normalizirajo (male črke, brez šumnikov in drugih naglasov, npr. ë, é, ter brez presledkov na robovih). Del se prikaže, če normaliziran niz najde v katerem polju. Če je stikalo vklopljeno, mora biti `compatible` enak `"*"` ali oznaki vozila. |
 | Robni primeri | prazen niz: prikaže se ves (filtriran) katalog. Ni zadetkov: sporočilo z iskanim nizom. |
 | Primer | niz `ploscice` najde »Sprednje zavorne ploščice (komplet)« |
 
@@ -778,12 +813,12 @@ stateDiagram-v2
 | Zgodba | MoSCoW | Zasloni | Podatki, algoritmi | Testi | Stanje |
 |---|---|---|---|---|---|
 | US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji: `login_screen_test`, `must_stories_test` | 🟡 |
-| US-02 | Must | S-03, S-04 | `vehicles` | 2 scenarija: `must_stories_test`, `validation_test` | 🟡 |
+| US-02 | Must | S-03, S-04 | `vehicles`, katalog vozil | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `vehicle_catalog_test`, `validation_test` | 🟡 |
 | US-03 | Must | S-05, S-06 | `services` | 4 scenariji: `must_stories_test`, `validation_test` (offline: ročni test NFR-02) | 🟡 |
 | US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija: `must_stories_test` | 🟡 |
 | US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
-| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 4 scenariji: `must_stories_test`, `service_due_test` | 🟡 |
+| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `service_due_test`, `vehicle_catalog_test` | 🟡 |
 | US-08 | Must | S-16 | `parts`, A6 | 4 scenariji: `must_stories_test`, `part_search_test` | 🟡 |
 | US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji: `must_stories_test`, `valuation_test` | 🟡 |
 | US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji: `must_stories_test`, `money_test` | 🟡 |

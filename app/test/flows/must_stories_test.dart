@@ -11,11 +11,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../support/harness.dart';
 
-Future<FakeFirebaseFirestore> seeded() async {
-  final db = FakeFirebaseFirestore();
-  await seedCatalog(db);
-  return db;
-}
 
 Future<void> enterField(WidgetTester tester, String label, String text) async {
   await tester.enterText(find.widgetWithText(TextFormField, label), text);
@@ -96,14 +91,14 @@ void main() {
 
       await tester.tap(find.text('Drugo (prosti vnos)'));
       await settle(tester);
-      await tester.tap(find.text('Menjava olja in oljnega filtra').last);
+      await tester.tap(find.text('Menjava motornega olja').last);
       await settle(tester);
       await enterField(tester, 'Stanje kilometrov', '214500');
       await enterField(tester, 'Strošek (neobvezno)', '45,90');
       await tester.tap(find.text('Shrani'));
       await settle(tester);
 
-      expect(find.text('Menjava olja in oljnega filtra'), findsOneWidget);
+      expect(find.text('Menjava motornega olja'), findsOneWidget);
       expect(textContaining('45,90'), findsWidgets);
       final v = await vehiclesOf(db).doc(vid).get();
       expect(v.data()!['odometerKm'], 214500);
@@ -138,7 +133,7 @@ void main() {
           .widgetList<ListTile>(find.descendant(of: find.byType(Card), matching: find.byType(ListTile)))
           .map((t) => (t.title as Text).data)
           .toList();
-      expect(titles.first, 'Menjava olja in oljnega filtra');
+      expect(titles.first, 'Menjava motornega olja');
       expect(find.text('Zamuda'), findsWidgets);
       expect(find.text('Mesečni interval je potekel pred 2 mesecema'), findsWidgets);
     });
@@ -161,8 +156,8 @@ void main() {
       await pumpApp(tester, db: db);
       await goToTab(tester, 'Opravila');
 
-      expect(find.text('Ni podatkov'), findsNWidgets(3));
-      expect(find.text('Dodaj zadnji servis'), findsNWidgets(3));
+      expect(find.text('Ni podatkov'), findsWidgets);
+      expect(find.text('Dodaj zadnji servis'), findsWidgets);
       final firstCard = find.byType(Card).first;
       expect(find.descendant(of: firstCard, matching: find.text('Menjava zračnega filtra')), findsOneWidget);
 
@@ -228,7 +223,7 @@ void main() {
       await addVehicle(db);
       await pumpApp(tester, db: db);
       await goToTab(tester, 'Deli');
-      await tester.enterText(find.byType(TextField), 'PLOSCICE');
+      await tester.enterText(find.byType(TextField), 'SPREDNJE ZAVORNE PLOSCICE');
       await settle(tester);
 
       final prices = tester

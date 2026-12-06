@@ -116,6 +116,7 @@ class _VehicleCard extends StatelessWidget {
             leading: const Icon(Icons.directions_car),
             title: Text('${v.label} (${v.year})'),
             subtitle: Text([
+              if ((v.engine ?? '').isNotEmpty) v.engine!,
               km(v.odometerKm),
               valuation == null ? 'Ocena: ni dovolj podatkov' : 'Ocena: ${eur(valuation.value)}',
               'Vloženo: ${eur(garage.investedIn(v))}',
@@ -128,6 +129,12 @@ class _VehicleCard extends StatelessWidget {
           OverflowBar(
             alignment: MainAxisAlignment.end,
             children: [
+              TextButton(
+                child: const Text('Uredi'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => NewVehicleScreen(vehicle: v)),
+                ),
+              ),
               TextButton(
                 child: const Text('Servisni dnevnik'),
                 onPressed: () => Navigator.of(context).push(

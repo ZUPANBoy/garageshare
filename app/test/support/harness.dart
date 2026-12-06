@@ -74,6 +74,13 @@ Future<void> seedCatalog(FakeFirebaseFirestore db) async {
   }
 }
 
+/// An in-memory Firestore with the seed catalog loaded.
+Future<FakeFirebaseFirestore> seeded() async {
+  final db = FakeFirebaseFirestore();
+  await seedCatalog(db);
+  return db;
+}
+
 CollectionReference<Map<String, dynamic>> vehiclesOf(FirebaseFirestore db) =>
     db.collection('users').doc(uid).collection('vehicles');
 

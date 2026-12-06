@@ -28,7 +28,7 @@ void main() {
   testWidgets('with permission: a notification when a task becomes ZAMUDA', (tester) async {
     final n = FakeNotifications();
     await pumpApp(tester, db: await overdueOil(), notifications: n, prefs: {'reminders_$uid': true});
-    expect(n.shown, ['Servis zamuja: Menjava olja in oljnega filtra (VW Golf IV)']);
+    expect(n.shown, ['Servis zamuja: Menjava motornega olja (VW Golf IV)']);
     expect(find.text('Opomnik'), findsNothing);
   });
 
@@ -50,7 +50,7 @@ void main() {
     await goToTab(tester, 'Domov');
     expect(n.shown, isEmpty);
     expect(find.text('Opomnik'), findsOneWidget);
-    expect(find.text('Menjava olja in oljnega filtra (VW Golf IV)'), findsOneWidget);
+    expect(find.text('Menjava motornega olja (VW Golf IV)'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Zapri opomnik'));
     await settle(tester);

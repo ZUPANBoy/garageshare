@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../viewmodels/auth_view_model.dart';
 import '../viewmodels/reminder_view_model.dart';
+import '../viewmodels/theme_view_model.dart';
 import 's11_workshops_screen.dart';
 import 's13_my_orders_screen.dart';
 import 's14_my_bookings_screen.dart';
@@ -18,6 +19,7 @@ class MoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.read<AuthViewModel>();
     final reminders = context.watch<ReminderViewModel>();
+    final theme = context.watch<ThemeViewModel>();
     return Scaffold(
       appBar: AppBar(title: const Text('Več')),
       body: ListView(
@@ -53,6 +55,23 @@ class MoreScreen extends StatelessWidget {
             subtitle: Text(reminders.statusText),
             value: reminders.enabled,
             onChanged: reminders.setEnabled,
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.dark_mode_outlined),
+            title: const Text('Videz'),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: SegmentedButton<ThemeMode>(
+                segments: const [
+                  ButtonSegment(value: ThemeMode.system, label: Text('Sistem')),
+                  ButtonSegment(value: ThemeMode.light, label: Text('Svetla')),
+                  ButtonSegment(value: ThemeMode.dark, label: Text('Temna')),
+                ],
+                selected: {theme.mode},
+                onSelectionChanged: (s) => theme.setMode(s.first),
+              ),
+            ),
           ),
           const Divider(),
           ListTile(

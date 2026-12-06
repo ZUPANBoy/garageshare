@@ -36,6 +36,13 @@ class GarageRepository {
     return (id: ref.id, done: done);
   }
 
+  /// Edits make, model, year, engine, odometer and price; cleared optional fields are removed.
+  Future<void> updateVehicle(Vehicle v) => _vehicles.doc(v.id).update({
+    ...v.toMap(),
+    if ((v.engine ?? '').isEmpty) 'engine': FieldValue.delete(),
+    if (v.purchasePriceEur == null) 'purchasePriceEur': FieldValue.delete(),
+  });
+
   Stream<List<ServiceRecord>> watchServices(String vehicleId) =>
       _services(vehicleId).snapshots().map((s) {
         final list = s.docs.map((d) => ServiceRecord.fromMap(d.id, decode(d.data()))).toList();

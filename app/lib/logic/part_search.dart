@@ -4,7 +4,7 @@ import 'compatibility.dart';
 
 const _diacritics = {
   'č': 'c', 'ć': 'c', 'š': 's', 'ž': 'z', 'đ': 'd',
-  'ä': 'a', 'ö': 'o', 'ü': 'u', 'ß': 'ss', 'é': 'e', 'á': 'a', 'í': 'i', 'ó': 'o', 'ú': 'u',
+  'ä': 'a', 'ö': 'o', 'ü': 'u', 'ß': 'ss', 'é': 'e', 'è': 'e', 'ë': 'e', 'ê': 'e', 'á': 'a', 'à': 'a', 'í': 'i', 'ó': 'o', 'ô': 'o', 'ú': 'u', 'ç': 'c',
 };
 
 /// Lower case, without Slovenian (and common) diacritics, trimmed.
