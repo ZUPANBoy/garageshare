@@ -77,6 +77,41 @@ void main() {
       expect(find.text('Znesek ne sme biti negativen'), findsOneWidget);
       expect((await vehiclesOf(db).get()).docs, isEmpty);
     });
+
+    testWidgets('brisanje vozila: gone with its log, not in garage totals', (tester) async {
+      final db = await seeded();
+      final golf = await addVehicle(db, price: 1800);
+      await addRecord(db, golf, taskId: 't-olje', date: monthsAgo(3), km: 214000, cost: 45.90);
+      await addRecord(db, golf, title: 'Zavore', date: monthsAgo(2), km: 214000, cost: 120);
+      await addVehicle(db, make: 'Fiat', model: 'Punto', year: 2005, km: 150000, price: 1000);
+      await pumpApp(tester, db: db);
+      await goToTab(tester, 'Garaža');
+      expect(textContaining('2.965,90'), findsOneWidget); // skupaj vloženo pred brisanjem
+
+      await tester.tap(find.text('Izbriši').first);
+      await settle(tester);
+      expect(find.text('Izbriši vozilo?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Izbriši'));
+      await settle(tester);
+
+      expect(find.text('Vozilo izbrisano'), findsOneWidget);
+      expect(textContaining('VW Golf IV'), findsNothing);
+      expect((await vehiclesOf(db).doc(golf).get()).exists, isFalse);
+      expect((await vehiclesOf(db).doc(golf).collection('services').get()).docs, isEmpty);
+      expect(textContaining('1.000,00'), findsWidgets); // samo Punto
+    });
+
+    testWidgets('brisanje vozila: "Ne" keeps the vehicle', (tester) async {
+      final db = await seeded();
+      final vid = await addVehicle(db);
+      await pumpApp(tester, db: db);
+      await goToTab(tester, 'Garaža');
+      await tester.tap(find.text('Izbriši'));
+      await settle(tester);
+      await tester.tap(find.text('Ne'));
+      await settle(tester);
+      expect((await vehiclesOf(db).doc(vid).get()).exists, isTrue);
+    });
   });
 
   group('US-03 Servisni dnevnik', () {

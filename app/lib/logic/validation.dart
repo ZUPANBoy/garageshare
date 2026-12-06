@@ -62,7 +62,7 @@ String? validateKm(String? input) {
   return null;
 }
 
-/// Editing a vehicle: the odometer cannot go below its current value.
+/// Editing a vehicle: the odometer cannot go below the highest km in its service log.
 String? validateKmNotBelow(String? input, int minKm) {
   final v = parseInt(input);
   if (v != null && v < minKm) return tr('Stanje ne sme biti manjše od $minKm km', 'Odometer cannot be lower than $minKm km');

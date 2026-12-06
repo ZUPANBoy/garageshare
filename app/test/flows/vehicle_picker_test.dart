@@ -105,9 +105,10 @@ void main() {
       find.text('Menjava sklopke in dvomasnega vztrajnika'), 300, scrollable: visibleList);
   });
 
-  testWidgets('editing cannot lower the odometer', (tester) async {
+  testWidgets('stanje km pod servisnim dnevnikom: not saved', (tester) async {
     final db = await seeded();
-    await addVehicle(db, km: 214000);
+    final vid = await addVehicle(db, km: 220000);
+    await addRecord(db, vid, date: monthsAgo(1), km: 214000);
     await pumpApp(tester, db: db);
     await goToTab(tester, 'Garaža');
     await tester.tap(find.text('Uredi'));
@@ -116,6 +117,21 @@ void main() {
     await tester.tap(find.text('Shrani'));
     await settle(tester);
     expect(find.text('Stanje ne sme biti manjše od 214000 km'), findsOneWidget);
+    expect((await vehiclesOf(db).doc(vid).get()).data()!['odometerKm'], 220000);
+  });
+
+  testWidgets('editing may lower a mistyped odometer down to the service log', (tester) async {
+    final db = await seeded();
+    final vid = await addVehicle(db, km: 2140000);
+    await addRecord(db, vid, date: monthsAgo(1), km: 214000);
+    await pumpApp(tester, db: db);
+    await goToTab(tester, 'Garaža');
+    await tester.tap(find.text('Uredi'));
+    await settle(tester);
+    await tester.enterText(field('Stanje kilometrov'), '214000');
+    await tester.tap(find.text('Shrani'));
+    await settle(tester);
+    expect((await vehiclesOf(db).doc(vid).get()).data()!['odometerKm'], 214000);
   });
 
   testWidgets('Videz: switching to dark mode', (tester) async {

@@ -106,6 +106,31 @@ class _VehicleCard extends StatelessWidget {
   const _VehicleCard(this.v);
   final Vehicle v;
 
+  Future<void> _delete(BuildContext context) async {
+    final garage = context.read<GarageViewModel>();
+    // The card disappears with the vehicle, so keep the messenger of the screen.
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Izbriši vozilo?', 'Delete the vehicle?')),
+        content: Text(tr(
+          '${v.label} in njegov servisni dnevnik bosta izbrisana. Naročila ostanejo v »Mojih naročilih«.',
+          '${v.label} and its service log will be deleted. Orders stay in "My orders".',
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(tr('Ne', 'No'))),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(tr('Izbriši', 'Delete'))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final result = await garage.deleteVehicle(v);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(result.message ?? tr('Vozilo izbrisano', 'Vehicle deleted'))));
+  }
+
   @override
   Widget build(BuildContext context) {
     final garage = context.watch<GarageViewModel>();
@@ -151,6 +176,10 @@ class _VehicleCard extends StatelessWidget {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => VehicleValueScreen(vehicleId: v.id)),
                 ),
+              ),
+              TextButton(
+                child: Text(tr('Izbriši', 'Delete')),
+                onPressed: () => _delete(context),
               ),
             ],
           ),

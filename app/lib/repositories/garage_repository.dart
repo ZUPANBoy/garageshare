@@ -60,4 +60,30 @@ class GarageRepository {
     }
     return batch.commit();
   }
+
+  /// Saves an edited record and raises the odometer the same way as [addService]. An edit never
+  /// lowers the odometer: a typo is fixed by editing the record, then the vehicle (US-02, US-03).
+  Future<void> updateService(Vehicle vehicle, ServiceRecord record) {
+    final batch = _db.batch();
+    batch.set(_services(vehicle.id).doc(record.id), record.toMap());
+    if (record.odometerKm > vehicle.odometerKm) {
+      batch.update(_vehicles.doc(vehicle.id), {'odometerKm': record.odometerKm});
+    }
+    return batch.commit();
+  }
+
+  Future<void> deleteService(String vehicleId, String serviceId) =>
+      _services(vehicleId).doc(serviceId).delete();
+
+  /// Deletes the vehicle together with its service log in one batch (Firestore does not delete
+  /// subcollections with their parent). Offline, the record ids come from the local cache.
+  Future<void> deleteVehicle(String vehicleId) async {
+    final records = await _services(vehicleId).get();
+    final batch = _db.batch();
+    for (final d in records.docs) {
+      batch.delete(d.reference);
+    }
+    batch.delete(_vehicles.doc(vehicleId));
+    await batch.commit();
+  }
 }

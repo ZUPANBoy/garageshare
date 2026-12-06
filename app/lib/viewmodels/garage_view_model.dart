@@ -121,8 +121,21 @@ class GarageViewModel extends ChangeNotifier {
 
   Future<WriteResult> updateVehicle(Vehicle v) => awaitWrite(_garage.updateVehicle(v));
 
+  /// Deletes the vehicle and its service log. Its orders stay in the order history.
+  Future<WriteResult> deleteVehicle(Vehicle v) => awaitWrite(_garage.deleteVehicle(v.id));
+
+  /// Lowest odometer allowed when editing [v]: the highest km in its service log (US-02).
+  int minOdometerOf(Vehicle v) =>
+      servicesOf(v.id).fold(0, (m, s) => s.odometerKm > m ? s.odometerKm : m);
+
   Future<WriteResult> addService(Vehicle v, ServiceRecord record) =>
       awaitWrite(_garage.addService(v, record));
+
+  Future<WriteResult> updateService(Vehicle v, ServiceRecord record) =>
+      awaitWrite(_garage.updateService(v, record));
+
+  Future<WriteResult> deleteService(Vehicle v, ServiceRecord record) =>
+      awaitWrite(_garage.deleteService(v.id, record.id));
 
   // A4
   double investedIn(Vehicle v) => computeInvested(

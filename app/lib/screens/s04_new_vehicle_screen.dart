@@ -49,6 +49,12 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
     });
   }
 
+  /// Editing: the odometer may go down (typo), but not below the service log (US-02).
+  int get _minKm {
+    final v = widget.vehicle;
+    return v == null ? 0 : context.read<GarageViewModel>().minOdometerOf(v);
+  }
+
   void _onMakeSelected(MakeOption make) => setState(() {
     _model.clear();
     _engine.clear();
@@ -169,9 +175,8 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
               controller: _km,
               decoration: _dec(tr('Stanje kilometrov', 'Odometer'), suffix: 'km'),
               keyboardType: TextInputType.number,
-              // Editing must not lower the odometer below what the service log already reached.
-              validator: (v) =>
-                  validateKm(v) ?? validateKmNotBelow(v, widget.vehicle?.odometerKm ?? 0),
+              // Editing may fix a typo, but not go below what the service log already reached.
+              validator: (v) => validateKm(v) ?? validateKmNotBelow(v, _minKm),
             ),
             gap,
             TextFormField(
