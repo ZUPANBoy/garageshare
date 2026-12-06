@@ -1,0 +1,792 @@
+# GarageShare: funkcionalna specifikacija
+
+| | |
+|---|---|
+| Predmet | Elektronsko in mobilno poslovanje, FRI 2026/27 |
+| Avtor(ji) | [Ime Priimek, vpisna številka] |
+| Različica | 0.2 (osnutek) |
+| Repozitorij | [povezava do javnega repozitorija] |
+| Platforma | Android (Flutter, Dart) |
+| Zaledje | Firebase Authentication, Cloud Firestore |
+
+> **TODO (pred oddajo odstrani):** osnutek sledi zgradbi z 2. vaj (9 poglavij). Primerjaj ga z uradno predlogo iz e-učilnice in po potrebi uskladi naslove poglavij. Vsebino sproti usklajuj z aplikacijo: na zagovoru se preverja, kaj aplikacija res zna.
+
+---
+
+## 1. Uvod
+
+### 1.1 Namen
+GarageShare je mobilna aplikacija za ljudi, ki avto vzdržujejo in popravljajo sami. Uporabnik ima v aplikaciji svojo »garažo« z vozili. Za vsako vozilo vodi servisni dnevnik, vnese tudi pretekle servise in dobi priporočilo, kaj je smiselno zamenjati naslednje. Aplikacija ocenjuje tržno vrednost vozila na podlagi tržnih oglasov in jo primerja z denarjem, ki je bil vanj vložen (nakup, servisi, naročeni deli). Dele uporabnik poišče in naroči prek aplikacije, za zahtevnejša dela pa rezervira termin v skupnostni delavnici.
+
+### 1.2 Vloge
+| Vloga | Opis |
+|---|---|
+| Uporabnik | Prijavljen lastnik vozil. Edina vloga v aplikaciji. |
+| Skrbnik | Ni vloga v aplikaciji. Katalog, tržne oglase in stanja naročil ureja prek Firebase konzole oziroma skripte `tools/seed.mjs`. |
+
+### 1.3 Obseg
+**V obsegu:** prijava, garaža z več vozili, servisni dnevnik (tudi pretekli servisi), priporočilo naslednjega servisa, iskanje delov, katalog opravil z vodiči, košarica in naročilo (simulirano plačilo), ocena tržne vrednosti vozila, vloženi denar in vrednost garaže, rezervacija terminov v delavnici, opomniki.
+
+**Izven obsega (Won't):**
+- pravo spletno plačevanje in povezave z API-ji pravih trgovcev (naročilo je zapis v bazi, plačilo je simulirano),
+- samodejno zajemanje oglasov s spletnih strani ali plačljiv zunanji API za vrednotenje (tržni oglasi so podatki v zbirki `marketListings`),
+- aplikacija ali vmesnik za ponudnike (trgovce, delavnice),
+- iOS različica, spletna različica,
+- zaloga in samodejno zmanjševanje zaloge, vračila.
+
+### 1.4 Povezava s predmetom
+Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, primerjava ponudb več dobaviteljev, košarica, naročilo s stanji), rezervacijski sistem (termini, preprečevanje dvojnih rezervacij), vrednotenje blaga na podlagi tržnih podatkov, digitalno povezovanje ponudnikov (dobavitelji, delavnice) z uporabniki in obdelava osebnih ter finančnih podatkov (GDPR).
+
+---
+
+## 2. Uporabniške zgodbe
+
+| ID | Zgodba | MoSCoW |
+|---|---|---|
+| US-01 | Kot uporabnik se želim registrirati in prijaviti z e-naslovom, da so moji podatki shranjeni in dostopni na vsaki napravi. | Must |
+| US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno), da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
+| US-03 | Kot uporabnik želim v dnevnik zapisati opravljen servis, tudi pretekli (datum, kilometri, strošek), da imam pregled nad vzdrževanjem. | Must |
+| US-04 | Kot uporabnik želim za opravilo videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
+| US-05 | Kot uporabnik želim dele dati v košarico in oddati naročilo za izbrano vozilo, da mi jih ni treba iskati po več trgovinah. | Must |
+| US-06 | Kot uporabnik želim rezervirati termin v skupnostni delavnici, da imam za zahtevnejše delo dvigalo in orodje. | Should |
+| US-07 | Kot uporabnik želim, da mi aplikacija na podlagi zadnjih servisov predlaga, kaj naj zamenjam naslednje, da se odločim, kaj je nujno. | Must |
+| US-08 | Kot uporabnik želim iskati dele in jih filtrirati po združljivosti z mojim vozilom, da hitro najdem pravi del po najboljši ceni. | Must |
+| US-09 | Kot uporabnik želim videti ocenjeno tržno vrednost svojega vozila, da vem, koliko je vredno. | Must |
+| US-10 | Kot uporabnik želim videti, koliko denarja sem vložil v vozilo in kakšna je skupna vrednost moje garaže, da vem, ali se mi vzdrževanje izplača. | Must |
+| US-11 | Kot uporabnik želim obvestilo, ko se bliža naslednji servis, da ga ne pozabim. | Should |
+| US-12 | Kot uporabnik želim videti zgodovino in stanje svojih naročil in rezervacij, da vem, kaj je že na poti. | Should |
+| US-13 | Kot uporabnik želim zapisu servisa dodati fotografijo računa, da imam dokaz o vzdrževanju. | Could |
+| US-14 | Kot uporabnik želim oceniti delavnico, da lahko drugi izberejo boljšo. | Could |
+
+Stanja naročila v bazi (angleško) in v aplikaciji (slovensko): `placed` = oddano, `confirmed` = potrjeno, `shipped` = poslano, `delivered` = dostavljeno, `cancelled` = preklicano.
+
+Pojem »garaža« v aplikaciji pomeni vsa vozila, ki jih ima uporabnik.
+
+### Sprejemni kriteriji (Given / When / Then)
+
+#### US-01 Prijava
+```gherkin
+Scenario: uspešna registracija
+  Given uporabnik je na zaslonu »Prijava«
+  And vnese veljaven e-naslov in geslo z vsaj 8 znaki
+  When tapne »Registracija«
+  Then se ustvari račun
+  And odpre se zaslon »Domov«
+
+Scenario: neveljaven e-naslov
+  Given uporabnik je na zaslonu »Prijava«
+  And vnese »janez@« kot e-naslov
+  When tapne »Registracija«
+  Then račun se ne ustvari
+  And izpiše se »Vnesite veljaven e-naslov«
+
+Scenario: ni povezave
+  Given naprava nima povezave z internetom
+  When uporabnik tapne »Prijava«
+  Then izpiše se »Ni povezave z internetom«
+```
+
+#### US-02 Vozilo
+```gherkin
+Scenario: dodajanje vozila
+  Given uporabnik je na zaslonu »Novo vozilo«
+  And vnese znamko »VW«, model »Golf IV«, letnik 2001, stanje 214000 km in nakupno ceno 1800 €
+  When tapne »Shrani«
+  Then vozilo se pojavi v »Garaži«
+  And stanje kilometrov je 214000
+
+Scenario: neveljavni podatki
+  Given uporabnik je na zaslonu »Novo vozilo«
+  And je polje »Model« prazno ali je letnik izven obsega 1950 do tekoče leto ali so kilometri ali cena negativni
+  When tapne »Shrani«
+  Then vozilo se ne shrani
+  And ob polju se izpiše razlog napake
+```
+Nakupna cena je neobvezna. Brez nje se v vloženi denar šteje 0 €.
+
+#### US-03 Servisni dnevnik
+```gherkin
+Scenario: nov zapis
+  Given vozilo ima 214000 km
+  And uporabnik je na zaslonu »Nov zapis«
+  When izbere opravilo »Menjava olja in oljnega filtra«, vnese današnji datum, 214500 km in strošek 45,90 €
+  And tapne »Shrani«
+  Then zapis se pojavi v dnevniku
+  And stanje kilometrov vozila je 214500
+
+Scenario: vnos preteklega servisa
+  Given vozilo ima 228000 km
+  When uporabnik vnese zapis z datumom pred 14 meseci in 214500 km
+  Then zapis se shrani v dnevnik
+  And stanje kilometrov vozila ostane 228000
+
+Scenario: datum v prihodnosti
+  Given uporabnik je na zaslonu »Nov zapis«
+  When vnese datum, ki je po današnjem
+  And tapne »Shrani«
+  Then zapis se ne shrani
+  And izpiše se »Datum ne sme biti v prihodnosti«
+
+Scenario: ni povezave
+  Given naprava nima povezave z internetom
+  When uporabnik shrani nov zapis
+  Then zapis se takoj prikaže v dnevniku
+  And po vzpostavitvi povezave se v 1 minuti sinhronizira s strežnikom
+```
+Stanje kilometrov vozila je največ od trenutnega stanja in kilometrov v zapisu.
+
+#### US-04 Vodič po opravilu
+```gherkin
+Scenario: prikaz opravila
+  Given uporabnik ima vozilo »VW Golf IV«
+  When odpre opravilo »Menjava zavornih ploščic«
+  Then vidi korake, potrebno orodje in seznam združljivih delov s ponudbami in cenami
+
+Scenario: ni združljivih delov
+  Given za izbrano opravilo ni delov, združljivih z vozilom
+  When uporabnik odpre opravilo
+  Then izpiše se »Za vaše vozilo ni združljivih delov«
+  And gumb »V košarico« ni prikazan
+```
+
+#### US-05 Košarica in naročilo
+```gherkin
+Scenario: oddaja naročila
+  Given košarica vsebuje 2 artikla
+  And je izbrano vozilo in uporabnik je vnesel naslov dostave
+  When tapne »Oddaj naročilo«
+  Then se ustvari naročilo s stanjem »oddano«, povezano z izbranim vozilom
+  And košarica se izprazni
+  And prikaže se skupni znesek z vključenim 22 % DDV
+
+Scenario: prazna košarica ali naslov
+  Given je košarica prazna ali je polje »Naslov dostave« prazno
+  When uporabnik poskuša oddati naročilo
+  Then naročilo se ne odda
+  And izpiše se razlog (»Košarica je prazna« oziroma »Naslov dostave je obvezen«)
+
+Scenario: artikel ni na zalogi
+  Given je artikel označen kot ni na zalogi
+  When uporabnik odpre opravilo ali rezultate iskanja z njim
+  Then ob artiklu piše »Ni na zalogi«
+  And artikla ni mogoče dodati v košarico
+```
+
+#### US-06 Rezervacija delavnice (Should)
+```gherkin
+Scenario: uspešna rezervacija
+  Given ima delavnica prost termin v soboto ob 10:00
+  When uporabnik izbere termin in tapne »Rezerviraj«
+  Then se rezervacija potrdi
+  And termin je za druge uporabnike prikazan kot zaseden
+
+Scenario: istočasna rezervacija istega termina
+  Given dva uporabnika istočasno izbereta isti prosti termin
+  When oba tapneta »Rezerviraj«
+  Then uspe samo prvi
+  And drugi dobi sporočilo »Termin je medtem že zaseden«
+
+Scenario: termin v preteklosti
+  Given je termin že minil
+  When uporabnik odpre izbiro termina
+  Then termina ni mogoče izbrati
+```
+
+#### US-07 Priporočilo, kaj zamenjati naslednje
+```gherkin
+Scenario: zamuda
+  Given je zadnja menjava olja pred 14 meseci pri 214500 km
+  And je interval opravila 15000 km ali 12 mesecev
+  And ima vozilo 220000 km
+  When uporabnik odpre »Opravila«
+  Then je »Menjava olja in oljnega filtra« na vrhu s stanjem »Zamuda«
+  And razlog pove, da je mesečni interval potekel pred 2 mesecema
+
+Scenario: kmalu
+  Given je zadnja menjava olja pri 214500 km, interval 15000 km, in ima vozilo 228900 km
+  When uporabnik odpre »Opravila«
+  Then ob opravilu piše »Kmalu« in »še 600 km«
+
+Scenario: ni podatkov o servisu
+  Given za opravilo ni nobenega zapisa v dnevniku
+  When uporabnik odpre »Opravila«
+  Then ob opravilu piše »Ni podatkov«
+  And je gumb »Dodaj zadnji servis«
+  And je opravilo uvrščeno za opravili s podatki
+
+Scenario: povzetek na začetnem zaslonu
+  Given ima vozilo več opravil v stanju »Zamuda« ali »Kmalu«
+  When uporabnik odpre »Domov«
+  Then vidi največ 3 najnujnejša opravila
+```
+
+#### US-08 Iskanje delov
+```gherkin
+Scenario: iskanje po besedilu
+  Given katalog vsebuje »Sprednje zavorne ploščice (komplet)«
+  And uporabnik je na zaslonu »Deli«
+  When vpiše »ploscice«
+  Then vidi artikle, katerih ime, oznaka ali kategorija vsebuje iskani niz
+  And iskanje ne razlikuje velikih in malih črk ter šumnikov
+
+Scenario: samo za moje vozilo
+  Given je izbrano vozilo »VW Golf IV« in je stikalo »Samo za moje vozilo« vklopljeno
+  When uporabnik išče »filter«
+  Then so rezultati samo deli, združljivi s tem vozilom
+
+Scenario: primerjava ponudb
+  Given isti del ponujata dva dobavitelja
+  When uporabnik odpre rezultate
+  Then vidi obe ponudbi z ceno in dobavnim rokom
+  And so ponudbe razvrščene po ceni naraščajoče
+
+Scenario: ni zadetkov
+  Given noben del ne ustreza iskanju
+  When uporabnik vpiše »xyz«
+  Then izpiše se »Ni zadetkov za »xyz««
+```
+
+#### US-09 Tržna vrednost vozila
+```gherkin
+Scenario: ocena vrednosti
+  Given vozilo je VW Golf IV, letnik 2001, 214000 km
+  And je v tržnih podatkih vsaj 6 oglasov za »VW Golf IV«
+  When uporabnik odpre »Vrednost vozila«
+  Then vidi ocenjeno vrednost in razpon v €
+  And vidi število uporabljenih oglasov in mesec podatkov
+  And je vrednost označena kot »Ocena«
+
+Scenario: premalo tržnih podatkov
+  Given je v tržnih podatkih manj kot 6 oglasov za znamko in model vozila
+  When uporabnik odpre »Vrednost vozila«
+  Then izpiše se »Za to vozilo ni dovolj tržnih podatkov«
+  And številka vrednosti ni prikazana
+
+Scenario: sprememba kilometrov
+  Given ima vozilo ocenjeno vrednost
+  When uporabnik z novim servisnim zapisom poveča stanje kilometrov
+  Then se ocena ob naslednjem odprtju preračuna z novimi kilometri
+```
+
+#### US-10 Vloženi denar in vrednost garaže
+```gherkin
+Scenario: vloženi denar za vozilo
+  Given ima vozilo nakupno ceno 1800 €
+  And dva servisna zapisa s stroškom 45,90 € in 120 €
+  And oddano naročilo za to vozilo v vrednosti 48,40 €
+  When uporabnik odpre »Vrednost vozila«
+  Then je »Vloženo« 2014,30 €
+
+Scenario: preklicano naročilo
+  Given je naročilo za vozilo v stanju »preklicano«
+  When se izračuna vloženi denar
+  Then se znesek tega naročila ne šteje
+
+Scenario: skupaj za garažo
+  Given ima uporabnik dve vozili z ocenjenima vrednostma 2000 € in 3500 €
+  And vloženim denarjem 2014,30 € in 5000 €
+  When odpre »Garaža«
+  Then je skupna vrednost 5500 €, skupaj vloženo 7014,30 € in razlika −1514,30 €
+
+Scenario: vozilo brez ocene
+  Given eno vozilo nima ocene vrednosti
+  When uporabnik odpre »Garaža«
+  Then se v skupno vrednost štejejo samo vozila z oceno
+  And izpiše se »1 vozilo brez ocene«
+```
+
+#### US-11 Opomniki z obvestili (Should)
+```gherkin
+Scenario: uporabnik zavrne dovoljenje za obvestila
+  Given uporabnik je zavrnil dovoljenje za obvestila
+  When opravilo preide v stanje »Kmalu« ali »Zamuda«
+  Then se opomnik prikaže samo v aplikaciji
+  And aplikacija deluje normalno
+```
+
+#### US-12 Zgodovina naročil in rezervacij (Should)
+```gherkin
+Scenario: pregled naročil
+  Given je uporabnik oddal naročilo
+  When odpre »Moja naročila«
+  Then vidi naročilo s trenutnim stanjem
+  And ko skrbnik spremeni stanje, se prikaz posodobi brez ročnega osveževanja
+```
+
+US-13 in US-14 (Could) se razdelata šele, če ostane čas.
+
+---
+
+## 3. Nefunkcionalne zahteve
+
+| ID | Kategorija (ISO/IEC 25010, MASVS) | Zahteva | Kako preverimo |
+|---|---|---|---|
+| NFR-01 | Učinkovitost | Seznam 100 servisnih zapisov se ob zagonu iz predpomnilnika prikaže v manj kot 1 s. | Ročna meritev (DevTools) na testni napravi |
+| NFR-02 | Zanesljivost | Zapis, narejen brez povezave, se v 60 s po vzpostavitvi povezave sinhronizira. | Ročni test: način letala, zapis, izklop načina |
+| NFR-03 | Varnost: STORAGE | V repozitoriju ni skrivnosti (service account, keystore). Geslo hrani samo Firebase Authentication. | Pregled repozitorija, `.gitignore` |
+| NFR-04 | Varnost: AUTH | Uporabnik lahko bere in piše samo svoja vozila, zapise in naročila (`firestore.rules`). Nakupna cena je vidna samo lastniku. | Preizkus pravil z Firebase emulatorjem |
+| NFR-05 | Varnost: NETWORK | Ves promet poteka prek TLS, `usesCleartextTraffic` je izključen. | Pregled `AndroidManifest.xml` |
+| NFR-06 | Zasebnost: PRIVACY | Zbiramo samo e-naslov, podatke o vozilih (tudi nakupno ceno), servisne zapise, naslov dostave in rezervacije. Lokacije ne zbiramo. Baza je v EU regiji. | Pregled podatkovnega modela, nastavitev Firestore |
+| NFR-07 | Uporabnost: dostopnost | Interaktivni elementi so večji od 48 × 48 dp, ikonski gumbi imajo opis za bralnik zaslona, kontrast besedila je vsaj 4,5 : 1. | Pregled s TalkBack, Flutter `meetsGuideline` testi |
+| NFR-08 | Prenosljivost | Deluje na Androidu 8.0 (API 26) ali novejšem. | Preizkus na [naprava / emulator] |
+| NFR-09 | Vzdrževanost | `flutter analyze` brez napak, vsi testi uspejo. | CI ali lokalni zagon |
+| NFR-10 | Učinkovitost: iskanje | Iskanje in filtriranje med 500 deli traja manj kot 300 ms. | Unit test z generiranimi podatki |
+| NFR-11 | Pravilnost: ocena vrednosti | Na sintetičnih podatkih z znano linearno zvezo (brez šuma) ocena odstopa za manj kot 1 %. Vrednost je vedno označena kot »Ocena« in ima prikazano število oglasov ter mesec podatkov. | Unit test algoritma A5, pregled zaslona S-17 |
+
+### Osebni podatki in dovoljenja
+| Podatek ali dovoljenje | Zakaj | Kdaj | Če uporabnik zavrne |
+|---|---|---|---|
+| E-naslov | prijava | ob registraciji | ni računa, aplikacija se ne uporablja |
+| Nakupna cena vozila | izračun vloženega denarja | ob vnosu vozila, neobvezno | vloženo se računa brez nakupne cene |
+| Naslov dostave | naročilo delov | ob oddaji naročila | naročila ni mogoče oddati |
+| INTERNET | Firebase | stalno | delo brez povezave prek predpomnilnika (NFR-02) |
+| Obvestila (POST_NOTIFICATIONS) | opomniki US-11 | šele ob vklopu opomnikov | opomniki samo v aplikaciji |
+| Kamera | fotografija računa US-13 (Could) | ob tapu »Dodaj fotografijo« | zapis brez fotografije |
+
+---
+
+## 4. Uporabniški vmesnik
+
+Skice zaslonov: `docs/img/` (TODO: dodaj skice ali posnetke zaslona, npr. Figma, Excalidraw ali fotografija skice na papirju).
+
+Spodnja navigacija: **Domov**, **Garaža**, **Opravila**, **Deli**, **Več** (delavnice, naročila, rezervacije, profil).
+
+### Tok zaslonov
+```mermaid
+flowchart TD
+  P[S-01 Prijava] --> D[S-02 Domov]
+  D --> G[S-03 Garaža]
+  G --> NV[S-04 Novo vozilo]
+  G --> VV[S-17 Vrednost vozila]
+  D --> SD[S-05 Servisni dnevnik]
+  SD --> NZ[S-06 Nov zapis]
+  D --> O[S-07 Opravila]
+  O --> PO[S-08 Podrobnosti opravila]
+  O --> NZ
+  PO --> K[S-09 Košarica]
+  D --> DP[S-16 Iskanje delov]
+  DP --> K
+  K --> PN[S-10 Potrditev naročila]
+  D --> VE[S-15 Več]
+  VE --> DE[S-11 Delavnice]
+  DE --> IT[S-12 Izbira termina]
+  VE --> MN[S-13 Moja naročila]
+  VE --> MR[S-14 Moje rezervacije]
+```
+
+### Zasloni
+| ID | Zaslon | Glavni elementi | Pokriva |
+|---|---|---|---|
+| S-01 | Prijava | e-naslov, geslo, »Prijava«, »Registracija« | US-01 |
+| S-02 | Domov | izbrano vozilo, stanje km, največ 3 priporočila, vrednost in vloženo | US-01, US-07, US-09, US-10 |
+| S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo« | US-02, US-10 |
+| S-04 | Novo vozilo | znamka, model, letnik, motor (neobvezno), km, nakupna cena (neobvezno), »Shrani« | US-02 |
+| S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški | US-03 |
+| S-06 | Nov zapis | opravilo, datum (tudi pretekli), km, strošek, opomba, »Shrani« | US-03 |
+| S-07 | Opravila | opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog | US-07 |
+| S-08 | Podrobnosti opravila | koraki, orodje, deli s ponudbami, »V košarico«, »Dodaj zadnji servis« | US-04, US-05, US-07 |
+| S-09 | Košarica | artikli, količine, skupaj z DDV, izbira vozila, »Naprej« | US-05 |
+| S-10 | Potrditev naročila | naslov dostave, povzetek, »Oddaj naročilo« | US-05 |
+| S-11 | Delavnice | seznam delavnic, cena na uro, orodje | US-06 |
+| S-12 | Izbira termina | koledar, prosti in zasedeni termini, »Rezerviraj« | US-06 |
+| S-13 | Moja naročila | seznam naročil in stanja | US-05, US-12 |
+| S-14 | Moje rezervacije | seznam rezervacij, »Prekliči« | US-06, US-12 |
+| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, odjava | US-01, US-11 |
+| S-16 | Iskanje delov | iskalno polje, stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
+| S-17 | Vrednost vozila | ocena in razpon, število oglasov, mesec podatkov, vloženo, razlika, razčlenitev vloženega | US-09, US-10 |
+
+Smernice: Material Design 3 (Android).
+
+---
+
+## 5. Arhitektura
+
+### Raven 1: kontekst
+```mermaid
+flowchart LR
+  U((Uporabnik)) --> A[GarageShare<br/>mobilna aplikacija]
+  A --> F[Firebase<br/>Authentication in Firestore]
+  S((Skrbnik)) -->|konzola, skripta| F
+```
+
+### Raven 2: kontejnerji
+```mermaid
+flowchart LR
+  U((Uporabnik)) --> A[Aplikacija<br/>Flutter, Android]
+  A -->|TLS| FA[Firebase Authentication]
+  A -->|TLS| FS[(Cloud Firestore, EU)]
+  A --> LC[(Lokalno: Firestore predpomnilnik,<br/>košarica in izbrano vozilo v SharedPreferences)]
+  S((Skrbnik)) -->|Firebase konzola, seed skripta| FS
+```
+
+### Plasti aplikacije
+```mermaid
+flowchart TD
+  UI[UI: screens in widgets] --> VM[ViewModel: ChangeNotifier, provider]
+  VM --> R[Repository]
+  R --> FS[(Firestore)]
+  R --> FA[Firebase Auth]
+  R --> SP[(SharedPreferences)]
+  VM --> L[logic: service_due, part_search, valuation, investment, vat, slot_id]
+```
+Poslovna logika (`logic/`) so čiste funkcije brez Firebase in Flutter odvisnosti, zato jih pokrivajo unit testi.
+
+### Odločitve
+| Odločitev | Razlog |
+|---|---|
+| Flutter | Ena kodna baza, hiter razvoj z vročim nalaganjem, razvijalec pozna Dart iz vaj. |
+| Firebase namesto lastnega strežnika | Avtentikacija, baza in predpomnilnik za delo brez povezave so že vgrajeni, manj kode za vzdrževanje. |
+| provider + ChangeNotifier | Preprost vzorec ViewModel brez dodatne ceremonije. |
+| Iskanje delov na napravi | Firestore nima iskanja po besedilu. Katalog je majhen in v predpomnilniku, zato se filtrira v pomnilniku (NFR-10). |
+| Vrednotenje z lastnim modelom nad tržnimi oglasi | Zunanji API-ji za vrednotenje so komercialni. Linearna regresija nad oglasi v zbirki je razložljiva in preizkusljiva (A5). |
+| Košarica samo lokalno | Ni potrebe po sinhronizaciji, košarica je začasna. |
+
+---
+
+## 6. Podatki
+
+Glavni vir podatkov je Cloud Firestore (regija v EU). Naprava hrani predpomnilnik (offline). Košarica in izbrano vozilo sta samo na napravi.
+
+```mermaid
+erDiagram
+  USER ||--o{ VEHICLE : owns
+  VEHICLE ||--o{ SERVICE_RECORD : has
+  TASK ||--o{ SERVICE_RECORD : "type of"
+  TASK }o--o{ PART : requires
+  SUPPLIER ||--o{ PART : supplies
+  USER ||--o{ ORDER : places
+  VEHICLE ||--o{ ORDER : "ordered for"
+  ORDER ||--|{ ORDER_ITEM : contains
+  PART ||--o{ ORDER_ITEM : "ordered as"
+  USER ||--o{ BOOKING : makes
+  WORKSHOP ||--o{ BOOKING : "has slots"
+
+  VEHICLE {
+    string id PK
+    string make
+    string model
+    int year
+    string engine
+    int odometerKm
+    float purchasePriceEur
+    datetime createdAt
+  }
+  SERVICE_RECORD {
+    string id PK
+    string taskId
+    string title
+    datetime date
+    int odometerKm
+    float costEur
+    string note
+  }
+  TASK {
+    string id PK
+    string name
+    int intervalKm
+    int intervalMonths
+  }
+  PART {
+    string id PK
+    string partNumber
+    string name
+    string sku
+    float priceEur
+    bool inStock
+  }
+  ORDER {
+    string id PK
+    string userId
+    string vehicleId
+    float totalEur
+    string status
+    datetime createdAt
+  }
+  BOOKING {
+    string id PK
+    string userId
+    string workshopId
+    datetime startAt
+  }
+  WORKSHOP {
+    string id PK
+    string name
+    float pricePerHourEur
+    int slotMinutes
+  }
+  MARKET_LISTING {
+    string id PK
+    string make
+    string model
+    int year
+    int odometerKm
+    float priceEur
+    string listedOn
+  }
+```
+`MARKET_LISTING` nima povezave z drugimi entitetami: ujema se po znamki in modelu vozila.
+
+### Zbirke v Firestore
+| Pot | Vsebina | Pisanje |
+|---|---|---|
+| `users/{uid}/vehicles/{vehicleId}` | vozila uporabnika (garaža) | lastnik |
+| `users/{uid}/vehicles/{vehicleId}/services/{serviceId}` | servisni zapisi | lastnik |
+| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible` | skrbnik |
+| `parts/{partId}` | ponudbe delov: `partNumber`, cena z DDV, dobavitelj, `compatible`, zaloga | skrbnik |
+| `suppliers/{supplierId}` | dobavitelji, dobavni rok | skrbnik |
+| `workshops/{workshopId}` | delavnice, odpiralni čas, dolžina termina | skrbnik |
+| `marketListings/{id}` | tržni oglasi (demo, sintetični): znamka, model, letnik, km, cena | skrbnik |
+| `orders/{orderId}` | naročila z `items[]` in `vehicleId` | uporabnik (ustvari), skrbnik (stanje) |
+| `bookings/{workshopId}_{yyyyMMdd_HHmm}` | rezervacije, id jamči en termin = ena rezervacija | uporabnik |
+
+Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združljivost: vozilo ima oznako `"<make> <model>"`, del ali opravilo je združljivo, če `compatible` vsebuje to oznako ali `"*"`.
+
+### Tabele atributov (izbrane)
+**vehicle**
+| Polje | Tip | Obvezno | Omejitve |
+|---|---|---|---|
+| make | string | da | 1 do 40 znakov |
+| model | string | da | 1 do 40 znakov |
+| year | int | da | 1950 do tekoče leto |
+| engine | string | ne | do 60 znakov |
+| odometerKm | int | da | 0 ali več |
+| purchasePriceEur | double | ne | 0 ali več |
+| createdAt | timestamp | da | strežniški čas |
+
+**service record**
+| Polje | Tip | Obvezno | Omejitve |
+|---|---|---|---|
+| taskId | string | ne | id opravila iz kataloga |
+| title | string | da | ime opravila (iz kataloga ali prosto) |
+| date | timestamp | da | ni v prihodnosti |
+| odometerKm | int | da | 0 ali več |
+| costEur | double | ne | 0 ali več. Deli, naročeni prek aplikacije, se vanj ne vpisujejo, ker se štejejo prek naročil. |
+| note | string | ne | do 500 znakov |
+
+**order**
+| Polje | Tip | Obvezno | Omejitve |
+|---|---|---|---|
+| userId | string | da | enak `auth.uid` |
+| vehicleId | string | da | id vozila uporabnika |
+| items | array | da | vsaj 1 postavka (`partId`, `name`, `qty`, `unitPriceEur`) |
+| totalEur | double | da | vsota `qty * unitPriceEur` |
+| vatEur | double | da | glej A3 |
+| deliveryAddress | string | da | neprazen |
+| status | string | da | `placed`, `confirmed`, `shipped`, `delivered`, `cancelled` |
+| createdAt | timestamp | da | strežniški čas |
+
+**booking**
+| Polje | Tip | Obvezno | Omejitve |
+|---|---|---|---|
+| userId | string | da | enak `auth.uid` |
+| workshopId | string | da | obstoječa delavnica |
+| startAt | timestamp | da | v prihodnosti, znotraj odpiralnega časa, poravnano na `slotMinutes` |
+| createdAt | timestamp | da | strežniški čas |
+
+**market listing**
+| Polje | Tip | Obvezno | Omejitve |
+|---|---|---|---|
+| make, model | string | da | enako zapisano kot pri vozilu (primerjava brez razlikovanja velikosti črk) |
+| year | int | da | 1950 do tekoče leto |
+| odometerKm | int | da | 0 ali več |
+| priceEur | double | da | večja od 0 |
+| listedOn | string | da | mesec podatkov, npr. `2026-11` |
+| source | string | da | `demo` za sintetične podatke |
+
+---
+
+## 7. Zunanji vmesniki (API)
+
+Aplikacija nima lastnega strežnika, zato datoteka `openapi.yaml` ni potrebna. Vsi klici gredo na storitve Firebase prek uradnih SDK-jev (TLS).
+
+| Vmesnik | Namen | Zahteva | Odgovor | Avtentikacija | Napake, omejitve |
+|---|---|---|---|---|---|
+| Firebase Authentication | registracija in prijava | `createUserWithEmailAndPassword`, `signInWithEmailAndPassword` | uporabnik z `uid` | e-naslov + geslo | neveljaven e-naslov, šibko geslo, ni povezave: izpis sporočila |
+| Cloud Firestore: branje | katalog, tržni oglasi, vozila, zapisi, naročila | poizvedbe po zbirkah iz poglavja 6 | dokumenti, `snapshots()` za sprotne spremembe | Firebase ID žeton | `permission-denied` ob kršitvi pravil, brez povezave se uporabi predpomnilnik |
+| Cloud Firestore: pisanje | vozila, zapisi, naročila, rezervacije | `add`, `set`, `delete`, transakcija za rezervacijo | potrditev ali napaka | Firebase ID žeton | brez povezave se zapis čaka v vrsti in se sinhronizira |
+| Obvestila naprave | opomniki (US-11) | lokalno obvestilo | prikaz obvestila | dovoljenje POST_NOTIFICATIONS | ob zavrnitvi samo opozorilo v aplikaciji |
+
+---
+
+## 8. Dinamika
+
+### Oddaja naročila
+```mermaid
+sequenceDiagram
+  actor U as Uporabnik
+  participant A as Aplikacija
+  participant FS as Firestore
+  U->>A: Oddaj naročilo
+  A->>A: preveri košarico, vozilo in naslov
+  alt podatki neveljavni
+    A-->>U: sporočilo o napaki
+  else podatki veljavni
+    A->>FS: add orders (status = placed, vehicleId)
+    alt uspeh
+      FS-->>A: potrditev
+      A->>A: izprazni košarico
+      A-->>U: Naročilo oddano
+    else brez povezave
+      A->>A: zapis v čakalni vrsti
+      A-->>U: Naročilo bo oddano ob povezavi
+    end
+  end
+```
+
+### Ocena vrednosti vozila
+```mermaid
+sequenceDiagram
+  actor U as Uporabnik
+  participant A as Aplikacija
+  participant FS as Firestore
+  U->>A: odpre Vrednost vozila
+  A->>FS: marketListings za znamko in model
+  FS-->>A: oglasi
+  alt vsaj 6 oglasov
+    A->>A: regresija (A5), ocena in razpon
+    A->>FS: servisni zapisi in naročila vozila
+    FS-->>A: stroški
+    A->>A: vloženo (A4), razlika
+    A-->>U: ocena, razpon, vloženo
+  else manj kot 6 oglasov
+    A-->>U: Ni dovolj tržnih podatkov
+  end
+```
+
+### Rezervacija termina
+```mermaid
+sequenceDiagram
+  actor U as Uporabnik
+  participant A as Aplikacija
+  participant FS as Firestore
+  U->>A: Rezerviraj
+  A->>FS: transakcija: get bookings/{workshopId}_{termin}
+  alt dokument ne obstaja
+    A->>FS: set bookings/{workshopId}_{termin}
+    FS-->>A: potrditev
+    A-->>U: Rezervacija potrjena
+  else dokument obstaja
+    FS-->>A: termin zaseden
+    A-->>U: Termin je medtem že zaseden
+  end
+```
+
+### Stanja naročila
+```mermaid
+stateDiagram-v2
+  [*] --> placed
+  placed --> confirmed: skrbnik potrdi
+  confirmed --> shipped
+  shipped --> delivered
+  placed --> cancelled
+  confirmed --> cancelled
+  delivered --> [*]
+  cancelled --> [*]
+```
+
+### Stanja termina
+```mermaid
+stateDiagram-v2
+  [*] --> prosto
+  prosto --> rezervirano: Rezerviraj
+  rezervirano --> prosto: Prekliči
+  rezervirano --> minilo: čas termina mine
+```
+
+### Stanja servisnega opravila
+```mermaid
+stateDiagram-v2
+  [*] --> NiPodatkov
+  NiPodatkov --> OK: dodan zapis
+  OK --> Kmalu: nujnost ≥ 0,9
+  Kmalu --> Zamuda: nujnost ≥ 1
+  Zamuda --> OK: dodan nov zapis
+  Kmalu --> OK: dodan nov zapis
+```
+
+### Algoritmi
+
+**A1: stanje servisnega opravila in razvrstitev priporočil**
+| | |
+|---|---|
+| Vhod | zadnji zapis opravila (datum `d0`, km `k0`), interval opravila (`Δkm`, `Δmes`), trenutno stanje km `k`, danes `t` |
+| Izhod | stanje `OK`, `KMALU`, `ZAMUDA` ali `NI_PODATKOV`, nujnost `u` in preostanek v km in dnevih |
+| Pravilo | `rKm = (k − k0) / Δkm` (če `Δkm > 0`), `rČas = (t − d0 v dnevih) / (Δmes · 30,4375)` (če `Δmes > 0`). Nujnost `u = max` razpoložljivih razmerij. `ZAMUDA`, če `u ≥ 1`. `KMALU`, če `u ≥ 0,9`. Sicer `OK`. Preostanek km: `Δkm − (k − k0)`. |
+| Razvrstitev | opravila padajoče po `u`. Opravila brez zapisa (`NI_PODATKOV`) so na koncu. Upoštevajo se samo opravila, združljiva z vozilom. |
+| Robni primeri | brez zapisa: `NI_PODATKOV`. `Δkm = 0`: samo datum. `Δmes = 0`: samo kilometri. Pretekli zapis pri nižjih km kot sedanje stanje je običajen primer (vnos zgodovine), `k` je vedno največ vseh znanih km. |
+| Primer 1 | olje, `k0 = 214500`, `Δkm = 15000`, `k = 228900`: `u = 0,96`, stanje `KMALU`, še 600 km |
+| Primer 2 | olje, zapis pred 14 meseci, `Δmes = 12`: `rČas = 14 / 12 = 1,17`, stanje `ZAMUDA` |
+
+**A2: rezervacija termina brez dvojnih rezervacij**
+| | |
+|---|---|
+| Vhod | delavnica `w`, začetek `t`, uporabnik `u` |
+| Izhod | potrjena rezervacija ali napaka »Termin je medtem že zaseden« |
+| Pravilo | `t` je v prihodnosti, znotraj `openHour` do `closeHour` in v `openDays`, poravnan na `slotMinutes`. Id dokumenta je `w + "_" + yyyyMMdd_HHmm(t)`. V Firestore transakciji: če dokument obstaja, napaka, sicer ustvari z `userId = u`. |
+| Robni primeri | dva istočasna zahtevka: uspe prvi, drugi vidi obstoječi dokument. Preklic: lastnik izbriše dokument, termin je spet prost. |
+| Primer | `w-skupnostna`, sobota 10:00: id `w-skupnostna_20270109_1000` |
+
+**A3: DDV na naročilu**
+| | |
+|---|---|
+| Vhod | postavke (`qty`, `unitPriceEur` z vključenim DDV) |
+| Izhod | `totalEur`, `vatEur` |
+| Pravilo | `totalEur = Σ qty · unitPriceEur`, `vatEur = totalEur − totalEur / 1,22`, oboje zaokroženo na 2 decimalki |
+| Robni primeri | prazna košarica: naročila ni mogoče oddati |
+| Primer | 39,90 € + 8,50 € = 48,40 €, DDV = 8,73 € |
+
+**A4: vloženi denar in vrednost garaže**
+| | |
+|---|---|
+| Vhod | vozilo (`purchasePriceEur`, lahko prazna), njegovi servisni zapisi, njegova naročila, ocena vrednosti iz A5 (lahko prazna) |
+| Izhod | `invested` za vozilo, za garažo: `garageValue`, `garageInvested`, `difference`, `unvalued` |
+| Pravilo | `invested = purchasePriceEur (ali 0) + Σ costEur zapisov + Σ totalEur naročil s stanjem ≠ cancelled`. `garageInvested = Σ invested` vseh vozil. `garageValue = Σ ocen` vozil, ki ocene imajo. `difference = garageValue − garageInvested`. `unvalued` = število vozil brez ocene. |
+| Robni primeri | prazne vrednosti se štejejo kot 0. Preklicana naročila se ne štejejo. |
+| Primer | 1800 + 45,90 + 120 + 48,40 = 2014,30 €. Garaža: 2000 + 3500 = 5500 €, vloženo 7014,30 €, razlika −1514,30 € |
+
+**A5: ocena tržne vrednosti**
+| | |
+|---|---|
+| Vhod | vozilo (`make`, `model`, `year`, `odometerKm`), oglasi z isto znamko in modelom |
+| Izhod | ocena `v` in razpon `[v − σ, v + σ]` v €, število oglasov `n`, mesec podatkov. Ali: ni dovolj podatkov. |
+| Pravilo | Če `n < 6`: ni dovolj podatkov. Sicer se z metodo najmanjših kvadratov prilagodi `cena = β0 + β1 · letnik + β2 · km / 1000` na oglasih. Ocena `v = max(0, β0 + β1 · year + β2 · odometerKm / 1000)`. `σ = sqrt(SSE / (n − 3))`, spodnja meja razpona je najmanj 0. |
+| Robni primeri | oglasi z enakim letnikom in km (singularna matrika): ni dovolj podatkov. Znamka in model se primerjata brez razlikovanja velikosti črk in odvečnih presledkov. |
+| Primer | če vsi oglasi natančno sledijo `cena = 3200 + 190 · (letnik − 1998) − 7,5 · km / 1000`, je ocena za letnik 2001 in 214000 km enaka 2165 € (NFR-11) |
+
+**A6: iskanje delov**
+| | |
+|---|---|
+| Vhod | iskalni niz, vozilo (lahko prazno), stikalo »Samo za moje vozilo«, katalog delov |
+| Izhod | seznam ponudb, razvrščen po ceni naraščajoče |
+| Pravilo | Niz in polja `name`, `sku`, `partNumber`, `category` se normalizirajo (male črke, brez šumnikov in presledkov na robovih). Del se prikaže, če normaliziran niz najde v katerem polju. Če je stikalo vklopljeno, mora biti `compatible` enak `"*"` ali oznaki vozila. |
+| Robni primeri | prazen niz: prikaže se ves (filtriran) katalog. Ni zadetkov: sporočilo z iskanim nizom. |
+| Primer | niz `ploscice` najde »Sprednje zavorne ploščice (komplet)« |
+
+---
+
+## 9. Sledljivost
+
+| Zgodba | MoSCoW | Zasloni | Podatki, algoritmi | Testi | Stanje |
+|---|---|---|---|---|---|
+| US-01 | Must | S-01, S-02 | Firebase Auth | 3 scenariji | ⬜ |
+| US-02 | Must | S-03, S-04 | `vehicles` | 2 scenarija | ⬜ |
+| US-03 | Must | S-05, S-06 | `services` | 4 scenariji | ⬜ |
+| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija | ⬜ |
+| US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji | ⬜ |
+| US-06 | Should | S-11, S-12, S-14 | `bookings`, A2 | 3 scenariji | ⬜ |
+| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 4 scenariji | ⬜ |
+| US-08 | Must | S-16 | `parts`, A6 | 4 scenariji | ⬜ |
+| US-09 | Must | S-02, S-17 | `marketListings`, A5 | 3 scenariji | ⬜ |
+| US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji | ⬜ |
+| US-11 | Should | S-15 | A1 | 1 scenarij | ⬜ |
+| US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij | ⬜ |
+
+Stanje: ⬜ ni narejeno, 🟡 v delu, ✅ narejeno in preizkušeno.
+
+---
+
+## Dodatek: tehnologije in odprta vprašanja
+
+- Paketi: `firebase_core`, `firebase_auth`, `cloud_firestore`, `provider`, `shared_preferences`, `intl`, `flutter_local_notifications` (US-11).
+- Demo podatki (katalog, delavnice, tržni oglasi) so izmišljeni (`seed/katalog.json`). Tržni oglasi so sintetični, zato je ocena vrednosti v demu ponazoritev delovanja in ne prava tržna cena.
+- Odprto: priključitev resničnih tržnih podatkov (uvoz oglasov ali komercialni API za vrednotenje), vir podatkov o združljivosti delov (v tej različici ročno vzdrževan katalog za nekaj modelov), poslovni model (npr. provizija od naročil in rezervacij), resnično plačilo.

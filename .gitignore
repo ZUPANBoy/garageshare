@@ -1,0 +1,16 @@
+# Skrivnosti: nikoli v repozitorij
+serviceAccount*.json
+*-adminsdk-*.json
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+
+# Orodja
+node_modules/
+.firebase/
+firebase-debug.log
+.DS_Store
+.idea/
+.vscode/

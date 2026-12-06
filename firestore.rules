@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Osebni podatki (vozila, servisni zapisi): samo lastnik
+    match /users/{uid}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Katalog in tržni podatki: samo branje. Vnos prek skrbniške skripte (tools/seed.mjs) ali Firebase konzole.
+    match /tasks/{id}     { allow read: if signedIn(); allow write: if false; }
+    match /parts/{id}     { allow read: if signedIn(); allow write: if false; }
+    match /suppliers/{id} { allow read: if signedIn(); allow write: if false; }
+    match /workshops/{id} { allow read: if signedIn(); allow write: if false; }
+    match /marketListings/{id} { allow read: if signedIn(); allow write: if false; }
+
+    // Naročila: uporabnik jih lahko odda in bere svoja. Stanje spreminja skrbnik prek konzole.
+    match /orders/{id} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'placed'
+        && request.resource.data.items.size() > 0;
+      allow update, delete: if false;
+    }
+
+    // Rezervacije: id dokumenta = workshopId_yyyyMMdd_HHmm, zato je en termin lahko zaseden samo enkrat.
+    // Branje je odprto prijavljenim (potrebno za prikaz zasedenih terminov), dokument vsebuje le uid.
+    match /bookings/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.startAt > request.time;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+  }
+}
