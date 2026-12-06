@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.garageshare"
-    compileSdk = flutter.compileSdkVersion
+    // 37: required by flutter_local_notifications and androidx.core 1.19.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
