@@ -14,12 +14,12 @@ void main() {
 
   group('data', () {
     test('every make has models and every model has engines and a valid year range', () {
-      expect(catalog.makes.length, greaterThanOrEqualTo(20));
+      expect(catalog.makes.length, greaterThanOrEqualTo(100));
       for (final m in catalog.makes) {
         expect(m.models, isNotEmpty, reason: m.name);
         for (final g in m.models) {
           expect(g.engines, isNotEmpty, reason: '${m.name} ${g.name}');
-          expect(g.from, inInclusiveRange(1990, DateTime.now().year), reason: g.name);
+          expect(g.from, inInclusiveRange(1930, DateTime.now().year), reason: g.name);
           if (g.to != null) expect(g.to, greaterThanOrEqualTo(g.from), reason: g.name);
         }
       }
@@ -51,7 +51,7 @@ void main() {
 
     test('models only of the chosen make', () {
       final golfs = catalog.modelsMatching('vw', 'golf').map((m) => m.name);
-      expect(golfs, ['Golf IV', 'Golf V', 'Golf VI', 'Golf VII', 'Golf VIII']);
+      expect(golfs, ['Golf I', 'Golf II', 'Golf III', 'Golf IV', 'Golf Plus', 'Golf Sportsvan', 'Golf V', 'Golf VI', 'Golf VII', 'Golf VIII']);
       expect(catalog.modelsMatching('Neznana', ''), isEmpty);
     });
 

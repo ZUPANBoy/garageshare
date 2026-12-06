@@ -65,14 +65,14 @@ void main() {
       await tester.tap(find.text('Dodaj vozilo'));
       await settle(tester);
       await enterField(tester, 'Znamka', 'VW');
-      await enterField(tester, 'Letnik', '1949');
+      await enterField(tester, 'Letnik', '1929');
       await enterField(tester, 'Stanje kilometrov', '-5');
       await enterField(tester, 'Nakupna cena (neobvezno)', '-1');
       await tester.tap(find.text('Shrani'));
       await settle(tester);
 
       expect(find.text('Vnesite model'), findsOneWidget);
-      expect(textContaining('Letnik mora biti med 1950'), findsOneWidget);
+      expect(textContaining('Letnik mora biti med 1930'), findsOneWidget);
       expect(find.text('Kilometri ne smejo biti negativni'), findsOneWidget);
       expect(find.text('Znesek ne sme biti negativen'), findsOneWidget);
       expect((await vehiclesOf(db).get()).docs, isEmpty);

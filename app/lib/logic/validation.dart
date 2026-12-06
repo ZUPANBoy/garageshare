@@ -47,8 +47,8 @@ String? validateEngine(String? input) {
 
 String? validateYear(String? input, {required int currentYear}) {
   final y = parseInt(input);
-  if (y == null || y < 1950 || y > currentYear) {
-    return tr('Letnik mora biti med 1950 in $currentYear', 'Year must be between 1950 and $currentYear');
+  if (y == null || y < 1930 || y > currentYear) {
+    return tr('Letnik mora biti med 1930 in $currentYear', 'Year must be between 1930 and $currentYear');
   }
   return null;
 }

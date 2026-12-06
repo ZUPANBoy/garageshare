@@ -54,12 +54,12 @@ void main() {
     await goToTab(tester, 'Garage');
     await tester.tap(find.text('Add vehicle'));
     await settle(tester);
-    await tester.enterText(find.widgetWithText(TextFormField, 'Year'), '1949');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Year'), '1929');
     await tester.tap(find.text('Save'));
     await settle(tester);
     expect(find.text('Enter the make'), findsOneWidget);
     expect(find.text('Enter the model'), findsOneWidget);
-    expect(find.text('Year must be between 1950 and ${DateTime.now().year}'), findsOneWidget);
+    expect(find.text('Year must be between 1930 and ${DateTime.now().year}'), findsOneWidget);
   });
 
   test('helpers follow the language', () {

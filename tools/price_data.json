@@ -1,0 +1,3394 @@
+{
+ "makes": {
+  "VW": {
+   "retention": 1.16,
+   "class": "normal",
+   "listings": 14
+  },
+  "Audi": {
+   "retention": 0.92,
+   "class": "premium",
+   "listings": 14
+  },
+  "BMW": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 14
+  },
+  "Mercedes-Benz": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 14
+  },
+  "Porsche": {
+   "retention": 1.05,
+   "class": "suv",
+   "listings": 8
+  },
+  "Opel": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 14
+  },
+  "Renault": {
+   "retention": 0.95,
+   "class": "normal",
+   "listings": 14
+  },
+  "Dacia": {
+   "retention": 1.15,
+   "class": "budget",
+   "listings": 8
+  },
+  "Peugeot": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 14
+  },
+  "Citroën": {
+   "retention": 1.1,
+   "class": "normal",
+   "listings": 14
+  },
+  "DS Automobiles": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 6
+  },
+  "Alpine": {
+   "retention": 1.1,
+   "class": "sports",
+   "listings": 6
+  },
+  "Fiat": {
+   "retention": 1.15,
+   "class": "normal",
+   "listings": 8
+  },
+  "Abarth": {
+   "retention": 1.1,
+   "class": "sports",
+   "listings": 6
+  },
+  "Alfa Romeo": {
+   "retention": 1.35,
+   "class": "normal",
+   "listings": 8
+  },
+  "Lancia": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 6
+  },
+  "Maserati": {
+   "retention": 1,
+   "class": "premium",
+   "listings": 6
+  },
+  "Ferrari": {
+   "retention": 1.3,
+   "class": "exotic",
+   "listings": 6
+  },
+  "Lamborghini": {
+   "retention": 1.3,
+   "class": "exotic",
+   "listings": 6
+  },
+  "Seat": {
+   "retention": 1.25,
+   "class": "normal",
+   "listings": 8
+  },
+  "Cupra": {
+   "retention": 1.25,
+   "class": "normal",
+   "listings": 8
+  },
+  "Škoda": {
+   "retention": 1.18,
+   "class": "normal",
+   "listings": 14
+  },
+  "Autobianchi": {
+   "retention": 0.6,
+   "class": "normal",
+   "listings": 6
+  },
+  "Toyota": {
+   "retention": 1.45,
+   "class": "japanese",
+   "listings": 8
+  },
+  "Lexus": {
+   "retention": 1.25,
+   "class": "premium",
+   "listings": 6
+  },
+  "Honda": {
+   "retention": 1.35,
+   "class": "japanese",
+   "listings": 8
+  },
+  "Mazda": {
+   "retention": 1.3,
+   "class": "japanese",
+   "listings": 8
+  },
+  "Nissan": {
+   "retention": 1,
+   "class": "japanese",
+   "listings": 8
+  },
+  "Infiniti": {
+   "retention": 0.85,
+   "class": "premium",
+   "listings": 6
+  },
+  "Mitsubishi": {
+   "retention": 1.15,
+   "class": "japanese",
+   "listings": 6
+  },
+  "Subaru": {
+   "retention": 1.25,
+   "class": "japanese",
+   "listings": 6
+  },
+  "Suzuki": {
+   "retention": 1.45,
+   "class": "japanese",
+   "listings": 8
+  },
+  "Daihatsu": {
+   "retention": 1.3,
+   "class": "japanese",
+   "listings": 6
+  },
+  "Isuzu": {
+   "retention": 1.3,
+   "class": "utility",
+   "listings": 6
+  },
+  "Hyundai": {
+   "retention": 1.07,
+   "class": "normal",
+   "listings": 8
+  },
+  "Kia": {
+   "retention": 1.1,
+   "class": "normal",
+   "listings": 8
+  },
+  "Genesis": {
+   "retention": 0.85,
+   "class": "premium",
+   "listings": 6
+  },
+  "Ssangyong": {
+   "retention": 0.75,
+   "class": "suv",
+   "listings": 6
+  },
+  "KG Mobility": {
+   "retention": 0.8,
+   "class": "suv",
+   "listings": 6
+  },
+  "Daewoo": {
+   "retention": 1.2,
+   "class": "normal",
+   "listings": 6
+  },
+  "Chevrolet": {
+   "retention": 1.2,
+   "class": "normal",
+   "listings": 6
+  },
+  "Maruti": {
+   "retention": 0.6,
+   "class": "budget",
+   "listings": 6
+  },
+  "Mahindra": {
+   "retention": 0.8,
+   "class": "suv",
+   "listings": 6
+  },
+  "Tata": {
+   "retention": 0.7,
+   "class": "budget",
+   "listings": 6
+  },
+  "Ford": {
+   "retention": 1.2,
+   "class": "normal",
+   "listings": 14
+  },
+  "Volvo": {
+   "retention": 1,
+   "class": "premium",
+   "listings": 8
+  },
+  "Saab": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 6
+  },
+  "MINI": {
+   "retention": 1.25,
+   "class": "premium",
+   "listings": 8
+  },
+  "Smart": {
+   "retention": 1.6,
+   "class": "normal",
+   "listings": 6
+  },
+  "Jeep": {
+   "retention": 1.15,
+   "class": "suv",
+   "listings": 8
+  },
+  "Land Rover": {
+   "retention": 1,
+   "class": "suv",
+   "listings": 8
+  },
+  "Jaguar": {
+   "retention": 1,
+   "class": "premium",
+   "listings": 6
+  },
+  "Rover": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 6
+  },
+  "Austin": {
+   "retention": 0.5,
+   "class": "normal",
+   "listings": 6
+  },
+  "Triumph": {
+   "retention": 0.5,
+   "class": "sports",
+   "listings": 6
+  },
+  "Lotus": {
+   "retention": 1,
+   "class": "sports",
+   "listings": 6
+  },
+  "Morgan": {
+   "retention": 1.6,
+   "class": "exotic",
+   "listings": 6
+  },
+  "Bentley": {
+   "retention": 1.55,
+   "class": "premium",
+   "listings": 6
+  },
+  "Rolls-Royce": {
+   "retention": 1.7,
+   "class": "premium",
+   "listings": 6
+  },
+  "Aston Martin": {
+   "retention": 1,
+   "class": "sports",
+   "listings": 6
+  },
+  "Chrysler": {
+   "retention": 1.2,
+   "class": "normal",
+   "listings": 6
+  },
+  "Dodge": {
+   "retention": 1.2,
+   "class": "normal",
+   "listings": 6
+  },
+  "Cadillac": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 6
+  },
+  "Lincoln": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 6
+  },
+  "Buick": {
+   "retention": 0.9,
+   "class": "premium",
+   "listings": 6
+  },
+  "Pontiac": {
+   "retention": 1,
+   "class": "sports",
+   "listings": 6
+  },
+  "Hummer": {
+   "retention": 0.8,
+   "class": "suv",
+   "listings": 6
+  },
+  "Plymouth": {
+   "retention": 0.6,
+   "class": "normal",
+   "listings": 6
+  },
+  "Tesla": {
+   "retention": 1.05,
+   "class": "normal",
+   "listings": 6
+  },
+  "Polestar": {
+   "retention": 0.85,
+   "class": "premium",
+   "listings": 6
+  },
+  "Fisker": {
+   "retention": 0.6,
+   "class": "suv",
+   "listings": 6
+  },
+  "MG": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 8
+  },
+  "BYD": {
+   "retention": 0.9,
+   "class": "normal",
+   "listings": 8
+  },
+  "Geely": {
+   "retention": 0.85,
+   "class": "normal",
+   "listings": 6
+  },
+  "Lynk&Co": {
+   "retention": 0.9,
+   "class": "normal",
+   "listings": 6
+  },
+  "Zeekr": {
+   "retention": 0.85,
+   "class": "premium",
+   "listings": 6
+  },
+  "Voyah": {
+   "retention": 0.75,
+   "class": "premium",
+   "listings": 6
+  },
+  "Hongqi": {
+   "retention": 0.75,
+   "class": "premium",
+   "listings": 6
+  },
+  "Leapmotor": {
+   "retention": 0.85,
+   "class": "normal",
+   "listings": 6
+  },
+  "Omoda": {
+   "retention": 0.85,
+   "class": "normal",
+   "listings": 6
+  },
+  "JAECOO": {
+   "retention": 0.85,
+   "class": "suv",
+   "listings": 6
+  },
+  "Lepas": {
+   "retention": 0.85,
+   "class": "normal",
+   "listings": 6
+  },
+  "Changan": {
+   "retention": 0.85,
+   "class": "normal",
+   "listings": 6
+  },
+  "Dongfeng": {
+   "retention": 0.85,
+   "class": "normal",
+   "listings": 6
+  },
+  "Forthing": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 8
+  },
+  "BAIC": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 6
+  },
+  "BAW 212": {
+   "retention": 0.85,
+   "class": "suv",
+   "listings": 6
+  },
+  "GAC": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 6
+  },
+  "Greatwall": {
+   "retention": 0.8,
+   "class": "suv",
+   "listings": 6
+  },
+  "Foton": {
+   "retention": 0.8,
+   "class": "utility",
+   "listings": 6
+  },
+  "DR Automobiles": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 6
+  },
+  "VinFast": {
+   "retention": 0.7,
+   "class": "normal",
+   "listings": 6
+  },
+  "Aixam": {
+   "retention": 1.6,
+   "class": "budget",
+   "listings": 6
+  },
+  "Ligier": {
+   "retention": 1.6,
+   "class": "budget",
+   "listings": 6
+  },
+  "Microcar": {
+   "retention": 1.4,
+   "class": "budget",
+   "listings": 6
+  },
+  "Casalini": {
+   "retention": 1.3,
+   "class": "budget",
+   "listings": 6
+  },
+  "Bertone": {
+   "retention": 0.5,
+   "class": "suv",
+   "listings": 6
+  },
+  "Lada": {
+   "retention": 1.4,
+   "class": "budget",
+   "listings": 6
+  },
+  "Zastava": {
+   "retention": 0.6,
+   "class": "budget",
+   "listings": 6
+  },
+  "Trabant": {
+   "retention": 1,
+   "class": "budget",
+   "listings": 6
+  },
+  "Wartburg": {
+   "retention": 1,
+   "class": "budget",
+   "listings": 6
+  },
+  "DKW": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 6
+  },
+  "NSU": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 6
+  },
+  "Simca": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 6
+  },
+  "Talbot": {
+   "retention": 0.8,
+   "class": "normal",
+   "listings": 6
+  },
+  "Rosengart": {
+   "retention": 1,
+   "class": "normal",
+   "listings": 6
+  },
+  "Puch": {
+   "retention": 1,
+   "class": "suv",
+   "listings": 6
+  },
+  "Piaggio": {
+   "retention": 1.3,
+   "class": "utility",
+   "listings": 6
+  },
+  "Iveco": {
+   "retention": 1.2,
+   "class": "utility",
+   "listings": 6
+  }
+ },
+ "families": {
+  "VW Golf Plus": {
+   "list": 26000
+  },
+  "VW Golf Sportsvan": {
+   "list": 30000
+  },
+  "VW Up": {
+   "list": 16000
+  },
+  "VW Lupo": {
+   "list": 14000
+  },
+  "VW Fox": {
+   "list": 13000
+  },
+  "VW Bora": {
+   "list": 24000
+  },
+  "VW Jetta": {
+   "list": 28000
+  },
+  "VW CC": {
+   "list": 40000
+  },
+  "VW Arteon": {
+   "list": 50000
+  },
+  "VW Scirocco": {
+   "list": 32000
+  },
+  "VW Beetle": {
+   "list": 25000
+  },
+  "VW Eos": {
+   "list": 35000
+  },
+  "VW Sharan": {
+   "list": 42000
+  },
+  "VW Touareg": {
+   "list": 65000,
+   "class": "suv"
+  },
+  "VW T-Roc": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "VW T-Cross": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "VW Taigo": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "VW Transporter": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "VW Multivan": {
+   "list": 60000,
+   "class": "utility"
+  },
+  "VW Crafter": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "VW Amarok": {
+   "list": 50000,
+   "class": "utility"
+  },
+  "VW ID.3": {
+   "list": 38000
+  },
+  "VW ID.4": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "VW ID.5": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "VW ID.7": {
+   "list": 55000
+  },
+  "VW ID. Buzz": {
+   "list": 60000,
+   "class": "utility"
+  },
+  "VW Phaeton": {
+   "list": 90000
+  },
+  "Audi A1": {
+   "list": 32000
+  },
+  "Audi A2": {
+   "list": 25000
+  },
+  "Audi A5": {
+   "list": 52000
+  },
+  "Audi A7": {
+   "list": 75000
+  },
+  "Audi A8": {
+   "list": 110000
+  },
+  "Audi Q2": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Audi Q3": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Audi Q5": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Audi Q7": {
+   "list": 85000,
+   "class": "suv"
+  },
+  "Audi Q8": {
+   "list": 95000,
+   "class": "suv"
+  },
+  "Audi e-tron": {
+   "list": 85000,
+   "class": "suv"
+  },
+  "Audi Q4 e-tron": {
+   "list": 52000,
+   "class": "suv"
+  },
+  "Audi e-tron GT": {
+   "list": 110000
+  },
+  "Audi TT": {
+   "list": 50000,
+   "class": "sports"
+  },
+  "Audi R8": {
+   "list": 180000,
+   "class": "exotic"
+  },
+  "BMW Serija 2": {
+   "list": 40000
+  },
+  "BMW Serija 2 Active Tourer": {
+   "list": 38000
+  },
+  "BMW Serija 4": {
+   "list": 55000
+  },
+  "BMW Serija 6": {
+   "list": 90000
+  },
+  "BMW Serija 6 GT": {
+   "list": 75000
+  },
+  "BMW Serija 7": {
+   "list": 120000
+  },
+  "BMW X1": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "BMW X2": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "BMW X4": {
+   "list": 65000,
+   "class": "suv"
+  },
+  "BMW X5": {
+   "list": 90000,
+   "class": "suv"
+  },
+  "BMW X6": {
+   "list": 95000,
+   "class": "suv"
+  },
+  "BMW X7": {
+   "list": 115000,
+   "class": "suv"
+  },
+  "BMW Z4": {
+   "list": 55000,
+   "class": "sports"
+  },
+  "BMW i3": {
+   "list": 40000
+  },
+  "BMW iX3": {
+   "list": 65000,
+   "class": "suv"
+  },
+  "BMW iX": {
+   "list": 90000,
+   "class": "suv"
+  },
+  "BMW i4": {
+   "list": 60000
+  },
+  "Mercedes-Benz Razred B": {
+   "list": 40000
+  },
+  "Mercedes-Benz CLA": {
+   "list": 45000
+  },
+  "Mercedes-Benz CLK": {
+   "list": 55000
+  },
+  "Mercedes-Benz CLS": {
+   "list": 80000
+  },
+  "Mercedes-Benz Razred S": {
+   "list": 130000
+  },
+  "Mercedes-Benz ML": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GLE": {
+   "list": 85000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GLA": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GLB": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GLC": {
+   "list": 65000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GLK": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GL": {
+   "list": 95000,
+   "class": "suv"
+  },
+  "Mercedes-Benz GLS": {
+   "list": 110000,
+   "class": "suv"
+  },
+  "Mercedes-Benz G": {
+   "list": 150000,
+   "class": "exotic"
+  },
+  "Mercedes-Benz SLK": {
+   "list": 55000,
+   "class": "sports"
+  },
+  "Mercedes-Benz SL": {
+   "list": 120000,
+   "class": "sports"
+  },
+  "Mercedes-Benz EQA": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Mercedes-Benz EQC": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Mercedes-Benz EQE": {
+   "list": 80000
+  },
+  "Mercedes-Benz EQS": {
+   "list": 120000
+  },
+  "Mercedes-Benz Vito": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "Mercedes-Benz Razred V": {
+   "list": 65000,
+   "class": "utility"
+  },
+  "Mercedes-Benz Sprinter": {
+   "list": 50000,
+   "class": "utility"
+  },
+  "Mercedes-Benz Citan": {
+   "list": 30000,
+   "class": "utility"
+  },
+  "Porsche 911": {
+   "list": 170000,
+   "class": "exotic"
+  },
+  "Porsche Boxster": {
+   "list": 75000,
+   "class": "sports"
+  },
+  "Porsche 718 Boxster": {
+   "list": 80000,
+   "class": "sports"
+  },
+  "Porsche Cayman": {
+   "list": 75000,
+   "class": "sports"
+  },
+  "Porsche 718 Cayman": {
+   "list": 80000,
+   "class": "sports"
+  },
+  "Porsche Macan": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Porsche Panamera": {
+   "list": 130000,
+   "class": "suv"
+  },
+  "Porsche Taycan": {
+   "list": 100000,
+   "class": "suv"
+  },
+  "Opel Agila": {
+   "list": 15000
+  },
+  "Opel Adam": {
+   "list": 17000
+  },
+  "Opel Meriva": {
+   "list": 23000
+  },
+  "Opel Signum": {
+   "list": 30000
+  },
+  "Opel Omega": {
+   "list": 40000
+  },
+  "Opel Mokka": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Opel Crossland": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "Opel Grandland": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Opel Antara": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Opel Frontera": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Opel Tigra": {
+   "list": 22000
+  },
+  "Opel Combo": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Opel Vivaro": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Opel Movano": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "Renault Twingo": {
+   "list": 15000
+  },
+  "Renault Mégane E-Tech": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Renault Scénic E-Tech": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Renault Laguna": {
+   "list": 30000
+  },
+  "Renault Talisman": {
+   "list": 38000
+  },
+  "Renault Espace": {
+   "list": 45000
+  },
+  "Renault Captur": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "Renault Kadjar": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Renault Koleos": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Renault Arkana": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Renault Austral": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Renault Zoe": {
+   "list": 33000
+  },
+  "Renault 5 E-Tech": {
+   "list": 30000
+  },
+  "Renault Trafic": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Renault Master": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "Dacia Jogger": {
+   "list": 21000
+  },
+  "Dacia Spring": {
+   "list": 13000
+  },
+  "Dacia Lodgy": {
+   "list": 17000
+  },
+  "Dacia Dokker": {
+   "list": 16000,
+   "class": "utility"
+  },
+  "Dacia Bigster": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Peugeot 106": {
+   "list": 13000
+  },
+  "Peugeot 107": {
+   "list": 13000
+  },
+  "Peugeot 108": {
+   "list": 14000
+  },
+  "Peugeot 2008": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Peugeot 3008": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Peugeot 5008": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Peugeot 306": {
+   "list": 18000
+  },
+  "Peugeot 406": {
+   "list": 28000
+  },
+  "Peugeot 407": {
+   "list": 30000
+  },
+  "Peugeot 508": {
+   "list": 42000
+  },
+  "Peugeot 607": {
+   "list": 40000
+  },
+  "Peugeot 1007": {
+   "list": 15000
+  },
+  "Peugeot 4007": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Peugeot RCZ": {
+   "list": 35000
+  },
+  "Peugeot Partner": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Peugeot Rifter": {
+   "list": 30000,
+   "class": "utility"
+  },
+  "Peugeot Expert": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Peugeot Boxer": {
+   "list": 42000,
+   "class": "utility"
+  },
+  "Citroën Saxo": {
+   "list": 13000
+  },
+  "Citroën C1": {
+   "list": 13000
+  },
+  "Citroën C2": {
+   "list": 14000
+  },
+  "Citroën C3 Picasso": {
+   "list": 19000
+  },
+  "Citroën C3 Aircross": {
+   "list": 24000,
+   "class": "suv"
+  },
+  "Citroën Xsara": {
+   "list": 17000
+  },
+  "Citroën Xsara Picasso": {
+   "list": 20000
+  },
+  "Citroën C4 Picasso": {
+   "list": 28000
+  },
+  "Citroën C4 Cactus": {
+   "list": 21000
+  },
+  "Citroën C5": {
+   "list": 33000
+  },
+  "Citroën C5 Aircross": {
+   "list": 36000,
+   "class": "suv"
+  },
+  "Citroën C5 X": {
+   "list": 40000
+  },
+  "Citroën C-Crosser": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Citroën C-Zero": {
+   "list": 25000
+  },
+  "Citroën Nemo": {
+   "list": 17000,
+   "class": "utility"
+  },
+  "Citroën Jumpy": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Citroën SpaceTourer": {
+   "list": 48000,
+   "class": "utility"
+  },
+  "Citroën Jumper": {
+   "list": 42000,
+   "class": "utility"
+  },
+  "DS Automobiles DS 3": {
+   "list": 25000
+  },
+  "DS Automobiles DS 3 Crossback": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "DS Automobiles DS 4": {
+   "list": 38000
+  },
+  "DS Automobiles DS 5": {
+   "list": 38000
+  },
+  "DS Automobiles DS 7": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "DS Automobiles DS 9": {
+   "list": 55000
+  },
+  "Alpine A110": {
+   "list": 70000,
+   "class": "sports"
+  },
+  "Alpine A290": {
+   "list": 40000
+  },
+  "Fiat Seicento": {
+   "list": 9000
+  },
+  "Fiat Grande Panda": {
+   "list": 22000
+  },
+  "Fiat 500e": {
+   "list": 30000
+  },
+  "Fiat Bravo": {
+   "list": 20000
+  },
+  "Fiat Stilo": {
+   "list": 19000
+  },
+  "Fiat Tipo": {
+   "list": 22000
+  },
+  "Fiat Marea": {
+   "list": 20000
+  },
+  "Fiat Croma": {
+   "list": 27000
+  },
+  "Fiat Idea": {
+   "list": 17000
+  },
+  "Fiat Multipla": {
+   "list": 22000
+  },
+  "Fiat 500L": {
+   "list": 22000
+  },
+  "Fiat 500X": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Fiat Sedici": {
+   "list": 21000,
+   "class": "suv"
+  },
+  "Fiat Freemont": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Fiat 124 Spider": {
+   "list": 30000,
+   "class": "sports"
+  },
+  "Fiat Doblò": {
+   "list": 24000,
+   "class": "utility"
+  },
+  "Fiat Fiorino": {
+   "list": 17000,
+   "class": "utility"
+  },
+  "Fiat Strada": {
+   "list": 15000,
+   "class": "utility"
+  },
+  "Fiat Fullback": {
+   "list": 33000,
+   "class": "utility"
+  },
+  "Fiat Ducato": {
+   "list": 42000,
+   "class": "utility"
+  },
+  "Abarth 500 / 595": {
+   "list": 28000,
+   "class": "sports"
+  },
+  "Abarth Grande Punto": {
+   "list": 22000,
+   "class": "sports"
+  },
+  "Abarth 124 Spider": {
+   "list": 40000,
+   "class": "sports"
+  },
+  "Abarth 500e": {
+   "list": 38000
+  },
+  "Abarth 600e": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Alfa Romeo 155": {
+   "list": 25000
+  },
+  "Alfa Romeo 145": {
+   "list": 20000
+  },
+  "Alfa Romeo 147": {
+   "list": 23000
+  },
+  "Alfa Romeo 156": {
+   "list": 28000
+  },
+  "Alfa Romeo 159": {
+   "list": 33000
+  },
+  "Alfa Romeo 166": {
+   "list": 40000
+  },
+  "Alfa Romeo GT": {
+   "list": 30000
+  },
+  "Alfa Romeo Brera": {
+   "list": 40000
+  },
+  "Alfa Romeo Spider": {
+   "list": 40000,
+   "class": "sports"
+  },
+  "Alfa Romeo MiTo": {
+   "list": 19000
+  },
+  "Alfa Romeo Giulietta": {
+   "list": 27000
+  },
+  "Alfa Romeo Giulia": {
+   "list": 48000
+  },
+  "Alfa Romeo Stelvio": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Alfa Romeo Tonale": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Alfa Romeo Junior": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Alfa Romeo 4C": {
+   "list": 65000,
+   "class": "sports"
+  },
+  "Lancia Y": {
+   "list": 14000
+  },
+  "Lancia Ypsilon": {
+   "list": 20000
+  },
+  "Lancia Musa": {
+   "list": 20000
+  },
+  "Lancia Delta": {
+   "list": 26000
+  },
+  "Lancia Kappa": {
+   "list": 40000
+  },
+  "Lancia Lybra": {
+   "list": 26000
+  },
+  "Lancia Thesis": {
+   "list": 45000
+  },
+  "Lancia Phedra": {
+   "list": 35000
+  },
+  "Lancia Voyager": {
+   "list": 45000
+  },
+  "Maserati 3200 GT": {
+   "list": 110000
+  },
+  "Maserati Coupé": {
+   "list": 100000
+  },
+  "Maserati Quattroporte": {
+   "list": 130000
+  },
+  "Maserati Ghibli": {
+   "list": 85000
+  },
+  "Maserati Levante": {
+   "list": 95000,
+   "class": "suv"
+  },
+  "Maserati GranTurismo": {
+   "list": 170000
+  },
+  "Maserati Grecale": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Maserati MC20": {
+   "list": 230000,
+   "class": "exotic"
+  },
+  "Ferrari 360": {
+   "list": 250000,
+   "class": "exotic"
+  },
+  "Ferrari F430": {
+   "list": 260000,
+   "class": "exotic"
+  },
+  "Ferrari 612 Scaglietti": {
+   "list": 200000,
+   "class": "exotic"
+  },
+  "Ferrari 599 GTB": {
+   "list": 330000,
+   "class": "exotic"
+  },
+  "Ferrari California": {
+   "list": 190000,
+   "class": "exotic"
+  },
+  "Ferrari 458": {
+   "list": 340000,
+   "class": "exotic"
+  },
+  "Ferrari FF / GTC4Lusso": {
+   "list": 280000,
+   "class": "exotic"
+  },
+  "Ferrari F12berlinetta": {
+   "list": 375000,
+   "class": "exotic"
+  },
+  "Ferrari 488": {
+   "list": 310000,
+   "class": "exotic"
+  },
+  "Ferrari 812": {
+   "list": 385000,
+   "class": "exotic"
+  },
+  "Ferrari Portofino": {
+   "list": 207000,
+   "class": "exotic"
+  },
+  "Ferrari Roma": {
+   "list": 240000,
+   "class": "exotic"
+  },
+  "Ferrari F8": {
+   "list": 310000,
+   "class": "exotic"
+  },
+  "Ferrari SF90": {
+   "list": 480000,
+   "class": "exotic"
+  },
+  "Ferrari 296": {
+   "list": 275000,
+   "class": "exotic"
+  },
+  "Ferrari Purosangue": {
+   "list": 500000,
+   "class": "exotic"
+  },
+  "Lamborghini Murciélago": {
+   "list": 650000,
+   "class": "exotic"
+  },
+  "Lamborghini Gallardo": {
+   "list": 250000,
+   "class": "exotic"
+  },
+  "Lamborghini Huracán": {
+   "list": 270000,
+   "class": "exotic"
+  },
+  "Lamborghini Aventador": {
+   "list": 470000,
+   "class": "exotic"
+  },
+  "Lamborghini Urus": {
+   "list": 230000,
+   "class": "exotic"
+  },
+  "Lamborghini Revuelto": {
+   "list": 520000,
+   "class": "exotic"
+  },
+  "Lamborghini Temerario": {
+   "list": 330000,
+   "class": "exotic"
+  },
+  "Seat Arosa": {
+   "list": 13000
+  },
+  "Seat Cordoba": {
+   "list": 17000
+  },
+  "Seat Toledo": {
+   "list": 22000
+  },
+  "Seat Altea": {
+   "list": 22000
+  },
+  "Seat Exeo": {
+   "list": 28000
+  },
+  "Seat Alhambra": {
+   "list": 40000
+  },
+  "Seat Mii": {
+   "list": 14000
+  },
+  "Seat Arona": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "Seat Ateca": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Seat Tarraco": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Cupra Formentor": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Cupra Born": {
+   "list": 40000
+  },
+  "Cupra Leon": {
+   "list": 42000
+  },
+  "Cupra Ateca": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Cupra Tavascan": {
+   "list": 52000,
+   "class": "suv"
+  },
+  "Cupra Terramar": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Škoda Felicia": {
+   "list": 12000
+  },
+  "Škoda Citigo": {
+   "list": 13000
+  },
+  "Škoda Roomster": {
+   "list": 20000
+  },
+  "Škoda Rapid": {
+   "list": 21000
+  },
+  "Škoda Scala": {
+   "list": 25000
+  },
+  "Škoda Kamiq": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "Škoda Karoq": {
+   "list": 34000,
+   "class": "suv"
+  },
+  "Škoda Kodiaq": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Škoda Yeti": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Škoda Enyaq": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "Škoda Elroq": {
+   "list": 36000,
+   "class": "suv"
+  },
+  "Toyota Aygo": {
+   "list": 15000
+  },
+  "Toyota Yaris Cross": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Toyota Corolla Verso": {
+   "list": 26000
+  },
+  "Toyota Verso": {
+   "list": 28000
+  },
+  "Toyota Avensis": {
+   "list": 33000
+  },
+  "Toyota Camry": {
+   "list": 45000
+  },
+  "Toyota Prius": {
+   "list": 42000
+  },
+  "Toyota C-HR": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Toyota Land Cruiser": {
+   "list": 70000,
+   "class": "suv"
+  },
+  "Toyota Highlander": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Toyota bZ4X": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "Toyota Urban Cruiser": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Toyota Hilux": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "Toyota Proace": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Toyota Proace City": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Toyota Celica": {
+   "list": 30000
+  },
+  "Toyota GT86": {
+   "list": 35000,
+   "class": "sports"
+  },
+  "Toyota GR86": {
+   "list": 40000,
+   "class": "sports"
+  },
+  "Toyota Supra": {
+   "list": 65000,
+   "class": "sports"
+  },
+  "Lexus IS": {
+   "list": 50000
+  },
+  "Lexus GS": {
+   "list": 60000
+  },
+  "Lexus RX": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Lexus NX": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Lexus UX": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Lexus LBX": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Lexus RZ": {
+   "list": 70000,
+   "class": "suv"
+  },
+  "Lexus CT 200h": {
+   "list": 32000
+  },
+  "Lexus ES": {
+   "list": 55000
+  },
+  "Lexus LS": {
+   "list": 110000
+  },
+  "Lexus LC": {
+   "list": 120000,
+   "class": "sports"
+  },
+  "Honda Accord": {
+   "list": 38000
+  },
+  "Honda CR-V": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Honda HR-V": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Honda ZR-V": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Honda FR-V": {
+   "list": 27000
+  },
+  "Honda Stream": {
+   "list": 26000
+  },
+  "Honda Insight": {
+   "list": 25000
+  },
+  "Honda S2000": {
+   "list": 50000,
+   "class": "sports"
+  },
+  "Honda e": {
+   "list": 38000
+  },
+  "Mazda 323": {
+   "list": 17000
+  },
+  "Mazda 626": {
+   "list": 24000
+  },
+  "Mazda Premacy": {
+   "list": 20000
+  },
+  "Mazda 2": {
+   "list": 19000
+  },
+  "Mazda 2 Hybrid": {
+   "list": 24000
+  },
+  "Mazda 5": {
+   "list": 26000
+  },
+  "Mazda MX-5": {
+   "list": 35000,
+   "class": "sports"
+  },
+  "Mazda RX-8": {
+   "list": 35000,
+   "class": "sports"
+  },
+  "Mazda CX-3": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Mazda CX-30": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Mazda CX-5": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Mazda CX-7": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Mazda CX-60": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Mazda CX-80": {
+   "list": 65000,
+   "class": "suv"
+  },
+  "Mazda MX-30": {
+   "list": 36000,
+   "class": "suv"
+  },
+  "Nissan Terrano": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Nissan Pixo": {
+   "list": 10000
+  },
+  "Nissan Almera": {
+   "list": 18000
+  },
+  "Nissan Primera": {
+   "list": 24000
+  },
+  "Nissan Note": {
+   "list": 19000
+  },
+  "Nissan Juke": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "Nissan X-Trail": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Nissan Pathfinder": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Nissan Patrol": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Nissan Murano": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Nissan Navara": {
+   "list": 42000,
+   "class": "utility"
+  },
+  "Nissan Leaf": {
+   "list": 36000
+  },
+  "Nissan Ariya": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Nissan 350Z": {
+   "list": 40000,
+   "class": "sports"
+  },
+  "Nissan 370Z": {
+   "list": 45000,
+   "class": "sports"
+  },
+  "Nissan GT-R": {
+   "list": 160000,
+   "class": "exotic"
+  },
+  "Nissan NV200": {
+   "list": 24000,
+   "class": "utility"
+  },
+  "Nissan Townstar": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Nissan Primastar": {
+   "list": 35000,
+   "class": "utility"
+  },
+  "Infiniti G": {
+   "list": 50000
+  },
+  "Infiniti FX": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Infiniti QX70": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Infiniti Q50": {
+   "list": 50000
+  },
+  "Infiniti Q30": {
+   "list": 35000
+  },
+  "Infiniti QX30": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Mitsubishi Carisma": {
+   "list": 20000
+  },
+  "Mitsubishi Galant": {
+   "list": 28000
+  },
+  "Mitsubishi Colt": {
+   "list": 16000
+  },
+  "Mitsubishi Space Star": {
+   "list": 14000
+  },
+  "Mitsubishi Lancer": {
+   "list": 25000
+  },
+  "Mitsubishi Grandis": {
+   "list": 30000
+  },
+  "Mitsubishi i-MiEV": {
+   "list": 25000
+  },
+  "Mitsubishi Outlander": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Mitsubishi ASX": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Mitsubishi Eclipse Cross": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Mitsubishi Pajero Pinin": {
+   "list": 22000,
+   "class": "suv"
+  },
+  "Mitsubishi Pajero": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Mitsubishi L200": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Subaru Impreza": {
+   "list": 27000
+  },
+  "Subaru Legacy": {
+   "list": 35000
+  },
+  "Subaru Levorg": {
+   "list": 38000
+  },
+  "Subaru Forester": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Subaru Outback": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "Subaru XV": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Subaru Crosstrek": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Subaru Solterra": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Subaru BRZ": {
+   "list": 38000,
+   "class": "sports"
+  },
+  "Suzuki Wagon R+": {
+   "list": 11000
+  },
+  "Suzuki Alto": {
+   "list": 10000
+  },
+  "Suzuki Celerio": {
+   "list": 12000
+  },
+  "Suzuki Splash": {
+   "list": 13000
+  },
+  "Suzuki Ignis": {
+   "list": 17000
+  },
+  "Suzuki Liana": {
+   "list": 17000
+  },
+  "Suzuki Baleno": {
+   "list": 15000
+  },
+  "Suzuki SX4": {
+   "list": 20000
+  },
+  "Suzuki SX4 S-Cross": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "Suzuki S-Cross": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Suzuki Grand Vitara": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Suzuki Jimny": {
+   "list": 24000,
+   "class": "suv"
+  },
+  "Suzuki Swace": {
+   "list": 30000
+  },
+  "Suzuki Across": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Suzuki e Vitara": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Daihatsu Cuore": {
+   "list": 10000
+  },
+  "Daihatsu Sirion": {
+   "list": 13000
+  },
+  "Daihatsu Materia": {
+   "list": 16000
+  },
+  "Daihatsu Terios": {
+   "list": 20000,
+   "class": "suv"
+  },
+  "Daihatsu Copen": {
+   "list": 20000,
+   "class": "sports"
+  },
+  "Isuzu Trooper": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Isuzu D-Max": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Hyundai Atos": {
+   "list": 11000
+  },
+  "Hyundai Getz": {
+   "list": 13000
+  },
+  "Hyundai i10": {
+   "list": 15000
+  },
+  "Hyundai Accent": {
+   "list": 15000
+  },
+  "Hyundai Matrix": {
+   "list": 16000
+  },
+  "Hyundai Elantra": {
+   "list": 22000
+  },
+  "Hyundai i40": {
+   "list": 30000
+  },
+  "Hyundai ix20": {
+   "list": 19000
+  },
+  "Hyundai Coupé": {
+   "list": 24000
+  },
+  "Hyundai Veloster": {
+   "list": 25000
+  },
+  "Hyundai ix35": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Hyundai Santa Fe": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Hyundai Kona": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Hyundai Bayon": {
+   "list": 23000,
+   "class": "suv"
+  },
+  "Hyundai Ioniq": {
+   "list": 33000
+  },
+  "Hyundai Ioniq 5": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "Hyundai Ioniq 6": {
+   "list": 50000
+  },
+  "Hyundai Inster": {
+   "list": 24000
+  },
+  "Hyundai H-1": {
+   "list": 38000,
+   "class": "utility"
+  },
+  "Kia Picanto": {
+   "list": 15000
+  },
+  "Kia XCeed": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Kia Venga": {
+   "list": 19000
+  },
+  "Kia Carens": {
+   "list": 25000
+  },
+  "Kia Optima": {
+   "list": 33000
+  },
+  "Kia Stinger": {
+   "list": 55000
+  },
+  "Kia Soul": {
+   "list": 30000
+  },
+  "Kia Stonic": {
+   "list": 23000,
+   "class": "suv"
+  },
+  "Kia Niro": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Kia Sorento": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Kia EV3": {
+   "list": 36000,
+   "class": "suv"
+  },
+  "Kia EV6": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Kia EV9": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Genesis G70": {
+   "list": 50000
+  },
+  "Genesis G80": {
+   "list": 65000
+  },
+  "Genesis GV60": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Genesis GV70": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Genesis GV80": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Ssangyong Musso": {
+   "list": 38000,
+   "class": "utility"
+  },
+  "Ssangyong Korando": {
+   "list": 32000,
+   "class": "suv"
+  },
+  "Ssangyong Rexton": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Ssangyong Kyron": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Ssangyong Actyon": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Ssangyong Rodius": {
+   "list": 35000,
+   "class": "utility"
+  },
+  "Ssangyong Tivoli": {
+   "list": 24000,
+   "class": "suv"
+  },
+  "Ssangyong XLV": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "KG Mobility Tivoli": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "KG Mobility Korando": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "KG Mobility Torres": {
+   "list": 36000,
+   "class": "suv"
+  },
+  "KG Mobility Actyon": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "KG Mobility Rexton": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "KG Mobility Musso": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Daewoo Matiz": {
+   "list": 10000
+  },
+  "Daewoo Lanos": {
+   "list": 12000
+  },
+  "Daewoo Kalos": {
+   "list": 12000
+  },
+  "Daewoo Nubira": {
+   "list": 16000
+  },
+  "Daewoo Tacuma": {
+   "list": 16000
+  },
+  "Chevrolet Matiz": {
+   "list": 10000
+  },
+  "Chevrolet Spark": {
+   "list": 11000
+  },
+  "Chevrolet Aveo": {
+   "list": 14000
+  },
+  "Chevrolet Lacetti": {
+   "list": 16000
+  },
+  "Chevrolet Cruze": {
+   "list": 20000
+  },
+  "Chevrolet Epica": {
+   "list": 24000
+  },
+  "Chevrolet Orlando": {
+   "list": 24000
+  },
+  "Chevrolet Trax": {
+   "list": 22000,
+   "class": "suv"
+  },
+  "Chevrolet Captiva": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Chevrolet Volt": {
+   "list": 40000
+  },
+  "Chevrolet Camaro": {
+   "list": 50000,
+   "class": "sports"
+  },
+  "Chevrolet Corvette": {
+   "list": 95000,
+   "class": "sports"
+  },
+  "Chevrolet Tahoe": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Chevrolet Silverado": {
+   "list": 55000,
+   "class": "utility"
+  },
+  "Mahindra Scorpio": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "Mahindra XUV500": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Tata Indica": {
+   "list": 9000
+  },
+  "Tata Safari": {
+   "list": 24000,
+   "class": "suv"
+  },
+  "Tata Xenon": {
+   "list": 22000,
+   "class": "utility"
+  },
+  "Ford Escort": {
+   "list": 16000
+  },
+  "Ford Ka": {
+   "list": 12000
+  },
+  "Ford Ka+": {
+   "list": 13000
+  },
+  "Ford Fusion": {
+   "list": 16000
+  },
+  "Ford B-Max": {
+   "list": 19000
+  },
+  "Ford C-Max": {
+   "list": 26000
+  },
+  "Ford S-Max": {
+   "list": 42000
+  },
+  "Ford Galaxy": {
+   "list": 45000
+  },
+  "Ford Kuga": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Ford EcoSport": {
+   "list": 22000,
+   "class": "suv"
+  },
+  "Ford Puma": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Ford Edge": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Ford Explorer": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Ford Explorer EV": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "Ford Mustang Mach-E": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Ford Mustang": {
+   "list": 60000,
+   "class": "sports"
+  },
+  "Ford Ranger": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "Ford Transit Connect": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Ford Transit Custom": {
+   "list": 40000,
+   "class": "utility"
+  },
+  "Ford Transit": {
+   "list": 48000,
+   "class": "utility"
+  },
+  "Volvo S40": {
+   "list": 32000
+  },
+  "Volvo V50": {
+   "list": 33000
+  },
+  "Volvo C30": {
+   "list": 28000
+  },
+  "Volvo C70": {
+   "list": 45000
+  },
+  "Volvo S60": {
+   "list": 45000
+  },
+  "Volvo S80": {
+   "list": 50000
+  },
+  "Volvo S90": {
+   "list": 60000
+  },
+  "Volvo V60": {
+   "list": 48000
+  },
+  "Volvo V90": {
+   "list": 60000
+  },
+  "Volvo XC70": {
+   "list": 52000,
+   "class": "suv"
+  },
+  "Volvo XC90": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Volvo XC40": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Volvo C40": {
+   "list": 52000,
+   "class": "suv"
+  },
+  "Volvo EX30": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Volvo EX90": {
+   "list": 95000,
+   "class": "suv"
+  },
+  "Saab 900": {
+   "list": 35000
+  },
+  "Saab 9-3": {
+   "list": 36000
+  },
+  "Saab 9-5": {
+   "list": 45000
+  },
+  "MINI Hatch": {
+   "list": 30000
+  },
+  "MINI Clubman": {
+   "list": 36000
+  },
+  "MINI Countryman": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "MINI Paceman": {
+   "list": 35000
+  },
+  "MINI Aceman": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Smart Fortwo": {
+   "list": 20000
+  },
+  "Smart Forfour": {
+   "list": 22000
+  },
+  "Smart Roadster": {
+   "list": 20000,
+   "class": "sports"
+  },
+  "Smart #1": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Smart #3": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Jeep Wrangler": {
+   "list": 60000,
+   "class": "utility"
+  },
+  "Jeep Grand Cherokee": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Jeep Cherokee": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Jeep Commander": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Jeep Patriot": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Jeep Compass": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Jeep Renegade": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Jeep Avenger": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Jeep Gladiator": {
+   "list": 75000,
+   "class": "utility"
+  },
+  "Land Rover Defender": {
+   "list": 70000,
+   "class": "suv"
+  },
+  "Land Rover Discovery": {
+   "list": 75000,
+   "class": "suv"
+  },
+  "Land Rover Discovery Sport": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Land Rover Freelander": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Land Rover Range Rover": {
+   "list": 140000,
+   "class": "suv"
+  },
+  "Land Rover Range Rover Sport": {
+   "list": 100000,
+   "class": "suv"
+  },
+  "Land Rover Range Rover Evoque": {
+   "list": 52000,
+   "class": "suv"
+  },
+  "Land Rover Range Rover Velar": {
+   "list": 70000,
+   "class": "suv"
+  },
+  "Jaguar XJ": {
+   "list": 100000
+  },
+  "Jaguar S-Type": {
+   "list": 45000
+  },
+  "Jaguar X-Type": {
+   "list": 35000
+  },
+  "Jaguar XF": {
+   "list": 55000
+  },
+  "Jaguar XE": {
+   "list": 45000
+  },
+  "Jaguar XK": {
+   "list": 95000,
+   "class": "sports"
+  },
+  "Jaguar F-Type": {
+   "list": 80000,
+   "class": "sports"
+  },
+  "Jaguar F-Pace": {
+   "list": 65000,
+   "class": "suv"
+  },
+  "Jaguar E-Pace": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "Jaguar I-Pace": {
+   "list": 80000,
+   "class": "suv"
+  },
+  "Rover 200": {
+   "list": 15000
+  },
+  "Rover 400": {
+   "list": 18000
+  },
+  "Rover 25": {
+   "list": 15000
+  },
+  "Rover 45": {
+   "list": 19000
+  },
+  "Rover 75": {
+   "list": 28000
+  },
+  "Lotus Elise": {
+   "list": 55000,
+   "class": "sports"
+  },
+  "Lotus Exige": {
+   "list": 80000,
+   "class": "sports"
+  },
+  "Lotus Evora": {
+   "list": 100000,
+   "class": "sports"
+  },
+  "Lotus Emira": {
+   "list": 100000,
+   "class": "sports"
+  },
+  "Lotus Eletre": {
+   "list": 110000,
+   "class": "suv"
+  },
+  "Morgan 4/4": {
+   "list": 70000,
+   "class": "exotic"
+  },
+  "Morgan Plus 4": {
+   "list": 80000,
+   "class": "exotic"
+  },
+  "Morgan Plus Four": {
+   "list": 95000,
+   "class": "exotic"
+  },
+  "Morgan Plus Six": {
+   "list": 120000,
+   "class": "exotic"
+  },
+  "Morgan Roadster": {
+   "list": 95000,
+   "class": "exotic"
+  },
+  "Morgan Aero 8": {
+   "list": 150000,
+   "class": "exotic"
+  },
+  "Bentley Arnage": {
+   "list": 250000
+  },
+  "Bentley Continental GT": {
+   "list": 250000
+  },
+  "Bentley Flying Spur": {
+   "list": 240000
+  },
+  "Bentley Mulsanne": {
+   "list": 350000
+  },
+  "Bentley Bentayga": {
+   "list": 230000,
+   "class": "suv"
+  },
+  "Rolls-Royce Phantom": {
+   "list": 500000
+  },
+  "Rolls-Royce Ghost": {
+   "list": 330000
+  },
+  "Rolls-Royce Wraith": {
+   "list": 350000
+  },
+  "Rolls-Royce Dawn": {
+   "list": 370000
+  },
+  "Rolls-Royce Cullinan": {
+   "list": 380000
+  },
+  "Rolls-Royce Spectre": {
+   "list": 450000
+  },
+  "Aston Martin DB9": {
+   "list": 220000,
+   "class": "sports"
+  },
+  "Aston Martin V8 Vantage": {
+   "list": 150000,
+   "class": "sports"
+  },
+  "Aston Martin Vantage": {
+   "list": 170000,
+   "class": "sports"
+  },
+  "Aston Martin DBS": {
+   "list": 280000,
+   "class": "sports"
+  },
+  "Aston Martin DBS Superleggera": {
+   "list": 320000,
+   "class": "sports"
+  },
+  "Aston Martin Vanquish": {
+   "list": 300000,
+   "class": "sports"
+  },
+  "Aston Martin Rapide": {
+   "list": 200000,
+   "class": "sports"
+  },
+  "Aston Martin DB11": {
+   "list": 220000,
+   "class": "sports"
+  },
+  "Aston Martin DB12": {
+   "list": 250000,
+   "class": "sports"
+  },
+  "Aston Martin DBX": {
+   "list": 220000,
+   "class": "suv"
+  },
+  "Chrysler Voyager": {
+   "list": 45000
+  },
+  "Chrysler Neon": {
+   "list": 18000
+  },
+  "Chrysler PT Cruiser": {
+   "list": 22000
+  },
+  "Chrysler 300C": {
+   "list": 50000
+  },
+  "Chrysler Sebring": {
+   "list": 28000
+  },
+  "Chrysler Crossfire": {
+   "list": 40000,
+   "class": "sports"
+  },
+  "Dodge Viper": {
+   "list": 150000,
+   "class": "exotic"
+  },
+  "Dodge Caliber": {
+   "list": 22000
+  },
+  "Dodge Avenger": {
+   "list": 27000
+  },
+  "Dodge Nitro": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Dodge Journey": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Dodge Durango": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Dodge Challenger": {
+   "list": 55000,
+   "class": "sports"
+  },
+  "Dodge Charger": {
+   "list": 50000,
+   "class": "sports"
+  },
+  "Dodge RAM 1500": {
+   "list": 65000,
+   "class": "utility"
+  },
+  "Cadillac Seville": {
+   "list": 55000
+  },
+  "Cadillac BLS": {
+   "list": 35000
+  },
+  "Cadillac CTS": {
+   "list": 55000
+  },
+  "Cadillac SRX": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Cadillac XT4": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Cadillac Escalade": {
+   "list": 120000,
+   "class": "suv"
+  },
+  "Cadillac Lyriq": {
+   "list": 85000,
+   "class": "suv"
+  },
+  "Lincoln Town Car": {
+   "list": 55000
+  },
+  "Lincoln Continental": {
+   "list": 60000
+  },
+  "Lincoln Navigator": {
+   "list": 95000,
+   "class": "suv"
+  },
+  "Buick Park Avenue": {
+   "list": 40000
+  },
+  "Buick LeSabre": {
+   "list": 35000
+  },
+  "Buick Encore": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Tesla Model S": {
+   "list": 100000
+  },
+  "Tesla Model 3": {
+   "list": 45000
+  },
+  "Tesla Model X": {
+   "list": 110000,
+   "class": "suv"
+  },
+  "Tesla Model Y": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Polestar 1": {
+   "list": 155000,
+   "class": "sports"
+  },
+  "Polestar 2": {
+   "list": 52000
+  },
+  "Polestar 3": {
+   "list": 90000,
+   "class": "suv"
+  },
+  "Polestar 4": {
+   "list": 62000,
+   "class": "suv"
+  },
+  "Fisker Karma": {
+   "list": 100000
+  },
+  "Fisker Ocean": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "MG ZS": {
+   "list": 24000,
+   "class": "suv"
+  },
+  "MG HS": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "MG MG3": {
+   "list": 20000
+  },
+  "MG MG4": {
+   "list": 33000
+  },
+  "MG MG5": {
+   "list": 33000
+  },
+  "MG Marvel R": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "MG S5 EV": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "MG Cyberster": {
+   "list": 60000,
+   "class": "sports"
+  },
+  "BYD Dolphin Surf": {
+   "list": 22000
+  },
+  "BYD Dolphin": {
+   "list": 30000
+  },
+  "BYD Atto 2": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "BYD Atto 3": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "BYD Seal": {
+   "list": 45000
+  },
+  "BYD Seal U": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "BYD Sealion 7": {
+   "list": 48000,
+   "class": "suv"
+  },
+  "BYD Han": {
+   "list": 70000
+  },
+  "BYD Tang": {
+   "list": 72000,
+   "class": "suv"
+  },
+  "Geely Emgrand EC7": {
+   "list": 15000
+  },
+  "Geely Coolray": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "Geely EX5": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Geely Starray EM-i": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Lynk&Co 01": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Lynk&Co 02": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "Lynk&Co 08": {
+   "list": 50000,
+   "class": "suv"
+  },
+  "Zeekr X": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Zeekr 001": {
+   "list": 70000
+  },
+  "Zeekr 7X": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Voyah Free": {
+   "list": 60000,
+   "class": "suv"
+  },
+  "Voyah Dream": {
+   "list": 70000
+  },
+  "Voyah Courage": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "Hongqi E-HS9": {
+   "list": 85000,
+   "class": "suv"
+  },
+  "Hongqi EH7": {
+   "list": 55000
+  },
+  "Hongqi EHS7": {
+   "list": 58000,
+   "class": "suv"
+  },
+  "Hongqi H9": {
+   "list": 60000
+  },
+  "Leapmotor T03": {
+   "list": 19000
+  },
+  "Leapmotor B10": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Leapmotor C10": {
+   "list": 37000,
+   "class": "suv"
+  },
+  "Omoda 5": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Omoda E5": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Omoda 9": {
+   "list": 45000,
+   "class": "suv"
+  },
+  "JAECOO 5": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "JAECOO 7": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Lepas L8": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Changan CS55 Plus": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Changan Uni-T": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Changan Uni-K": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "Changan Deepal S05": {
+   "list": 37000,
+   "class": "suv"
+  },
+  "Changan Deepal S07": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Dongfeng Box": {
+   "list": 22000
+  },
+  "Dongfeng Vigo": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Dongfeng Huge": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Dongfeng Shine Max": {
+   "list": 32000
+  },
+  "Dongfeng Mage": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Dongfeng 007": {
+   "list": 37000
+  },
+  "Forthing T5 Evo": {
+   "list": 27000,
+   "class": "suv"
+  },
+  "Forthing U-Tour": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "Forthing Friday": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "Forthing V9": {
+   "list": 45000,
+   "class": "utility"
+  },
+  "BAIC X35": {
+   "list": 22000,
+   "class": "suv"
+  },
+  "BAIC X55": {
+   "list": 28000,
+   "class": "suv"
+  },
+  "BAIC X75": {
+   "list": 35000,
+   "class": "suv"
+  },
+  "BAW 212 212 T01": {
+   "list": 40000,
+   "class": "suv"
+  },
+  "GAC Aion Y Plus": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "GAC Aion V": {
+   "list": 37000,
+   "class": "suv"
+  },
+  "Greatwall Hover H5": {
+   "list": 22000,
+   "class": "suv"
+  },
+  "Greatwall Steed 5": {
+   "list": 18000,
+   "class": "utility"
+  },
+  "Greatwall Ora 03": {
+   "list": 32000
+  },
+  "Foton Tunland": {
+   "list": 25000,
+   "class": "utility"
+  },
+  "Foton View": {
+   "list": 30000,
+   "class": "utility"
+  },
+  "DR Automobiles DR 1": {
+   "list": 20000,
+   "class": "suv"
+  },
+  "DR Automobiles DR 3": {
+   "list": 22000,
+   "class": "suv"
+  },
+  "DR Automobiles DR 5": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "DR Automobiles DR 6": {
+   "list": 30000,
+   "class": "suv"
+  },
+  "VinFast VF 5": {
+   "list": 25000,
+   "class": "suv"
+  },
+  "VinFast VF 6": {
+   "list": 36000,
+   "class": "suv"
+  },
+  "VinFast VF 8": {
+   "list": 55000,
+   "class": "suv"
+  },
+  "Aixam City": {
+   "list": 14000
+  },
+  "Aixam Crossline": {
+   "list": 15000
+  },
+  "Aixam Coupé": {
+   "list": 16000
+  },
+  "Aixam Minauto": {
+   "list": 13000
+  },
+  "Ligier X-Too": {
+   "list": 13000
+  },
+  "Ligier JS50": {
+   "list": 16000
+  },
+  "Ligier Myli": {
+   "list": 17000
+  },
+  "Microcar Virgo": {
+   "list": 11000
+  },
+  "Microcar MGO": {
+   "list": 13000
+  },
+  "Microcar Due": {
+   "list": 13000
+  },
+  "Casalini M14": {
+   "list": 14000
+  },
+  "Casalini M20": {
+   "list": 15000
+  },
+  "Lada Niva": {
+   "list": 15000,
+   "class": "suv"
+  },
+  "Lada Samara": {
+   "list": 10000
+  },
+  "Lada Kalina": {
+   "list": 10000
+  },
+  "Lada Granta": {
+   "list": 11000
+  },
+  "Lada Vesta": {
+   "list": 15000
+  },
+  "Zastava 10": {
+   "list": 9000
+  },
+  "Piaggio Ape": {
+   "list": 6000,
+   "class": "utility"
+  },
+  "Piaggio Porter": {
+   "list": 20000,
+   "class": "utility"
+  },
+  "Iveco Daily": {
+   "list": 50000,
+   "class": "utility"
+  },
+  "Audi A3": {
+   "list": 38000
+  },
+  "Audi A6": {
+   "list": 65000
+  },
+  "BMW Serija 1": {
+   "list": 38000
+  },
+  "BMW Serija 5": {
+   "list": 65000
+  },
+  "BMW X3": {
+   "list": 62000,
+   "class": "suv"
+  },
+  "Citroën C3": {
+   "list": 19000
+  },
+  "Citroën C4": {
+   "list": 28000
+  },
+  "Citroën Berlingo": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Dacia Logan": {
+   "list": 15000
+  },
+  "Fiat Punto": {
+   "list": 16000
+  },
+  "Fiat Grande Punto": {
+   "list": 16000
+  },
+  "Fiat Panda": {
+   "list": 15000
+  },
+  "Fiat 500": {
+   "list": 18000
+  },
+  "Ford Fiesta": {
+   "list": 20000
+  },
+  "Ford Mondeo": {
+   "list": 38000
+  },
+  "Honda Civic": {
+   "list": 32000
+  },
+  "Honda Jazz": {
+   "list": 24000
+  },
+  "Kia Ceed": {
+   "list": 27000
+  },
+  "Kia Rio": {
+   "list": 19000
+  },
+  "Kia Sportage": {
+   "list": 38000,
+   "class": "suv"
+  },
+  "Mazda 3": {
+   "list": 30000
+  },
+  "Mazda 6": {
+   "list": 38000
+  },
+  "Mercedes-Benz Razred A": {
+   "list": 38000
+  },
+  "Mercedes-Benz Razred E": {
+   "list": 65000
+  },
+  "Nissan Micra": {
+   "list": 18000
+  },
+  "Nissan Qashqai": {
+   "list": 33000,
+   "class": "suv"
+  },
+  "Opel Corsa": {
+   "list": 20000
+  },
+  "Opel Vectra": {
+   "list": 30000
+  },
+  "Opel Insignia": {
+   "list": 38000
+  },
+  "Opel Zafira": {
+   "list": 32000
+  },
+  "Peugeot 207": {
+   "list": 18000
+  },
+  "Peugeot 208": {
+   "list": 22000
+  },
+  "Peugeot 307": {
+   "list": 25000
+  },
+  "Peugeot 308": {
+   "list": 30000
+  },
+  "Renault Scénic": {
+   "list": 32000
+  },
+  "Renault Kangoo": {
+   "list": 28000,
+   "class": "utility"
+  },
+  "Seat Ibiza": {
+   "list": 20000
+  },
+  "Seat Leon": {
+   "list": 28000
+  },
+  "Škoda Superb": {
+   "list": 42000
+  },
+  "Suzuki Swift": {
+   "list": 18000
+  },
+  "Suzuki Vitara": {
+   "list": 26000,
+   "class": "suv"
+  },
+  "Toyota Corolla": {
+   "list": 32000
+  },
+  "Toyota Auris": {
+   "list": 28000
+  },
+  "Toyota RAV4": {
+   "list": 42000,
+   "class": "suv"
+  },
+  "Volvo V70": {
+   "list": 50000
+  },
+  "Volvo V40": {
+   "list": 32000
+  },
+  "Volvo XC60": {
+   "list": 58000,
+   "class": "suv"
+  },
+  "VW Polo": {
+   "list": 22000
+  },
+  "VW Touran": {
+   "list": 36000
+  },
+  "VW Caddy": {
+   "list": 30000,
+   "class": "utility"
+  }
+ },
+ "classics": {
+  "VW Golf I": 8000,
+  "VW Golf II": 3500,
+  "VW Käfer": 11000,
+  "Audi 80 (B4)": 3000,
+  "BMW Serija 3 (E30)": 9000,
+  "BMW Serija 5 (E34)": 5000,
+  "Mercedes-Benz Razred E (W124)": 6000,
+  "Porsche 911 (964)": 90000,
+  "Porsche 911 (993)": 110000,
+  "Renault R4": 5000,
+  "Peugeot 205": 4000,
+  "Citroën 2CV": 9000,
+  "Alpine A110 (I)": 80000,
+  "Fiat 500 Classic (110F)": 9000,
+  "Fiat 126": 3500,
+  "Fiat Panda (I)": 3000,
+  "Fiat Uno": 2000,
+  "Fiat Cinquecento": 2000,
+  "Fiat Coupe": 9000,
+  "Fiat Barchetta": 6000,
+  "Alfa Romeo Spider (105)": 18000,
+  "Alfa Romeo 75": 8000,
+  "Alfa Romeo 33": 3000,
+  "Lancia Fulvia": 20000,
+  "Lancia Delta (I)": 25000,
+  "Ferrari 308 / 328": 90000,
+  "Ferrari Testarossa": 160000,
+  "Ferrari 348": 75000,
+  "Ferrari F355": 110000,
+  "Lamborghini Countach": 600000,
+  "Lamborghini Diablo": 280000,
+  "Seat Marbella": 2000,
+  "Škoda Favorit": 1800,
+  "Autobianchi A112": 7000,
+  "Autobianchi Y10": 2500,
+  "Toyota Supra (A80)": 60000,
+  "Honda Prelude (V)": 8000,
+  "Mazda MX-5 (NA)": 9000,
+  "Daihatsu Feroza": 3000,
+  "Chevrolet Corvette (C3)": 30000,
+  "Maruti 800": 1500,
+  "Ford Mustang (I)": 40000,
+  "Ford Sierra": 5000,
+  "Ford Puma (I)": 2500,
+  "Volvo 240": 6000,
+  "Volvo 850": 3500,
+  "Saab 900 (I)": 8000,
+  "Jeep Cherokee (XJ)": 5000,
+  "Jaguar E-Type": 100000,
+  "Austin Mini": 12000,
+  "Austin Healey 3000": 70000,
+  "Austin Metro": 2500,
+  "Austin Montego": 2000,
+  "Triumph Herald": 8000,
+  "Triumph Spitfire": 12000,
+  "Triumph TR6": 30000,
+  "Triumph Stag": 20000,
+  "Triumph Dolomite": 6000,
+  "Lotus Esprit": 45000,
+  "Rolls-Royce Silver Spirit": 35000,
+  "Aston Martin DB5": 800000,
+  "Aston Martin DB7": 40000,
+  "Dodge Viper (II)": 70000,
+  "Cadillac Eldorado (classic)": 25000,
+  "Lincoln Continental (classic)": 40000,
+  "Buick Riviera (classic)": 25000,
+  "Pontiac GTO (classic)": 50000,
+  "Pontiac Firebird (II)": 30000,
+  "Pontiac Firebird (IV)": 12000,
+  "Pontiac Trans Sport": 2500,
+  "Hummer H1": 70000,
+  "Hummer H2": 32000,
+  "Hummer H3": 20000,
+  "Plymouth Barracuda": 50000,
+  "Plymouth Voyager": 2000,
+  "Plymouth Prowler": 40000,
+  "MG MGB": 12000,
+  "MG MGF / TF": 4000,
+  "Bertone Freeclimber": 7000,
+  "Lada 2107": 2000,
+  "Zastava 750": 5000,
+  "Zastava 101": 1500,
+  "Zastava Yugo": 1500,
+  "Zastava Florida": 1200,
+  "Trabant 601": 4000,
+  "Trabant 1.1": 4500,
+  "Wartburg 353": 4000,
+  "Wartburg 1.3": 4500,
+  "DKW Munga": 18000,
+  "DKW Junior": 10000,
+  "DKW F102": 12000,
+  "NSU Prinz 4": 8000,
+  "NSU TT": 18000,
+  "NSU Ro 80": 15000,
+  "Simca 1000": 6000,
+  "Simca 1100": 4000,
+  "Talbot Horizon": 3000,
+  "Talbot Samba": 4000,
+  "Rosengart LR4": 15000,
+  "Puch 500": 12000,
+  "Puch G": 30000
+ },
+ "generationFactors": {
+  "VW Golf III": 2,
+  "BMW Serija 3 (E36)": 2.5,
+  "Mercedes-Benz Razred C (W202)": 1.5,
+  "Land Rover Defender (L316)": 3,
+  "Jaguar XJ (X308)": 2
+ }
+}

@@ -97,7 +97,7 @@ Scenario: dodajanje vozila
 
 Scenario: neveljavni podatki
   Given uporabnik je na zaslonu »Novo vozilo«
-  And je polje »Model« prazno ali je letnik izven obsega 1950 do tekoče leto ali so kilometri ali cena negativni
+  And je polje »Model« prazno ali je letnik izven obsega 1930 do tekoče leto ali so kilometri ali cena negativni
   When tapne »Shrani«
   Then vozilo se ne shrani
   And ob polju se izpiše razlog napake
@@ -123,7 +123,7 @@ Scenario: urejanje vozila
 ```
 Nakupna cena je neobvezna. Brez nje se v vloženi denar šteje 0 €.
 
-Seznam znamk, modelov (generacij z leti izdelave) in motorjev (moč v kW in KM, gorivo) je ročno pripravljen katalog v aplikaciji (`app/assets/vehicle_catalog.json`). Seznam se med tipkanjem oži (male/velike črke in šumniki se ne upoštevajo). Ob izbiri druge znamke se model in motor počistita, ob izbiri drugega modela pa motor. Če letnik ni v letih izdelave izbrane generacije, se pod poljem izpiše opozorilo (npr. »Golf IV se je izdeloval 1997–2003«), shranjevanje pa ni blokirano.
+Seznam znamk, modelov (generacij z leti izdelave) in motorjev (moč v kW in KM, gorivo) je ročno pripravljen katalog v aplikaciji (`app/assets/vehicle_catalog.json`): 109 znamk, ki se prodajajo v Sloveniji (od Abarth do Zeekr, vključno z redkimi in starodobnimi), in okoli 1300 generacij modelov. Seznam se med tipkanjem oži (male/velike črke in šumniki se ne upoštevajo). Ob izbiri druge znamke se model in motor počistita, ob izbiri drugega modela pa motor. Če letnik ni v letih izdelave izbrane generacije, se pod poljem izpiše opozorilo (npr. »Golf IV se je izdeloval 1997–2003«), shranjevanje pa ni blokirano.
 
 #### US-03 Servisni dnevnik
 ```gherkin
@@ -585,7 +585,7 @@ erDiagram
 ```
 `MARKET_LISTING` nima povezave z drugimi entitetami: ujema se po znamki in modelu vozila.
 
-Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mjs` za vsako generacijo modela iz kataloga vozil (S-04) ustvari 40 oglasov (skupaj okoli 5200) z modelom amortizacije: nova cena družine modela (raven leta 2000, +2,5 % na leto) × faktor generacije (privzeto 1) × `(0,015 + 0,985 · e^(−starost/τ))` × `(kW / mediana kW generacije)^0,45` × dodatek za športne motorje (kW ≥ 1,3 × mediana: `1 + min(1,5; starost/18)`) × dodatek za dizel `e^(0,15 · e^(−starost/50))` × `e^(−(km − običajni km)/350000)` × naključni odmik ±10 %, kjer je običajni km `260000 · (1 − e^(−starost/7))`. Časovna konstanta τ je odvisna od razreda: običajne znamke 9 let, premium (Audi, BMW, Mercedes-Benz, Porsche, Volvo) 10, Dacia 10, japonske znamke 8, SUV 12. Vsak oglas dobi motor svoje generacije (polji `engine`, `kw`); športni motorji so izbrani s štirikrat manjšo verjetnostjo, ker so tudi v pravih oglasih redkejši. Parametri krivulje in nove cene 20 družin so umerjeni (december 2026) na ročno zbranem vzorcu približno 2460 cen rabljenih vozil v Sloveniji (47 generacij, letniki 1997–2023, povprečna absolutna napaka logaritma cene 0,21). Generacije, katerih mediana v vzorcu odstopa od krivulje družine za več kot 10 % (npr. Golf IV in BMW E46 držita vrednost, Mégane II in Astra H sta cenejša), imajo svoj faktor. Družine zunaj vzorca imajo kataloško ceno, pomnoženo s povprečjem svojega razreda. Vzorec ni del repozitorija. Rezultat je v `seed/market_listings.json`. Delovni tok GitHub Actions `.github/workflows/refresh-prices.yml` vsake 3 mesece (1. januar, april, julij, oktober) oceno ponovi za tekoči mesec, jo naloži v Firestore in shrani v repozitorij, zato se ocene s staranjem vozil spreminjajo. Pravih oglasov (npr. avto.net, mobile.de) aplikacija ne zajema (glej obseg).
+Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mjs` za vsako generacijo modela iz kataloga vozil (S-04) ustvari 6 do 14 oglasov (14 za pogoste znamke, npr. VW in Renault, 8 za srednje pogoste, 6 za redke; skupaj okoli 12.300, kar gre v en dnevni brezplačni Firestore limit) z modelom amortizacije: nova cena družine modela (raven leta 2000, +2,5 % na leto) × faktor generacije (privzeto 1) × `(dno + (1 − dno) · e^(−starost/τ))` × `(kW / mediana kW generacije)^0,45` × dodatek za športne motorje (kW ≥ 1,3 × mediana: `1 + min(1,5; starost/18)`) × dodatek za dizel `e^(0,15 · e^(−starost/50))` × `e^(−(km − običajni km)/350000)` × naključni odmik ±10 %, kjer je običajni km `260000 · (1 − e^(−starost/7))`. Časovna konstanta τ in dno sta odvisna od razreda: običajna vozila 9 let, premium 10, cenovni razred (npr. Dacia) 10, japonske znamke 8, SUV 12, gospodarska vozila in pick-upi 14 (dno 0,015); športni avtomobili 7 let z dnom 0,3 in eksotični (npr. Ferrari, Lamborghini, Porsche 911) 8 let z dnom 0,5, ker obdržijo velik del cene. Vsak oglas dobi motor svoje generacije (polji `engine`, `kw`); športni motorji so izbrani s štirikrat manjšo verjetnostjo, ker so tudi v pravih oglasih redkejši. Parametri krivulje in nove cene 20 družin so umerjeni (december 2026) na ročno zbranem vzorcu približno 2460 cen rabljenih vozil v Sloveniji (47 generacij, letniki 1997–2023, povprečna absolutna napaka logaritma cene 0,21). Generacije, katerih mediana v vzorcu odstopa od krivulje družine za več kot 10 % (npr. Golf IV in BMW E46 držita vrednost, Mégane II in Astra H sta cenejša), imajo svoj faktor. Za ostale družine je v `tools/price_data.json` ročno ocenjena današnja cenikovna cena, ki se pomnoži s faktorjem znamke (okoli 0,75 do 1,6, nastavljen s primerjavo tipičnih cen približno 140 modelov vseh znamk) in pri cenah pod 25.000 € s `(25000 / cena)^0,6` (majhni avtomobili obdržijo večji delež cene), nato preračuna na raven leta 2000 (`/ 1,025^25`). Starodobniki (npr. Golf I in II, BMW E30, Mercedes W124, Trabant, Zastava 750) ne izgubljajo več vrednosti: njihova cena je stalna zbirateljska vrednost × faktor motorja × naključni odmik, km ne vplivajo. Vzorec pravih oglasov ni del repozitorija. Rezultat je v `seed/market_listings.json`. Delovni tok GitHub Actions `.github/workflows/refresh-prices.yml` vsake 3 mesece (1. januar, april, julij, oktober) oceno ponovi za tekoči mesec, jo naloži v Firestore in shrani v repozitorij, zato se ocene s staranjem vozil spreminjajo. Pravih oglasov (npr. avto.net, mobile.de) aplikacija ne zajema (glej obseg).
 
 ### Zbirke v Firestore
 | Pot | Vsebina | Pisanje |
@@ -612,7 +612,7 @@ Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motor
 |---|---|---|---|
 | make | string | da | 1 do 40 znakov |
 | model | string | da | 1 do 40 znakov |
-| year | int | da | 1950 do tekoče leto |
+| year | int | da | 1930 do tekoče leto |
 | engine | string | ne | do 60 znakov; ob izbiri s seznama oblika »1.9 TDI 66 kW (90 KM)« |
 | odometerKm | int | da | 0 ali več |
 | purchasePriceEur | double | ne | 0 ali več |
@@ -653,7 +653,7 @@ Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motor
 |---|---|---|---|
 | make, model | string | da | enako zapisano kot pri vozilu (primerjava brez razlikovanja velikosti črk) |
 | label | string | da | `"<make> <model>"` z malimi črkami in enojnimi presledki, npr. `vw golf iv`; po njem se oglasi berejo |
-| year | int | da | 1950 do tekoče leto |
+| year | int | da | 1930 do tekoče leto |
 | odometerKm | int | da | 0 ali več |
 | priceEur | double | da | večja od 0 |
 | listedOn | string | da | mesec podatkov, npr. `2026-11` |

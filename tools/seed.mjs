@@ -1,6 +1,6 @@
 // Loads seed/katalog.json (tasks, parts, suppliers, workshops) and seed/market_listings.json
 // (estimated marketListings from generate_listings.mjs) into Firestore. The demo listings in
-// katalog.json are only test data; they are removed from Firestore if present.
+// katalog.json are only test data; they and listings missing from the new file are removed.
 //
 // Run:
 //   1. Firebase console > Project settings > Service accounts > Generate new private key.
@@ -53,8 +53,15 @@ for (const name of COLLECTIONS) {
   }
   console.log(`${name}: ${docs.length} documents`);
 }
-const removeDemo = db.batch();
-for (const id of demoListingIds) removeDemo.delete(db.collection('marketListings').doc(id));
-await removeDemo.commit();
-console.log(`removed ${demoListingIds.length} demo listings`);
+// Remove listings that are no longer in the file: the demo listings and estimates of an older
+// file (e.g. when the number of listings per generation went down).
+const keep = new Set(catalog.marketListings.map((l) => l.id));
+const existing = await db.collection('marketListings').select().get();
+const stale = [...new Set([...demoListingIds, ...existing.docs.map((d) => d.id)])].filter((id) => !keep.has(id));
+for (let i = 0; i < stale.length; i += 400) {
+  const batch = db.batch();
+  for (const id of stale.slice(i, i + 400)) batch.delete(db.collection('marketListings').doc(id));
+  await batch.commit();
+}
+console.log(`removed ${stale.length} old or demo listings`);
 console.log('Done.');

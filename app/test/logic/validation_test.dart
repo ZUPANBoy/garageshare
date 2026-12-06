@@ -25,7 +25,8 @@ void main() {
       expect(validateModel('  '), 'Vnesite model');
     });
     test('year out of range', () {
-      expect(validateYear('1949', currentYear: 2026), isNotNull);
+      expect(validateYear('1929', currentYear: 2026), isNotNull);
+      expect(validateYear('1932', currentYear: 2026), isNull);
       expect(validateYear('2027', currentYear: 2026), isNotNull);
       expect(validateYear('abc', currentYear: 2026), isNotNull);
     });
