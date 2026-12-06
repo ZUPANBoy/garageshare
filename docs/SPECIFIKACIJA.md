@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Predmet | Elektronsko in mobilno poslovanje, FRI 2026/27 |
-| Avtor(ji) | [Ime Priimek, vpisna številka] |
+| Avtor(ji) | Aljaž Zupan, [vpisna številka] |
 | Različica | 0.2 (osnutek) |
-| Repozitorij | [povezava do javnega repozitorija] |
+| Repozitorij | https://github.com/ZUPANBoy/garageshare |
 | Platforma | Android (Flutter, Dart) |
 | Zaledje | Firebase Authentication, Cloud Firestore |
 
