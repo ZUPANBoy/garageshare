@@ -30,7 +30,7 @@ The defense checks the app against that document, so **they must always match**.
 - Spec text is Slovenian; Gherkin keywords (Given/When/Then) stay English.
 
 ## Scope discipline
-- MoSCoW in the spec: Must = US-01..05, 07..10. Should = US-06 (booking), US-11, US-12. Could = US-13, US-14.
+- MoSCoW in the spec: Must = US-01..05, 07..10. Should = US-06 (booking), US-11, US-12. Could = US-14. Won't = US-13 (receipt photo: no Firebase Storage).
 - Build all Must stories end to end before any Should/Could.
 - Do not add features that are not in the spec. If you think something is needed, propose it and update the spec first.
 - "Won't" items in the spec stay out (real payments, merchant APIs, scraping, vendor app, iOS).
@@ -65,6 +65,7 @@ Firestore layout (details in spec section 6):
 - Booking must use a Firestore transaction and the deterministic document id (algorithm A2).
 - Cart and selected vehicle are local only (SharedPreferences), not in Firestore.
 - Vehicle odometer = max(current odometer, km of any service record); past services must not lower it.
+  Editing a vehicle may lower it, but never below the highest km in its service log.
 
 ## Commands
 ```

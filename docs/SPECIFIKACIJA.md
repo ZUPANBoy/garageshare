@@ -31,6 +31,7 @@ GarageShare je mobilna aplikacija za ljudi, ki avto vzdržujejo in popravljajo s
 - pravo spletno plačevanje in povezave z API-ji pravih trgovcev (naročilo je zapis v bazi, plačilo je simulirano),
 - samodejno zajemanje oglasov s spletnih strani ali plačljiv zunanji API za vrednotenje (tržni oglasi so podatki v zbirki `marketListings`),
 - aplikacija ali vmesnik za ponudnike (trgovce, delavnice),
+- fotografija računa pri servisnem zapisu (US-13): brez Firebase Storage bi morala slika v dokument Firestore, ki je omejen na 1 MB,
 - iOS različica, spletna različica,
 - zaloga in samodejno zmanjševanje zaloge, vračila.
 
@@ -44,8 +45,8 @@ Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, p
 | ID | Zgodba | MoSCoW |
 |---|---|---|
 | US-01 | Kot uporabnik se želim registrirati in prijaviti z e-naslovom, da so moji podatki shranjeni in dostopni na vsaki napravi. | Must |
-| US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno) z izbiro znamke, modela in motorja s seznama ter ga pozneje urediti, da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
-| US-03 | Kot uporabnik želim v dnevnik zapisati opravljen servis, tudi pretekli (datum, kilometri, strošek), da imam pregled nad vzdrževanjem. | Must |
+| US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno) z izbiro znamke, modela in motorja s seznama ter ga pozneje urediti ali izbrisati, da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
+| US-03 | Kot uporabnik želim v dnevnik zapisati opravljen servis, tudi pretekli (datum, kilometri, strošek), ter zapis popraviti ali izbrisati, da imam točen pregled nad vzdrževanjem. | Must |
 | US-04 | Kot uporabnik želim za opravilo (servis ali projekt za udobje in videz, npr. zvočniki, radio, sedeži) videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
 | US-05 | Kot uporabnik želim dele dati v košarico in oddati naročilo za izbrano vozilo, da mi jih ni treba iskati po več trgovinah. | Must |
 | US-06 | Kot uporabnik želim rezervirati termin v skupnostni delavnici, da imam za zahtevnejše delo dvigalo in orodje. | Should |
@@ -54,8 +55,8 @@ Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, p
 | US-09 | Kot uporabnik želim videti ocenjeno tržno vrednost svojega vozila, da vem, koliko je vredno. | Must |
 | US-10 | Kot uporabnik želim videti, koliko denarja sem vložil v vozilo in kakšna je skupna vrednost moje garaže, da vem, ali se mi vzdrževanje izplača. | Must |
 | US-11 | Kot uporabnik želim obvestilo, ko se bliža naslednji servis, da ga ne pozabim. | Should |
-| US-12 | Kot uporabnik želim videti zgodovino in stanje svojih naročil in rezervacij, da vem, kaj je že na poti. | Should |
-| US-13 | Kot uporabnik želim zapisu servisa dodati fotografijo računa, da imam dokaz o vzdrževanju. | Could |
+| US-12 | Kot uporabnik želim videti zgodovino in stanje svojih naročil in rezervacij ter preklicati naročilo, ki še ni potrjeno, da vem, kaj je že na poti. | Should |
+| US-13 | Kot uporabnik želim zapisu servisa dodati fotografijo računa, da imam dokaz o vzdrževanju. | Won't (glej 1.3) |
 | US-14 | Kot uporabnik želim oceniti delavnico, da lahko drugi izberejo boljšo. | Could |
 
 Stanja naročila v bazi (angleško) in v aplikaciji (slovensko / angleško): `placed` = oddano / placed, `confirmed` = potrjeno / confirmed, `shipped` = poslano / shipped, `delivered` = dostavljeno / delivered, `cancelled` = preklicano / cancelled.
@@ -119,8 +120,21 @@ Scenario: urejanje vozila
   Given ima vozilo v »Garaži« stanje 214000 km in nima vpisanega motorja
   When uporabnik tapne »Uredi«, izbere motor in tapne »Shrani«
   Then se motor shrani
-  And stanja km ni mogoče zmanjšati pod 214000 (sporočilo »Stanje ne sme biti manjše od 214000 km«)
+
+Scenario: stanje km pod servisnim dnevnikom
+  Given ima vozilo v servisnem dnevniku zapis z 214000 km
+  When uporabnik tapne »Uredi« in vpiše stanje 200000 km
+  Then se vozilo ne shrani
+  And izpiše se »Stanje ne sme biti manjše od 214000 km«
+
+Scenario: brisanje vozila
+  Given ima uporabnik v »Garaži« vozilo »VW Golf IV« z dvema servisnima zapisoma
+  When tapne »Izbriši« pri vozilu in potrdi »Izbriši vozilo?«
+  Then vozila ni več v »Garaži«
+  And izbrišejo se tudi njegovi servisni zapisi
+  And vozilo se ne šteje več v skupno vrednost in skupaj vloženo
 ```
+Stanje km je pri urejanju lahko manjše od trenutnega (npr. popravek tipkarske napake), ne pa manjše od najvišjega stanja v servisnem dnevniku vozila. Naročila izbrisanega vozila ostanejo v »Mojih naročilih« (so zapis nakupa), v vloženi denar pa se ne štejejo več, ker vozila ni.
 Nakupna cena je neobvezna. Brez nje se v vloženi denar šteje 0 €.
 
 Seznam znamk, modelov (generacij z leti izdelave) in motorjev (moč v kW in KM, gorivo) je ročno pripravljen katalog v aplikaciji (`app/assets/vehicle_catalog.json`): 109 znamk, ki se prodajajo v Sloveniji (od Abarth do Zeekr, vključno z redkimi in starodobnimi), in okoli 1300 generacij modelov. Seznam se med tipkanjem oži (male/velike črke in šumniki se ne upoštevajo). Ob izbiri druge znamke se model in motor počistita, ob izbiri drugega modela pa motor. Če letnik ni v letih izdelave izbrane generacije, se pod poljem izpiše opozorilo (npr. »Golf IV se je izdeloval 1997–2003«), shranjevanje pa ni blokirano.
@@ -153,8 +167,20 @@ Scenario: ni povezave
   When uporabnik shrani nov zapis
   Then zapis se takoj prikaže v dnevniku
   And po vzpostavitvi povezave se v 1 minuti sinhronizira s strežnikom
+
+Scenario: popravek zapisa
+  Given ima dnevnik zapis »Menjava motornega olja« s stroškom 45,90 €
+  When uporabnik tapne zapis, spremeni strošek v 49,90 € in tapne »Shrani«
+  Then je v dnevniku en zapis s stroškom 49,90 €
+  And vloženi denar vozila se poveča za 4 €
+
+Scenario: brisanje zapisa
+  Given ima dnevnik zapis »Menjava motornega olja«
+  When uporabnik tapne zapis, tapne »Izbriši« in potrdi »Izbriši zapis?«
+  Then zapisa ni več v dnevniku
+  And njegov strošek se ne šteje več v vloženi denar
 ```
-Stanje kilometrov vozila je največ od trenutnega stanja in kilometrov v zapisu.
+Stanje kilometrov vozila je največ od trenutnega stanja in kilometrov v zapisu (tudi ob popravku zapisa). Popravek ali brisanje zapisa stanja vozila ne zmanjša samo; če je bil v zapisu tipkarska napaka (npr. 2140000 namesto 214000 km), uporabnik zapis popravi in nato stanje vozila zmanjša v »Uredi« (US-02).
 
 #### US-04 Vodič po opravilu
 ```gherkin
@@ -360,9 +386,38 @@ Scenario: pregled naročil
   When odpre »Moja naročila«
   Then vidi naročilo s trenutnim stanjem
   And ko skrbnik spremeni stanje, se prikaz posodobi brez ročnega osveževanja
-```
 
-US-13 in US-14 (Could) se razdelata šele, če ostane čas.
+Scenario: preklic oddanega naročila
+  Given ima uporabnik naročilo v stanju »oddano« za 37,80 €
+  When v »Mojih naročilih« tapne »Prekliči« in potrdi »Prekliči naročilo?«
+  Then naročilo je v stanju »preklicano«
+  And njegov znesek se ne šteje več v vloženi denar vozila (A4)
+
+Scenario: potrjenega naročila ni mogoče preklicati
+  Given je naročilo v stanju »potrjeno«, »poslano« ali »dostavljeno«
+  When uporabnik odpre »Moja naročila«
+  Then pri naročilu ni gumba »Prekliči«
+  And pravila Firestore zavrnejo spremembo stanja s strani uporabnika
+```
+Uporabnik lahko spremeni samo polje `status` lastnega naročila, in to samo iz `placed` v `cancelled`; vse ostale spremembe stanj naredi skrbnik.
+
+#### US-14 Ocena delavnice (Could)
+```gherkin
+Scenario: ocena delavnice
+  Given je uporabnik na zaslonu »Delavnice«
+  When pri delavnici »Skupnostna delavnica (demo)« tapne »Oceni« in izbere 4 zvezdice
+  Then pri delavnici piše povprečna ocena in število ocen (npr. »4,0 ★ (1 ocena)«)
+
+Scenario: ponovna ocena
+  Given je uporabnik delavnico že ocenil s 4 zvezdicami
+  When jo oceni s 2 zvezdicama
+  Then se šteje samo nova ocena (en uporabnik = ena ocena delavnice)
+
+Scenario: delavnica brez ocen
+  Given delavnice še nihče ni ocenil
+  Then pri njej piše »Še ni ocen«
+```
+Ocena je celo število od 1 do 5 v dokumentu `workshopRatings/{workshopId}_{uid}`, zato ima vsak uporabnik za delavnico največ eno oceno, ki jo lahko spremeni. Povprečje se izračuna v aplikaciji iz vseh ocen (zbirka je majhna, bere se enkrat ob odprtju zaslona).
 
 ---
 
@@ -390,7 +445,6 @@ US-13 in US-14 (Could) se razdelata šele, če ostane čas.
 | Naslov dostave | naročilo delov | ob oddaji naročila | naročila ni mogoče oddati |
 | INTERNET | Firebase | stalno | delo brez povezave prek predpomnilnika (NFR-02) |
 | Obvestila (POST_NOTIFICATIONS) | opomniki US-11 | šele ob vklopu opomnikov | opomniki samo v aplikaciji |
-| Kamera | fotografija računa US-13 (Could) | ob tapu »Dodaj fotografijo« | zapis brez fotografije |
 
 ---
 
@@ -432,17 +486,17 @@ flowchart TD
 |---|---|---|---|
 | S-01 | Prijava | e-naslov, geslo, »Prijava«, »Registracija« | US-01 |
 | S-02 | Domov | opomnik v aplikaciji (US-11), izbrano vozilo, stanje km, največ 3 priporočila, vrednost in vloženo | US-01, US-07, US-09, US-10, US-11 |
-| S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo«, pri vozilu motor in »Uredi« | US-02, US-10 |
+| S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo«, pri vozilu motor, »Uredi« in »Izbriši« (s potrditvijo) | US-02, US-10 |
 | S-04 | Novo vozilo / Uredi vozilo | znamka, model in motor (neobvezno) s seznamom predlogov, ki se oži med tipkanjem (model z leti izdelave, motor s kW, KM in gorivom), letnik z opozorilom, km, nakupna cena (neobvezno), »Shrani« | US-02 |
-| S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški | US-03 |
-| S-06 | Nov zapis | opravilo, datum (tudi pretekli), km, strošek, opomba, »Shrani« | US-03 |
+| S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški; tap na zapis odpre S-06 za popravek | US-03 |
+| S-06 | Nov zapis / Uredi zapis | opravilo, datum (tudi pretekli), km, strošek, opomba, »Shrani«; pri urejanju še »Izbriši« (s potrditvijo) | US-03 |
 | S-07 | Opravila | razdelki »Mali servis«, »Veliki servis« in »Udobje in videz« (projekti brez intervala: zvočniki, radio, prevleke in gretje sedežev, LED osvetlitev, avtokamera, parkirni senzorji); v prvih dveh opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog; brez motorja poziv »Vnesite motor vozila« | US-07 |
 | S-08 | Podrobnosti opravila | koraki, orodje, deli s ponudbami, »V košarico«, »Dodaj zadnji servis« | US-04, US-05, US-07 |
 | S-09 | Košarica | artikli, količine, skupaj z DDV, izbira vozila, »Naprej« | US-05 |
 | S-10 | Potrditev naročila | naslov dostave, povzetek, »Oddaj naročilo« | US-05 |
-| S-11 | Delavnice | seznam delavnic, cena na uro, orodje | US-06 |
+| S-11 | Delavnice | seznam delavnic, cena na uro, orodje, povprečna ocena in število ocen, »Oceni« (1 do 5 zvezdic) | US-06, US-14 |
 | S-12 | Izbira termina | izbira dneva (naslednjih 14 dni, samo odprti dnevi), termini s stanjem prosto, zasedeno, vaš termin, minilo (sprotno), »Rezerviraj« | US-06 |
-| S-13 | Moja naročila | seznam naročil in stanja | US-05, US-12 |
+| S-13 | Moja naročila | seznam naročil in stanja, »Prekliči« pri naročilih v stanju »oddano« (s potrditvijo) | US-05, US-12 |
 | S-14 | Moje rezervacije | seznam rezervacij, »Prekliči« | US-06, US-12 |
 | S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, »Jezik« (English, Slovenščina), »Videz« (Sistem, Svetla, Temna), odjava | US-01, US-06, US-11, US-12 |
 | S-16 | Iskanje delov | iskalno polje, stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
@@ -597,8 +651,9 @@ Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mj
 | `suppliers/{supplierId}` | dobavitelji, dobavni rok | skrbnik |
 | `workshops/{workshopId}` | delavnice, odpiralni čas, dolžina termina | skrbnik |
 | `marketListings/{id}` | ocenjeni tržni oglasi: znamka, model, `label` (znamka in model z malimi črkami), letnik, km, cena; aplikacija bere samo oglase za modele vozil v garaži (`where label ==`) | skrbnik |
-| `orders/{orderId}` | naročila z `items[]` in `vehicleId` | uporabnik (ustvari), skrbnik (stanje) |
+| `orders/{orderId}` | naročila z `items[]` in `vehicleId` | uporabnik (ustvari, prekliče oddano), skrbnik (stanje) |
 | `bookings/{workshopId}_{yyyyMMdd_HHmm}` | rezervacije, id jamči en termin = ena rezervacija | uporabnik |
+| `workshopRatings/{workshopId}_{uid}` | ocene delavnic, id jamči eno oceno na uporabnika in delavnico | uporabnik (samo svojo) |
 
 Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združljivost: vozilo ima oznako `"<make> <model>"`, del ali opravilo je združljivo, če `compatible` vsebuje to oznako ali `"*"`. Opravilo z neprazno tabelo `engines` (npr. `["1.9 TDI"]`) velja samo za vozila, katerih motor se začne s katerim od teh nizov (male/velike črke in presledki se ne upoštevajo); vozilo brez vpisanega motorja takih opravil ne vidi.
 
@@ -647,6 +702,14 @@ Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motor
 | workshopId | string | da | obstoječa delavnica |
 | startAt | timestamp | da | v prihodnosti, znotraj odpiralnega časa, poravnano na `slotMinutes` |
 | createdAt | timestamp | da | strežniški čas |
+
+**workshop rating**
+| Polje | Tip | Obvezno | Omejitve |
+|---|---|---|---|
+| userId | string | da | enak `auth.uid`, id dokumenta je `{workshopId}_{userId}` |
+| workshopId | string | da | obstoječa delavnica |
+| stars | int | da | 1 do 5 |
+| updatedAt | timestamp | da | strežniški čas |
 
 **market listing**
 | Polje | Tip | Obvezno | Omejitve |
@@ -746,8 +809,8 @@ stateDiagram-v2
   placed --> confirmed: skrbnik potrdi
   confirmed --> shipped
   shipped --> delivered
-  placed --> cancelled
-  confirmed --> cancelled
+  placed --> cancelled: uporabnik ali skrbnik prekliče
+  confirmed --> cancelled: skrbnik prekliče
   delivered --> [*]
   cancelled --> [*]
 ```
@@ -845,8 +908,8 @@ stateDiagram-v2
 | Zgodba | MoSCoW | Zasloni | Podatki, algoritmi | Testi | Stanje |
 |---|---|---|---|---|---|
 | US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji: `login_screen_test`, `must_stories_test` | 🟡 |
-| US-02 | Must | S-03, S-04 | `vehicles`, katalog vozil | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `vehicle_catalog_test`, `validation_test` | 🟡 |
-| US-03 | Must | S-05, S-06 | `services` | 4 scenariji: `must_stories_test`, `validation_test` (offline: ročni test NFR-02) | 🟡 |
+| US-02 | Must | S-03, S-04 | `vehicles`, `services`, katalog vozil | 7 scenarijev: `must_stories_test`, `vehicle_picker_test`, `vehicle_catalog_test`, `validation_test` | 🟡 |
+| US-03 | Must | S-05, S-06 | `services` | 6 scenarijev: `must_stories_test`, `validation_test` (offline: ročni test NFR-02) | 🟡 |
 | US-04 | Must | S-07, S-08 | `tasks`, `parts` | 3 scenariji: `must_stories_test`, `upgrades_test` | 🟡 |
 | US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
@@ -855,7 +918,9 @@ stateDiagram-v2
 | US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 4 scenariji: `must_stories_test`, `valuation_test`, `generate_listings.test.mjs` | 🟡 |
 | US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
-| US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij: `must_stories_test` | 🟡 |
+| US-12 | Should | S-13, S-14 | `orders`, `bookings`, A4 | 3 scenariji: `must_stories_test`, `rules.test.mjs` | 🟡 |
+| US-13 | Won't | – | – | izločeno (glej 1.3) | – |
+| US-14 | Could | S-11 | `workshopRatings` | 3 scenariji: `booking_test`, `rules.test.mjs` | 🟡 |
 
 Testi so v `app/test/` (unit testi za `logic/`, celotni tokovi aplikacije nad Firestore v pomnilniku v `app/test/flows/`), testi pravil pa v `tools/rules.test.mjs` (Firebase emulator). Testi scenarijev tečejo v slovenščini (`app/test/flutter_test_config.dart`), angleščino in preklop jezika preverja `language_test`. 🟡 pomeni, da scenariji uspejo v testih, preizkus na napravi pa še ni opravljen.
 
