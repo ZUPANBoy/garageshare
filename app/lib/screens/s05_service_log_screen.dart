@@ -5,6 +5,7 @@ import '../viewmodels/garage_view_model.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
 import 's06_new_record_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-05 Servisni dnevnik: records by date (newest first) and total costs (US-03).
 class ServiceLogScreen extends StatelessWidget {
@@ -16,14 +17,14 @@ class ServiceLogScreen extends StatelessWidget {
     final garage = context.watch<GarageViewModel>();
     final vehicle = garage.vehicleById(vehicleId);
     if (vehicle == null) {
-      return Scaffold(appBar: AppBar(), body: const ErrorView(message: 'Vozilo ne obstaja'));
+      return Scaffold(appBar: AppBar(), body: ErrorView(message: tr('Vozilo ne obstaja', 'The vehicle does not exist')));
     }
     final records = garage.servicesOf(vehicleId);
     return Scaffold(
-      appBar: AppBar(title: Text('Servisni dnevnik: ${vehicle.label}')),
+      appBar: AppBar(title: Text(tr('Servisni dnevnik: ${vehicle.label}', 'Service log: ${vehicle.label}'))),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
-        label: const Text('Nov zapis'),
+        label: Text(tr('Nov zapis', 'New record')),
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => NewRecordScreen(vehicleId: vehicleId)),
         ),
@@ -31,12 +32,12 @@ class ServiceLogScreen extends StatelessWidget {
       body: !garage.servicesLoaded(vehicleId)
           ? const LoadingView()
           : records.isEmpty
-          ? const MessageView(icon: Icons.receipt_long_outlined, message: 'V dnevniku še ni zapisov')
+          ? MessageView(icon: Icons.receipt_long_outlined, message: tr('V dnevniku še ni zapisov', 'No records in the log yet'))
           : ListView(
               padding: const EdgeInsets.only(bottom: 96),
               children: [
                 ListTile(
-                  title: const Text('Skupni stroški'),
+                  title: Text(tr('Skupni stroški', 'Total costs')),
                   trailing: Text(eur(garage.serviceCostsOf(vehicle)),
                       style: Theme.of(context).textTheme.titleMedium),
                 ),

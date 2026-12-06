@@ -8,6 +8,7 @@ import '../viewmodels/garage_view_model.dart';
 import '../viewmodels/write_result.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
+import '../l10n/lang.dart';
 
 const _otherTask = '__other__';
 
@@ -54,7 +55,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
       initialDate: _date,
       firstDate: DateTime(1950),
       lastDate: DateTime(now.year + 1, 12, 31),
-      helpText: 'Datum servisa',
+      helpText: tr('Datum servisa', 'Service date'),
     );
     if (picked != null) {
       setState(() => _date = picked);
@@ -88,8 +89,8 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     showSnack(
       context,
       result.outcome == WriteOutcome.queued
-          ? 'Zapis shranjen, sinhroniziral se bo ob povezavi'
-          : 'Zapis shranjen',
+          ? tr('Zapis shranjen, sinhroniziral se bo ob povezavi', 'Record saved, it will sync when online')
+          : tr('Zapis shranjen', 'Record saved'),
     );
     Navigator.of(context).pop();
   }
@@ -103,7 +104,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     final taskIds = tasks.map((t) => t.id).toSet();
     const gap = SizedBox(height: 16);
     return Scaffold(
-      appBar: AppBar(title: const Text('Nov zapis')),
+      appBar: AppBar(title: Text(tr('Nov zapis', 'New record'))),
       body: Form(
         key: _form,
         child: ListView(
@@ -112,10 +113,10 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
             DropdownButtonFormField<String>(
               initialValue: taskIds.contains(_taskId) ? _taskId : _otherTask,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Opravilo', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: tr('Opravilo', 'Task'), border: OutlineInputBorder()),
               items: [
                 for (final t in tasks) DropdownMenuItem(value: t.id, child: Text(t.name)),
-                const DropdownMenuItem(value: _otherTask, child: Text('Drugo (prosti vnos)')),
+                DropdownMenuItem(value: _otherTask, child: Text(tr('Drugo (prosti vnos)', 'Other (free text)'))),
               ],
               onChanged: (v) => setState(() => _taskId = v ?? _otherTask),
             ),
@@ -123,8 +124,8 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
               gap,
               TextFormField(
                 controller: _title,
-                decoration: const InputDecoration(labelText: 'Naziv opravila', border: OutlineInputBorder()),
-                validator: (v) => validateRequiredText(v, emptyMessage: 'Vnesite naziv opravila', maxLength: 80),
+                decoration: InputDecoration(labelText: tr('Naziv opravila', 'Task name'), border: OutlineInputBorder()),
+                validator: (v) => validateRequiredText(v, emptyMessage: tr('Vnesite naziv opravila', 'Enter the task name'), maxLength: 80),
               ),
             ],
             gap,
@@ -134,7 +135,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
                 onTap: _pickDate,
                 child: InputDecorator(
                   decoration: InputDecoration(
-                    labelText: 'Datum',
+                    labelText: tr('Datum', 'Date'),
                     border: const OutlineInputBorder(),
                     errorText: state.errorText,
                     suffixIcon: const Icon(Icons.calendar_today),
@@ -146,8 +147,8 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
             gap,
             TextFormField(
               controller: _km,
-              decoration: const InputDecoration(
-                labelText: 'Stanje kilometrov',
+              decoration: InputDecoration(
+                labelText: tr('Stanje kilometrov', 'Odometer'),
                 suffixText: 'km',
                 border: OutlineInputBorder(),
               ),
@@ -157,10 +158,10 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
             gap,
             TextFormField(
               controller: _cost,
-              decoration: const InputDecoration(
-                labelText: 'Strošek (neobvezno)',
+              decoration: InputDecoration(
+                labelText: tr('Strošek (neobvezno)', 'Cost (optional)'),
                 suffixText: '€',
-                helperText: 'Delov, naročenih v aplikaciji, ne vpisujte (štejejo se prek naročil).',
+                helperText: tr('Delov, naročenih v aplikaciji, ne vpisujte (štejejo se prek naročil).', 'Do not enter parts ordered in the app (they are counted through orders).'),
                 helperMaxLines: 2,
                 border: OutlineInputBorder(),
               ),
@@ -170,13 +171,13 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
             gap,
             TextFormField(
               controller: _note,
-              decoration: const InputDecoration(labelText: 'Opomba (neobvezno)', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: tr('Opomba (neobvezno)', 'Note (optional)'), border: OutlineInputBorder()),
               maxLines: 3,
               maxLength: 500,
               validator: validateNote,
             ),
             const SizedBox(height: 16),
-            FilledButton(onPressed: _saving ? null : _save, child: const Text('Shrani')),
+            FilledButton(onPressed: _saving ? null : _save, child: Text(tr('Shrani', 'Save'))),
           ],
         ),
       ),

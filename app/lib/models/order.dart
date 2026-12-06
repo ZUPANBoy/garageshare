@@ -1,3 +1,5 @@
+import '../l10n/lang.dart';
+
 class OrderItem {
   const OrderItem({
     required this.partId,
@@ -78,10 +80,10 @@ class PartOrder {
 }
 
 String orderStatusLabel(String status) => switch (status) {
-  'placed' => 'oddano',
-  'confirmed' => 'potrjeno',
-  'shipped' => 'poslano',
-  'delivered' => 'dostavljeno',
-  'cancelled' => 'preklicano',
+  'placed' => tr('oddano', 'placed'),
+  'confirmed' => tr('potrjeno', 'confirmed'),
+  'shipped' => tr('poslano', 'shipped'),
+  'delivered' => tr('dostavljeno', 'delivered'),
+  'cancelled' => tr('preklicano', 'cancelled'),
   _ => status,
 };

@@ -4,6 +4,7 @@ import '../logic/reminders.dart';
 import '../logic/service_due.dart';
 import '../repositories/local_repository.dart';
 import '../repositories/notification_repository.dart';
+import '../l10n/lang.dart';
 
 /// US-11: reminders when a task moves into KMALU or ZAMUDA. Checked whenever the garage or the
 /// catalog changes while the app runs. Without the notification permission the reminder is shown
@@ -41,9 +42,9 @@ class ReminderViewModel extends ChangeNotifier {
   }
 
   String get statusText {
-    if (!enabled) return 'Izklopljeno';
-    if (!permitted) return 'Obvestila niso dovoljena, opomniki so prikazani samo v aplikaciji';
-    return 'Obvestilo, ko opravilo preide v stanje Kmalu ali Zamuda';
+    if (!enabled) return tr('Izklopljeno', 'Off');
+    if (!permitted) return tr('Obvestila niso dovoljena, opomniki so prikazani samo v aplikaciji', 'Notifications are not allowed, reminders are shown in the app only');
+    return tr('Obvestilo, ko opravilo preide v stanje Kmalu ali Zamuda', 'Notification when a task becomes Soon or Overdue');
   }
 
   Future<void> check(List<ReminderItem> items) async {
@@ -59,7 +60,7 @@ class ReminderViewModel extends ChangeNotifier {
         try {
           await _notifications.show(
             i.key.hashCode & 0x7fffffff,
-            i.status == DueStatus.overdue ? 'Servis zamuja' : 'Servis bo kmalu',
+            i.status == DueStatus.overdue ? tr('Servis zamuja', 'Service overdue') : tr('Servis bo kmalu', 'Service due soon'),
             i.title,
           );
         } catch (_) {

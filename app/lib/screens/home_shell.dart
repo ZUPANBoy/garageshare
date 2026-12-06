@@ -9,6 +9,7 @@ import 's03_garage_screen.dart';
 import 's07_tasks_screen.dart';
 import 's15_more_screen.dart';
 import 's16_part_search_screen.dart';
+import '../l10n/lang.dart';
 
 /// Bottom navigation: Domov, Garaža, Opravila, Deli, Več.
 /// Also runs the US-11 reminder check whenever the garage or the catalog changes.
@@ -68,12 +69,12 @@ class _HomeShellState extends State<HomeShell> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _select,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Domov'),
-          NavigationDestination(icon: Icon(Icons.garage_outlined), selectedIcon: Icon(Icons.garage), label: 'Garaža'),
-          NavigationDestination(icon: Icon(Icons.build_outlined), selectedIcon: Icon(Icons.build), label: 'Opravila'),
-          NavigationDestination(icon: Icon(Icons.search), label: 'Deli'),
-          NavigationDestination(icon: Icon(Icons.more_horiz), label: 'Več'),
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: tr('Domov', 'Home')),
+          NavigationDestination(icon: Icon(Icons.garage_outlined), selectedIcon: Icon(Icons.garage), label: tr('Garaža', 'Garage')),
+          NavigationDestination(icon: Icon(Icons.build_outlined), selectedIcon: Icon(Icons.build), label: tr('Opravila', 'Tasks')),
+          NavigationDestination(icon: Icon(Icons.search), label: tr('Deli', 'Parts')),
+          NavigationDestination(icon: Icon(Icons.more_horiz), label: tr('Več', 'More')),
         ],
       ),
     );

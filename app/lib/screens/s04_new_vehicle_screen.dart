@@ -9,6 +9,7 @@ import '../viewmodels/garage_view_model.dart';
 import '../viewmodels/write_result.dart';
 import '../widgets/states.dart';
 import '../widgets/suggest_field.dart';
+import '../l10n/lang.dart';
 
 /// S-04 Novo vozilo / Uredi vozilo (US-02). With [vehicle] the form edits that vehicle.
 class NewVehicleScreen extends StatefulWidget {
@@ -60,7 +61,7 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
     final model = _catalog.model(_make.text, _model.text);
     final year = parseInt(_year.text);
     if (model == null || year == null || model.coversYear(year)) return null;
-    return '${model.name} se je izdeloval ${model.years}';
+    return tr('${model.name} se je izdeloval ${model.years}', '${model.name} was made ${model.years}');
   }
 
   @override
@@ -96,10 +97,10 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
     showSnack(
       context,
       result.outcome == WriteOutcome.queued
-          ? 'Vozilo shranjeno, sinhroniziralo se bo ob povezavi'
+          ? tr('Vozilo shranjeno, sinhroniziralo se bo ob povezavi', 'Vehicle saved, it will sync when online')
           : editing == null
-          ? 'Vozilo dodano v garažo'
-          : 'Vozilo shranjeno',
+          ? tr('Vozilo dodano v garažo', 'Vehicle added to the garage')
+          : tr('Vozilo shranjeno', 'Vehicle saved'),
     );
     Navigator.of(context).pop();
   }
@@ -116,7 +117,7 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
     final year = DateTime.now().year;
     const gap = SizedBox(height: 16);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.vehicle == null ? 'Novo vozilo' : 'Uredi vozilo')),
+      appBar: AppBar(title: Text(widget.vehicle == null ? tr('Novo vozilo', 'New vehicle') : tr('Uredi vozilo', 'Edit vehicle'))),
       body: Form(
         key: _form,
         child: ListView(
@@ -124,8 +125,8 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
           children: [
             SuggestField<MakeOption>(
               controller: _make,
-              label: 'Znamka',
-              hint: 'Izberite ali vpišite, npr. VW',
+              label: tr('Znamka', 'Make'),
+              hint: tr('Izberite ali vpišite, npr. VW', 'Pick or type, e.g. VW'),
               options: _catalog.makesMatching,
               display: (m) => m.name,
               onSelected: _onMakeSelected,
@@ -137,7 +138,7 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
             SuggestField<ModelOption>(
               controller: _model,
               label: 'Model',
-              hint: 'npr. Golf IV',
+              hint: tr('npr. Golf IV', 'e.g. Golf IV'),
               options: (q) => _catalog.modelsMatching(_make.text, q),
               display: (m) => m.name,
               subtitle: (m) => m.years,
@@ -148,7 +149,7 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
             gap,
             TextFormField(
               controller: _year,
-              decoration: _dec('Letnik').copyWith(helperText: _yearHint),
+              decoration: _dec(tr('Letnik', 'Year')).copyWith(helperText: _yearHint),
               keyboardType: TextInputType.number,
               onChanged: (_) => setState(() {}),
               validator: (v) => validateYear(v, currentYear: year),
@@ -156,8 +157,8 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
             gap,
             SuggestField<EngineOption>(
               controller: _engine,
-              label: 'Motor (neobvezno)',
-              hint: 'npr. 1.9 TDI 66 kW (90 KM)',
+              label: tr('Motor (neobvezno)', 'Engine (optional)'),
+              hint: tr('npr. 1.9 TDI 66 kW (90 KM)', 'e.g. 1.9 TDI 66 kW (90 KM)'),
               options: (q) => _catalog.enginesMatching(_make.text, _model.text, q),
               display: (e) => e.label,
               subtitle: (e) => e.fuelLabel,
@@ -166,7 +167,7 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
             gap,
             TextFormField(
               controller: _km,
-              decoration: _dec('Stanje kilometrov', suffix: 'km'),
+              decoration: _dec(tr('Stanje kilometrov', 'Odometer'), suffix: 'km'),
               keyboardType: TextInputType.number,
               // Editing must not lower the odometer below what the service log already reached.
               validator: (v) =>
@@ -175,12 +176,12 @@ class _NewVehicleScreenState extends State<NewVehicleScreen> {
             gap,
             TextFormField(
               controller: _price,
-              decoration: _dec('Nakupna cena (neobvezno)', suffix: '€'),
+              decoration: _dec(tr('Nakupna cena (neobvezno)', 'Purchase price (optional)'), suffix: '€'),
               keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
               validator: validateOptionalMoney,
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _saving ? null : _save, child: const Text('Shrani')),
+            FilledButton(onPressed: _saving ? null : _save, child: Text(tr('Shrani', 'Save'))),
           ],
         ),
       ),

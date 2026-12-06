@@ -8,6 +8,7 @@ import '../widgets/common.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
 import 's06_new_record_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-08 Podrobnosti opravila: steps, tools, compatible parts with offers (US-04, US-05, US-07).
 class TaskDetailScreen extends StatelessWidget {
@@ -21,7 +22,7 @@ class TaskDetailScreen extends StatelessWidget {
     final task = catalog.taskById(taskId);
     final vehicle = garage.selectedVehicle;
     if (task == null) {
-      return Scaffold(appBar: AppBar(), body: const ErrorView(message: 'Opravilo ne obstaja'));
+      return Scaffold(appBar: AppBar(), body: ErrorView(message: tr('Opravilo ne obstaja', 'The task does not exist')));
     }
     final groups = catalog.offersForTask(task, vehicle);
     final due = vehicle == null
@@ -43,7 +44,7 @@ class TaskDetailScreen extends StatelessWidget {
                 title: Text(dueReason(due.due)),
                 subtitle: Text(due.lastRecord == null
                     ? vehicle.label
-                    : 'Zadnji servis: ${date(due.lastRecord!.date)}, ${km(due.lastRecord!.odometerKm)}'),
+                    : tr('Zadnji servis: ${date(due.lastRecord!.date)}, ${km(due.lastRecord!.odometerKm)}', 'Last service: ${date(due.lastRecord!.date)}, ${km(due.lastRecord!.odometerKm)}')),
                 trailing: DueChip(due.due.status),
               ),
             ),
@@ -52,24 +53,24 @@ class TaskDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.add),
-                label: const Text('Dodaj zadnji servis'),
+                label: Text(tr('Dodaj zadnji servis', 'Add last service')),
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => NewRecordScreen(vehicleId: vehicle.id, initialTaskId: task.id),
                 )),
               ),
             ),
-          _Section('Koraki'),
+          _Section(tr('Koraki', 'Steps')),
           for (var i = 0; i < task.steps.length; i++)
             ListTile(
               leading: CircleAvatar(radius: 14, child: Text('${i + 1}', style: text.labelMedium)),
               title: Text(task.steps[i]),
             ),
-          _Section('Orodje'),
+          _Section(tr('Orodje', 'Tools')),
           for (final t in task.tools)
             ListTile(leading: const Icon(Icons.handyman_outlined), title: Text(t), dense: true),
-          _Section('Deli'),
+          _Section(tr('Deli', 'Parts')),
           if (groups.isEmpty)
-            const ListTile(title: Text('Za vaše vozilo ni združljivih delov'))
+            ListTile(title: Text(tr('Za vaše vozilo ni združljivih delov', 'No compatible parts for your vehicle')))
           else
             for (final offers in groups) ...[
               Padding(

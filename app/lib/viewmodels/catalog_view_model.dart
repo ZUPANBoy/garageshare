@@ -6,6 +6,7 @@ import '../logic/valuation.dart';
 import '../models/catalog.dart';
 import '../models/vehicle.dart';
 import '../repositories/catalog_repository.dart';
+import '../l10n/lang.dart';
 
 /// Catalog loaded once and kept in memory; all searching and filtering happens here.
 class CatalogViewModel extends ChangeNotifier {
@@ -40,7 +41,7 @@ class CatalogViewModel extends ChangeNotifier {
     try {
       _catalog = await _repo.load();
     } catch (_) {
-      error = 'Kataloga ni bilo mogoče naložiti';
+      error = tr('Kataloga ni bilo mogoče naložiti', 'The catalog could not be loaded');
     }
     loading = false;
     notifyListeners();

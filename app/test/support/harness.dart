@@ -131,8 +131,10 @@ Future<FakeFirebaseFirestore> pumpApp(
   bool signedIn = true,
   Map<String, Object> prefs = const {},
   FakeNotifications? notifications,
+  String? language = 'sl',
 }) async {
-  SharedPreferences.setMockInitialValues(prefs);
+  // Slovenian unless a test asks otherwise; language: null = nothing saved (first start).
+  SharedPreferences.setMockInitialValues({'language': ?language, ...prefs});
   await initLocale();
   final store = db ?? FakeFirebaseFirestore();
   tester.view.physicalSize = const Size(1080, 2400);

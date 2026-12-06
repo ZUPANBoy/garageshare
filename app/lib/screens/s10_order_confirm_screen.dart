@@ -7,6 +7,7 @@ import '../viewmodels/garage_view_model.dart';
 import '../viewmodels/write_result.dart';
 import '../widgets/format.dart';
 import 's13_my_orders_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-10 Potrditev naročila: delivery address, summary, "Oddaj naročilo" (US-05).
 /// Payment is simulated: the order is only a Firestore document with status "placed".
@@ -45,10 +46,10 @@ class _OrderConfirmScreenState extends State<OrderConfirmScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(queued ? 'Naročilo bo oddano ob povezavi' : 'Naročilo oddano'),
-        content: Text('Skupni znesek z vključenim 22 % DDV: ${eur(total)}\nStanje: oddano'),
+        title: Text(queued ? tr('Naročilo bo oddano ob povezavi', 'The order will be placed when online') : tr('Naročilo oddano', 'Order placed')),
+        content: Text(tr('Skupni znesek z vključenim 22 % DDV: ${eur(total)}\nStanje: oddano', 'Total incl. 22 % VAT: ${eur(total)}\nStatus: placed')),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('V redu')),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('V redu', 'OK'))),
         ],
       ),
     );
@@ -65,16 +66,16 @@ class _OrderConfirmScreenState extends State<OrderConfirmScreen> {
     final totals = cart.totals;
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Potrditev naročila')),
+      appBar: AppBar(title: Text(tr('Potrditev naročila', 'Confirm order'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: _address,
             decoration: InputDecoration(
-              labelText: 'Naslov dostave',
+              labelText: tr('Naslov dostave', 'Delivery address'),
               border: const OutlineInputBorder(),
-              errorText: _error == 'Naslov dostave je obvezen' ? _error : null,
+              errorText: _error == tr('Naslov dostave je obvezen', 'Delivery address is required') ? _error : null,
             ),
             maxLines: 2,
             onChanged: (_) {
@@ -82,11 +83,11 @@ class _OrderConfirmScreenState extends State<OrderConfirmScreen> {
             },
           ),
           const SizedBox(height: 16),
-          Text('Povzetek', style: text.titleMedium),
+          Text(tr('Povzetek', 'Summary'), style: text.titleMedium),
           ListTile(
             leading: const Icon(Icons.directions_car),
-            title: Text(vehicle?.label ?? 'Ni izbranega vozila'),
-            subtitle: const Text('Vozilo naročila'),
+            title: Text(vehicle?.label ?? tr('Ni izbranega vozila', 'No vehicle selected')),
+            subtitle: Text(tr('Vozilo naročila', 'Vehicle for this order')),
           ),
           for (final i in cart.items)
             ListTile(
@@ -96,15 +97,15 @@ class _OrderConfirmScreenState extends State<OrderConfirmScreen> {
             ),
           const Divider(),
           ListTile(
-            title: const Text('Skupaj z DDV'),
-            subtitle: Text('od tega 22 % DDV: ${eur(totals.vatEur)}'),
+            title: Text(tr('Skupaj z DDV', 'Total incl. VAT')),
+            subtitle: Text(tr('od tega 22 % DDV: ${eur(totals.vatEur)}', 'of which 22 % VAT: ${eur(totals.vatEur)}')),
             trailing: Text(eur(totals.totalEur), style: text.titleLarge),
           ),
-          const ListTile(
-            leading: Icon(Icons.info_outline),
-            title: Text('Plačilo je simulirano (demo), pravega plačila ni.'),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: Text(tr('Plačilo je simulirano (demo), pravega plačila ni.', 'Payment is simulated (demo), there is no real payment.')),
           ),
-          if (_error != null && _error != 'Naslov dostave je obvezen')
+          if (_error != null && _error != tr('Naslov dostave je obvezen', 'Delivery address is required'))
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
@@ -113,7 +114,7 @@ class _OrderConfirmScreenState extends State<OrderConfirmScreen> {
             onPressed: cart.busy ? null : _submit,
             child: cart.busy
                 ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Oddaj naročilo'),
+                : Text(tr('Oddaj naročilo', 'Place order')),
           ),
         ],
       ),

@@ -1,12 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:intl/date_symbol_data_local.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'emulator_config.dart';
 import 'firebase_options.dart';
+import 'l10n/lang.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/booking_repository.dart';
 import 'repositories/catalog_repository.dart';
@@ -23,6 +22,7 @@ import 'viewmodels/booking_view_model.dart';
 import 'viewmodels/cart_view_model.dart';
 import 'viewmodels/catalog_view_model.dart';
 import 'viewmodels/garage_view_model.dart';
+import 'viewmodels/language_view_model.dart';
 import 'viewmodels/reminder_view_model.dart';
 import 'viewmodels/theme_view_model.dart';
 import 'widgets/states.dart';
@@ -46,10 +46,8 @@ Future<void> main() async {
   ));
 }
 
-Future<void> initLocale() async {
-  Intl.defaultLocale = 'sl_SI';
-  await initializeDateFormatting('sl_SI');
-}
+/// Applies the saved language (English by default) and its number and date formats.
+Future<void> initLocale() => LanguageViewModel.applySaved(SettingsRepository());
 
 class GarageShareApp extends StatelessWidget {
   const GarageShareApp({
@@ -70,6 +68,7 @@ class GarageShareApp extends StatelessWidget {
         Provider.value(value: notifications),
         ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository)),
         ChangeNotifierProvider(create: (_) => ThemeViewModel(SettingsRepository())..load()),
+        ChangeNotifierProvider(create: (_) => LanguageViewModel(SettingsRepository())),
       ],
       child: const AuthGate(),
     );
@@ -85,13 +84,15 @@ class _AppFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+    // A new key rebuilds every screen when the language changes.
+    key: ValueKey(context.watch<LanguageViewModel>().language),
     title: 'GarageShare',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(colorScheme: .fromSeed(seedColor: _seed)),
     darkTheme: ThemeData(colorScheme: .fromSeed(seedColor: _seed, brightness: Brightness.dark)),
     themeMode: context.watch<ThemeViewModel>().mode,
-    locale: const Locale('sl'),
-    supportedLocales: const [Locale('sl')],
+    locale: Locale(Lang.current.name),
+    supportedLocales: const [Locale('en'), Locale('sl')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     home: home,
   );

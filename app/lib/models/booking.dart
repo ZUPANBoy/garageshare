@@ -1,21 +1,31 @@
 import '../logic/slot_id.dart';
+import '../l10n/lang.dart';
 
 class Workshop {
   const Workshop({
     required this.id,
-    required this.name,
+    required this._name,
     this.address = '',
     required this.pricePerHourEur,
-    this.tools = const [],
+    this._tools = const [],
     required this.hours,
+    this.nameEn,
+    this.toolsEn,
   });
 
   final String id;
-  final String name;
+  final String _name;
   final String address;
   final double pricePerHourEur;
-  final List<String> tools;
+  final List<String> _tools;
   final OpeningHours hours;
+
+  /// English texts from the document's `en` map.
+  final String? nameEn;
+  final List<String>? toolsEn;
+
+  String get name => tr(_name, nameEn ?? _name);
+  List<String> get tools => Lang.isSl ? _tools : (toolsEn ?? _tools);
 
   factory Workshop.fromMap(String id, Map<String, dynamic> m) => Workshop(
     id: id,
@@ -29,6 +39,8 @@ class Workshop {
       closeHour: (m['closeHour'] as num?)?.toInt() ?? 0,
       slotMinutes: (m['slotMinutes'] as num?)?.toInt() ?? 60,
     ),
+    nameEn: (m['en'] as Map?)?['name'] as String?,
+    toolsEn: ((m['en'] as Map?)?['tools'] as List?)?.map((e) => e.toString()).toList(),
   );
 }
 

@@ -6,6 +6,7 @@ import '../viewmodels/catalog_view_model.dart';
 import '../viewmodels/garage_view_model.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
+import '../l10n/lang.dart';
 
 /// S-17 Vrednost vozila: estimate (A5) with range, listing count and data month, and the money
 /// invested (A4) with a breakdown (US-09, US-10). Recomputed on every build, so new km count.
@@ -19,7 +20,7 @@ class VehicleValueScreen extends StatelessWidget {
     final catalog = context.watch<CatalogViewModel>();
     final v = garage.vehicleById(vehicleId);
     if (v == null) {
-      return Scaffold(appBar: AppBar(), body: const ErrorView(message: 'Vozilo ne obstaja'));
+      return Scaffold(appBar: AppBar(), body: ErrorView(message: tr('Vozilo ne obstaja', 'The vehicle does not exist')));
     }
     final valuation = catalog.loaded ? catalog.valuationFor(v) : null;
     final invested = garage.investedIn(v);
@@ -38,7 +39,7 @@ class VehicleValueScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Vrednost vozila')),
+      appBar: AppBar(title: Text(tr('Vrednost vozila', 'Vehicle value'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -52,7 +53,7 @@ class VehicleValueScreen extends StatelessWidget {
                   : catalog.error != null
                   ? Text(catalog.error!)
                   : valuation == null
-                  ? const Text('Za to vozilo ni dovolj tržnih podatkov')
+                  ? Text(tr('Za to vozilo ni dovolj tržnih podatkov', 'Not enough market data for this vehicle'))
                   : _ValuationBody(valuation),
             ),
           ),
@@ -63,14 +64,14 @@ class VehicleValueScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Vloženo', style: text.titleMedium),
+                  Text(tr('Vloženo', 'Invested'), style: text.titleMedium),
                   const SizedBox(height: 8),
-                  row('Nakupna cena', v.purchasePriceEur ?? 0),
-                  row('Servisi', garage.serviceCostsOf(v)),
-                  row('Naročeni deli', garage.ordersTotalOf(v)),
+                  row(tr('Nakupna cena', 'Purchase price'), v.purchasePriceEur ?? 0),
+                  row(tr('Servisi', 'Services'), garage.serviceCostsOf(v)),
+                  row(tr('Naročeni deli', 'Ordered parts'), garage.ordersTotalOf(v)),
                   const Divider(),
-                  row('Vloženo skupaj', invested, bold: true),
-                  if (valuation != null) row('Razlika (ocena − vloženo)', valuation.value - invested, bold: true),
+                  row(tr('Vloženo skupaj', 'Total invested'), invested, bold: true),
+                  if (valuation != null) row(tr('Razlika (ocena − vloženo)', 'Difference (estimate − invested)'), valuation.value - invested, bold: true),
                 ],
               ),
             ),
@@ -91,14 +92,18 @@ class _ValuationBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Ocena', style: text.labelLarge),
+        Text(tr('Ocena', 'Estimate'), style: text.labelLarge),
         Text(eur(v.value), style: text.displaySmall),
         const SizedBox(height: 4),
-        Text('Razpon: ${eur(v.low)} do ${eur(v.high)}'),
+        Text(tr('Razpon: ${eur(v.low)} do ${eur(v.high)}', 'Range: ${eur(v.low)} to ${eur(v.high)}')),
         const SizedBox(height: 8),
         Text(
-          'Na podlagi ${v.listingCount} oglasov, podatki za ${dataMonth(v.dataMonth)}. '
-          'Oglasi so ocenjeni z modelom amortizacije (niso pravi oglasi), osvežujejo se vsake 3 mesece.',
+          tr(
+            'Na podlagi ${v.listingCount} oglasov, podatki za ${dataMonth(v.dataMonth)}. '
+                'Oglasi so ocenjeni z modelom amortizacije (niso pravi oglasi), osvežujejo se vsake 3 mesece.',
+            'Based on ${v.listingCount} listings, data for ${dataMonth(v.dataMonth)}. '
+                'The listings are estimated with a depreciation model (not real ads) and refresh every 3 months.',
+          ),
           style: text.bodySmall,
         ),
       ],

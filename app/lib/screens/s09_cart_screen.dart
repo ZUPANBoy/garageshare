@@ -7,6 +7,7 @@ import '../widgets/common.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
 import 's10_order_confirm_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-09 Košarica: items, quantities, total with VAT, vehicle, "Naprej" (US-05).
 class CartScreen extends StatelessWidget {
@@ -18,9 +19,9 @@ class CartScreen extends StatelessWidget {
     final garage = context.watch<GarageViewModel>();
     final totals = cart.totals;
     return Scaffold(
-      appBar: AppBar(title: const Text('Košarica')),
+      appBar: AppBar(title: Text(tr('Košarica', 'Cart'))),
       body: cart.isEmpty
-          ? const MessageView(icon: Icons.shopping_cart_outlined, message: 'Košarica je prazna')
+          ? MessageView(icon: Icons.shopping_cart_outlined, message: tr('Košarica je prazna', 'The cart is empty'))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -28,18 +29,18 @@ class CartScreen extends StatelessWidget {
                   Card(
                     child: ListTile(
                       title: Text(i.name),
-                      subtitle: Text('${i.supplierName} · ${eur(i.unitPriceEur)} / kos'),
+                      subtitle: Text(tr('${i.supplierName} · ${eur(i.unitPriceEur)} / kos', '${i.supplierName} · ${eur(i.unitPriceEur)} / pc')),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
-                            tooltip: 'Zmanjšaj količino',
+                            tooltip: tr('Zmanjšaj količino', 'Decrease quantity'),
                             icon: const Icon(Icons.remove_circle_outline),
                             onPressed: () => cart.setQty(i.partId, i.qty - 1),
                           ),
                           Text('${i.qty}', style: Theme.of(context).textTheme.titleMedium),
                           IconButton(
-                            tooltip: 'Povečaj količino',
+                            tooltip: tr('Povečaj količino', 'Increase quantity'),
                             icon: const Icon(Icons.add_circle_outline),
                             onPressed: () => cart.setQty(i.partId, i.qty + 1),
                           ),
@@ -49,13 +50,13 @@ class CartScreen extends StatelessWidget {
                   ),
                 const SizedBox(height: 16),
                 if (garage.vehicles.isEmpty)
-                  const Text('Za naročilo najprej dodajte vozilo v garažo.')
+                  Text(tr('Za naročilo najprej dodajte vozilo v garažo.', 'To order, first add a vehicle to the garage.'))
                 else
                   const VehiclePicker(),
                 const SizedBox(height: 16),
                 ListTile(
-                  title: const Text('Skupaj z DDV'),
-                  subtitle: Text('od tega 22 % DDV: ${eur(totals.vatEur)}'),
+                  title: Text(tr('Skupaj z DDV', 'Total incl. VAT')),
+                  subtitle: Text(tr('od tega 22 % DDV: ${eur(totals.vatEur)}', 'of which 22 % VAT: ${eur(totals.vatEur)}')),
                   trailing: Text(eur(totals.totalEur), style: Theme.of(context).textTheme.titleLarge),
                 ),
                 const SizedBox(height: 16),
@@ -65,7 +66,7 @@ class CartScreen extends StatelessWidget {
                       : () => Navigator.of(context).push(
                           MaterialPageRoute(builder: (_) => const OrderConfirmScreen()),
                         ),
-                  child: const Text('Naprej'),
+                  child: Text(tr('Naprej', 'Continue')),
                 ),
               ],
             ),

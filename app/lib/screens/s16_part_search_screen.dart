@@ -5,6 +5,7 @@ import '../viewmodels/catalog_view_model.dart';
 import '../viewmodels/garage_view_model.dart';
 import '../widgets/common.dart';
 import '../widgets/states.dart';
+import '../l10n/lang.dart';
 
 /// S-16 Iskanje delov (US-08, US-05). Filters the cached catalog in memory (A6).
 class PartSearchScreen extends StatefulWidget {
@@ -40,7 +41,7 @@ class _PartSearchScreenState extends State<PartSearchScreen> {
       results = offers.isEmpty
           ? MessageView(
               icon: Icons.search_off,
-              message: query.isEmpty ? 'Katalog je prazen' : 'Ni zadetkov za »$query«',
+              message: query.isEmpty ? tr('Katalog je prazen', 'The catalog is empty') : tr('Ni zadetkov za »$query«', 'No results for "$query"'),
             )
           : ListView.separated(
               itemCount: offers.length,
@@ -50,7 +51,7 @@ class _PartSearchScreenState extends State<PartSearchScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Deli'), actions: const [CartButton()]),
+      appBar: AppBar(title: Text(tr('Deli', 'Parts')), actions: const [CartButton()]),
       body: Column(
         children: [
           Padding(
@@ -59,12 +60,12 @@ class _PartSearchScreenState extends State<PartSearchScreen> {
               controller: _query,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
-                hintText: 'Išči po imenu, oznaki ali kategoriji',
+                hintText: tr('Išči po imenu, oznaki ali kategoriji', 'Search by name, code or category'),
                 border: const OutlineInputBorder(),
                 suffixIcon: query.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Počisti iskanje',
+                        tooltip: tr('Počisti iskanje', 'Clear search'),
                         icon: const Icon(Icons.clear),
                         onPressed: () => setState(_query.clear),
                       ),
@@ -73,8 +74,8 @@ class _PartSearchScreenState extends State<PartSearchScreen> {
             ),
           ),
           SwitchListTile(
-            title: const Text('Samo za moje vozilo'),
-            subtitle: Text(vehicle == null ? 'Ni izbranega vozila' : vehicle.label),
+            title: Text(tr('Samo za moje vozilo', 'Only for my vehicle')),
+            subtitle: Text(vehicle == null ? tr('Ni izbranega vozila', 'No vehicle selected') : vehicle.label),
             value: _onlyMine && vehicle != null,
             onChanged: vehicle == null ? null : (v) => setState(() => _onlyMine = v),
           ),

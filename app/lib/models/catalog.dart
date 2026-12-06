@@ -1,32 +1,52 @@
 // Catalog data (read only in the app): tasks, parts, suppliers, market listings.
 
+import '../l10n/lang.dart';
 import '../logic/part_search.dart';
 import '../logic/valuation.dart';
 
 List<String> _strings(dynamic v) => (v as List?)?.map((e) => e.toString()).toList() ?? const [];
 
+/// English texts of a catalog document live in its `en` map (e.g. `en.name`); Slovenian in the root.
+Map<String, dynamic> _en(Map<String, dynamic> m) => (m['en'] as Map?)?.cast<String, dynamic>() ?? const {};
+
+List<String>? _stringsOrNull(dynamic v) => v == null ? null : _strings(v);
+
 class ServiceTask {
   const ServiceTask({
     required this.id,
-    required this.name,
-    this.description = '',
+    required this._name,
+    this._description = '',
     required this.intervalKm,
     required this.intervalMonths,
-    this.steps = const [],
-    this.tools = const [],
+    this._steps = const [],
+    this._tools = const [],
     this.compatible = const [],
     this.partNumbers = const [],
     this.big = false,
     this.engines = const [],
+    this.nameEn,
+    this.descriptionEn,
+    this.stepsEn,
+    this.toolsEn,
   });
 
   final String id;
-  final String name;
-  final String description;
+  final String _name;
+  final String _description;
+  final List<String> _steps;
+  final List<String> _tools;
+  final String? nameEn;
+  final String? descriptionEn;
+  final List<String>? stepsEn;
+  final List<String>? toolsEn;
+
+  String get name => tr(_name, nameEn ?? _name);
+  String get description => tr(_description, descriptionEn ?? _description);
+  List<String> get steps => Lang.isSl ? _steps : (stepsEn ?? _steps);
+  List<String> get tools => Lang.isSl ? _tools : (toolsEn ?? _tools);
+
   final int intervalKm;
   final int intervalMonths;
-  final List<String> steps;
-  final List<String> tools;
   final List<String> compatible;
   final List<String> partNumbers;
 
@@ -48,6 +68,10 @@ class ServiceTask {
     partNumbers: _strings(m['partNumbers']),
     big: m['kind'] == 'big',
     engines: _strings(m['engines']),
+    nameEn: _en(m)['name'] as String?,
+    descriptionEn: _en(m)['description'] as String?,
+    stepsEn: _stringsOrNull(_en(m)['steps']),
+    toolsEn: _stringsOrNull(_en(m)['tools']),
   );
 }
 
@@ -68,20 +92,27 @@ class Part {
   const Part({
     required this.id,
     required this.partNumber,
-    required this.name,
+    required this._name,
     required this.sku,
-    required this.category,
+    required this._category,
     required this.priceEur,
     required this.supplierId,
     required this.compatible,
     required this.inStock,
+    this.nameEn,
+    this.categoryEn,
   });
 
   final String id;
   final String partNumber;
-  final String name;
+  final String _name;
   final String sku;
-  final String category;
+  final String _category;
+  final String? nameEn;
+  final String? categoryEn;
+
+  String get name => tr(_name, nameEn ?? _name);
+  String get category => tr(_category, categoryEn ?? _category);
 
   /// Includes 22 % VAT.
   final double priceEur;
@@ -99,13 +130,16 @@ class Part {
     supplierId: m['supplierId'] as String? ?? '',
     compatible: _strings(m['compatible']),
     inStock: m['inStock'] as bool? ?? false,
+    nameEn: _en(m)['name'] as String?,
+    categoryEn: _en(m)['category'] as String?,
   );
 
+  /// Search matches the Slovenian and the English name and category.
   SearchablePart get searchable => SearchablePart(
-    name: name,
+    name: '$_name ${nameEn ?? ''}',
     sku: sku,
     partNumber: partNumber,
-    category: category,
+    category: '$_category ${categoryEn ?? ''}',
     priceEur: priceEur,
     compatible: compatible,
   );

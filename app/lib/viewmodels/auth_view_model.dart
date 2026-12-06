@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../repositories/auth_repository.dart';
+import '../l10n/lang.dart';
 
 class AuthViewModel extends ChangeNotifier {
   AuthViewModel(this._repo) : _uid = _repo.uidChanges();
@@ -35,7 +36,7 @@ class AuthViewModel extends ChangeNotifier {
     } on AuthFailure catch (e) {
       error = e.message;
     } catch (_) {
-      error = 'Prišlo je do napake. Poskusite znova.';
+      error = tr('Prišlo je do napake. Poskusite znova.', 'Something went wrong. Try again.');
     }
     busy = false;
     notifyListeners();

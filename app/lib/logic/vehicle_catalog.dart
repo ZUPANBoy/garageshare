@@ -1,14 +1,16 @@
 // US-02: vehicle catalog for the "Novo vozilo" form (make -> model generation -> engine).
 // Pure Dart: parsing and filtering only, the JSON is loaded by VehicleCatalogRepository.
 
+import '../l10n/lang.dart';
 import 'part_search.dart' show normalizeSearch;
 
-const fuelLabels = {
-  'B': 'bencin',
-  'D': 'dizel',
-  'H': 'hibrid',
-  'P': 'priključni hibrid',
-  'E': 'elektrika',
+/// Fuel codes in the catalog: B petrol, D diesel, H hybrid, P plug-in hybrid, E electric.
+Map<String, String> get fuelLabels => {
+  'B': tr('bencin', 'petrol'),
+  'D': tr('dizel', 'diesel'),
+  'H': tr('hibrid', 'hybrid'),
+  'P': tr('priključni hibrid', 'plug-in hybrid'),
+  'E': tr('elektrika', 'electric'),
 };
 
 class EngineOption {
@@ -18,8 +20,8 @@ class EngineOption {
   final int kw;
   final int hp;
 
-  /// Stored in `vehicles.engine`, e.g. "1.9 TDI 66 kW (90 KM)".
-  String get label => '$name $kw kW ($hp KM)';
+  /// Stored in `vehicles.engine`, e.g. "1.9 TDI 66 kW (90 KM)" / "1.9 TDI 66 kW (90 hp)".
+  String get label => '$name $kw kW ($hp ${tr('KM', 'hp')})';
 
   String get fuelLabel => fuelLabels[fuel] ?? fuel;
 }

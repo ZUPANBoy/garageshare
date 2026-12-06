@@ -5,6 +5,7 @@ import '../models/order.dart';
 import '../viewmodels/garage_view_model.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
+import '../l10n/lang.dart';
 
 /// S-13 Moja naročila: orders with their current status, updated live (US-05, US-12).
 class MyOrdersScreen extends StatelessWidget {
@@ -15,13 +16,13 @@ class MyOrdersScreen extends StatelessWidget {
     final garage = context.watch<GarageViewModel>();
     final orders = garage.orders;
     return Scaffold(
-      appBar: AppBar(title: const Text('Moja naročila')),
+      appBar: AppBar(title: Text(tr('Moja naročila', 'My orders'))),
       body: garage.ordersLoading
           ? const LoadingView()
           : garage.ordersError != null
           ? ErrorView(message: garage.ordersError!)
           : orders.isEmpty
-          ? const MessageView(icon: Icons.receipt_outlined, message: 'Ni še nobenega naročila')
+          ? MessageView(icon: Icons.receipt_outlined, message: tr('Ni še nobenega naročila', 'No orders yet'))
           : ListView.separated(
               itemCount: orders.length,
               separatorBuilder: (_, _) => const Divider(height: 1),

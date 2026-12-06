@@ -19,12 +19,14 @@ The defense checks the app against that document, so **they must always match**.
 ## Hard constraints
 - A real mobile app: Flutter (Dart), Android only. No PWA, no web-only app, no Flutter web target.
 - Backend is Firebase only: Authentication (email/password) and Cloud Firestore. No own server.
-- Market value uses the `marketListings` collection (demo/synthetic data) and our own regression (algorithm A5).
+- Market value uses the `marketListings` collection (estimates from tools/generate_listings.mjs) and our own regression (algorithm A5).
   Do not scrape websites and do not add a paid valuation API.
 - Public GitHub repo. Never commit secrets: service-account JSON, keystores, `key.properties`, `.env`.
   (`app/lib/firebase_options.dart` and `google-services.json` are public client config and may be committed;
   protection comes from `firestore.rules`.)
-- UI text is in Slovenian. Code identifiers, Firestore collection and field names are in English.
+- UI text: English by default, Slovenian selectable in S-15 ("Language" / "Jezik"). Every UI string goes through
+  `tr('slovensko', 'English')` from `lib/l10n/lang.dart`. Catalog documents keep Slovenian texts in the root and
+  English ones in an `en` map. Code identifiers, Firestore collection and field names are in English.
 - Spec text is Slovenian; Gherkin keywords (Given/When/Then) stay English.
 
 ## Scope discipline
@@ -83,8 +85,8 @@ firebase deploy --only firestore:rules   # from repo root
 
 ## Style
 - Material 3, `ColorScheme.fromSeed`, tap targets at least 48x48 dp, `Semantics`/`tooltip` on icon buttons.
-- Bottom navigation: Domov, Garaža, Opravila, Deli, Več.
-- Handle loading, empty and error states on every list screen (Slovenian messages).
-- Market value is always labelled "Ocena" and shows the number of listings and the data month.
-- Money is `double` in EUR with 2 decimals shown via `intl` (sl_SI); catalog prices already include 22 % VAT.
+- Bottom navigation: Home, Garage, Tasks, Parts, More (sl: Domov, Garaža, Opravila, Deli, Več).
+- Handle loading, empty and error states on every list screen (messages in both languages via `tr`).
+- Market value is always labelled "Estimate" / "Ocena" and shows the number of listings and the data month.
+- Money is `double` in EUR with 2 decimals shown via `intl` (`Lang.locale`: en_IE or sl_SI); catalog prices already include 22 % VAT.
 - Keep widgets small; no business logic inside `build()`.

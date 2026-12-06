@@ -2,6 +2,7 @@
 // Pure Dart, no Flutter or Firebase imports.
 
 import 'dart:math' as math;
+import '../l10n/lang.dart';
 
 enum DueStatus { ok, soon, overdue, noData }
 
@@ -109,36 +110,38 @@ List<T> sortByUrgency<T>(Iterable<T> items, DueResult Function(T) dueOf) {
   return list;
 }
 
-/// Slovenian label of the state.
+/// Label of the state in the app language.
 String dueStatusLabel(DueStatus s) => switch (s) {
   DueStatus.ok => 'OK',
-  DueStatus.soon => 'Kmalu',
-  DueStatus.overdue => 'Zamuda',
-  DueStatus.noData => 'Ni podatkov',
+  DueStatus.soon => tr('Kmalu', 'Soon'),
+  DueStatus.overdue => tr('Zamuda', 'Overdue'),
+  DueStatus.noData => tr('Ni podatkov', 'No data'),
 };
 
-/// Slovenian reason text shown next to the task.
+/// Reason text shown next to the task, in the app language.
 String dueReason(DueResult r) {
   switch (r.status) {
     case DueStatus.noData:
-      return 'Ni podatkov o zadnjem servisu';
+      return tr('Ni podatkov o zadnjem servisu', 'No record of the last service');
     case DueStatus.overdue:
       if (r.timeDominates) {
         final months = ((-(r.remainingDays ?? 0)) / daysPerMonth).round();
         return months < 1
-            ? 'Mesečni interval je ravnokar potekel'
-            : 'Mesečni interval je potekel pred ${_monthsAgo(months)}';
+            ? tr('Mesečni interval je ravnokar potekel', 'The time interval has just run out')
+            : tr(
+                'Mesečni interval je potekel pred ${_monthsAgo(months)}',
+                'The time interval ran out ${months == 1 ? '1 month' : '$months months'} ago',
+              );
       }
-      return 'Kilometrski interval je prekoračen za ${_km(-(r.remainingKm ?? 0))}';
+      final over = _km(-(r.remainingKm ?? 0));
+      return tr('Kilometrski interval je prekoračen za $over', 'The km interval is exceeded by $over');
     case DueStatus.soon:
     case DueStatus.ok:
       final parts = <String>[];
       if (r.remainingKm != null) parts.add(_km(r.remainingKm!));
       if (r.remainingDays != null) parts.add(_days(r.remainingDays!));
-      if (r.timeDominates) {
-        return 'še ${parts.reversed.join(' ali ')}';
-      }
-      return 'še ${parts.join(' ali ')}';
+      final ordered = r.timeDominates ? parts.reversed : parts;
+      return tr('še ${ordered.join(' ali ')}', '${ordered.join(' or ')} left');
   }
 }
 
@@ -146,15 +149,17 @@ String _km(int km) => '${_thousands(km)} km';
 
 String _thousands(int n) {
   final s = n.abs().toString();
+  final sep = tr('.', ',');
   final buf = StringBuffer(n < 0 ? '-' : '');
   for (var i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) buf.write('.');
+    if (i > 0 && (s.length - i) % 3 == 0) buf.write(sep);
     buf.write(s[i]);
   }
   return buf.toString();
 }
 
 String _days(int d) {
+  if (!Lang.isSl) return d == 1 ? '1 day' : '$d days';
   final m = d % 100;
   if (m == 1) return '$d dan';
   if (m == 2) return '$d dneva';

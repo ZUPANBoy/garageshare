@@ -58,7 +58,7 @@ Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, p
 | US-13 | Kot uporabnik želim zapisu servisa dodati fotografijo računa, da imam dokaz o vzdrževanju. | Could |
 | US-14 | Kot uporabnik želim oceniti delavnico, da lahko drugi izberejo boljšo. | Could |
 
-Stanja naročila v bazi (angleško) in v aplikaciji (slovensko): `placed` = oddano, `confirmed` = potrjeno, `shipped` = poslano, `delivered` = dostavljeno, `cancelled` = preklicano.
+Stanja naročila v bazi (angleško) in v aplikaciji (slovensko / angleško): `placed` = oddano / placed, `confirmed` = potrjeno / confirmed, `shipped` = poslano / shipped, `delivered` = dostavljeno / delivered, `cancelled` = preklicano / cancelled.
 
 Pojem »garaža« v aplikaciji pomeni vsa vozila, ki jih ima uporabnik.
 
@@ -383,6 +383,8 @@ Spodnja navigacija: **Domov**, **Garaža**, **Opravila**, **Deli**, **Več** (de
 
 Videz: svetla ali temna tema (Material 3, ista barva) ali sledenje nastavitvi telefona. Izbira v S-15 »Videz« se shrani lokalno na napravi.
 
+Jezik: privzeto **angleščina**, v S-15 »Jezik« (»Language«) se lahko izbere **slovenščina**; izbira se shrani lokalno na napravi. Številke in datumi sledijo jeziku (`sl_SI`: 214.000 km, 45,90 €; `en_IE`: 214,000 km, €45.90). Besedila v scenarijih Gherkin v tem dokumentu so navedena v slovenščini, torej veljajo za izbrani jezik slovenščina; v angleščini se prikaže ustrezen prevod (npr. »Zamuda« = »Overdue«, »Kmalu« = »Soon«, »Ni podatkov« = »No data«).
+
 ### Tok zaslonov
 ```mermaid
 flowchart TD
@@ -423,7 +425,7 @@ flowchart TD
 | S-12 | Izbira termina | izbira dneva (naslednjih 14 dni, samo odprti dnevi), termini s stanjem prosto, zasedeno, vaš termin, minilo (sprotno), »Rezerviraj« | US-06 |
 | S-13 | Moja naročila | seznam naročil in stanja | US-05, US-12 |
 | S-14 | Moje rezervacije | seznam rezervacij, »Prekliči« | US-06, US-12 |
-| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, »Videz« (Sistem, Svetla, Temna), odjava | US-01, US-06, US-11, US-12 |
+| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, »Jezik« (English, Slovenščina), »Videz« (Sistem, Svetla, Temna), odjava | US-01, US-06, US-11, US-12 |
 | S-16 | Iskanje delov | iskalno polje, stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
 | S-17 | Vrednost vozila | ocena in razpon, število oglasov, mesec podatkov, vloženo, razlika, razčlenitev vloženega | US-09, US-10 |
 
@@ -474,6 +476,7 @@ Poslovna logika (`logic/`) so čiste funkcije brez Firebase in Flutter odvisnost
 | Ocenjeni oglasi namesto zajemanja z oglasnikov | Zajemanje oglasov (npr. avto.net, mobile.de) je izven obsega in v nasprotju s pogoji teh strani. Model amortizacije pokrije vse modele iz kataloga vozil in se samodejno osvežuje vsake 3 mesece. |
 | Branje oglasov samo za vozila v garaži | Oglasov je več tisoč; branje vseh ob vsakem zagonu bi porabilo brezplačno kvoto Firestore. |
 | Košarica samo lokalno | Ni potrebe po sinhronizaciji, košarica je začasna. |
+| Dva jezika s funkcijo `tr('slovensko', 'English')` | Vsako besedilo je v kodi zapisano v obeh jezikih na istem mestu, zato se scenariji iz specifikacije neposredno ujemajo s kodo; preklop jezika ponovno zgradi vse zaslone. |
 | Katalog vozil kot datoteka v aplikaciji | Seznam znamk, modelov in motorjev je statičen in potreben tudi brez povezave; plačljivih API-jev za podatke o vozilih ne uporabljamo. |
 
 ---
@@ -579,6 +582,8 @@ Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mj
 | `bookings/{workshopId}_{yyyyMMdd_HHmm}` | rezervacije, id jamči en termin = ena rezervacija | uporabnik |
 
 Isti `partNumber` pri več dobaviteljih pomeni več ponudb za isti del. Združljivost: vozilo ima oznako `"<make> <model>"`, del ali opravilo je združljivo, če `compatible` vsebuje to oznako ali `"*"`. Opravilo z neprazno tabelo `engines` (npr. `["1.9 TDI"]`) velja samo za vozila, katerih motor se začne s katerim od teh nizov (male/velike črke in presledki se ne upoštevajo); vozilo brez vpisanega motorja takih opravil ne vidi.
+
+Besedila katalogov (`tasks`: `name`, `description`, `steps`, `tools`; `parts`: `name`, `category`; `workshops`: `name`, `tools`) so v korenu dokumenta v slovenščini, angleški prevod pa v polju `en` (npr. `en.name`). Če prevoda ni, se prikaže slovensko besedilo.
 
 Katalog vozil za obrazec S-04 (znamke, generacije modelov z leti izdelave, motorji z gorivom, kW in KM) ni v Firestore, ampak je statična datoteka v aplikaciji (`app/assets/vehicle_catalog.json`): podatki se ne spreminjajo, delujejo brez povezave in ne potrebujejo pravil. Shrani se samo izbrano besedilo v polja `make`, `model` in `engine`.
 
@@ -831,7 +836,7 @@ stateDiagram-v2
 | US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
 | US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij: `must_stories_test` | 🟡 |
 
-Testi so v `app/test/` (unit testi za `logic/`, celotni tokovi aplikacije nad Firestore v pomnilniku v `app/test/flows/`), testi pravil pa v `tools/rules.test.mjs` (Firebase emulator). 🟡 pomeni, da scenariji uspejo v testih, preizkus na napravi pa še ni opravljen.
+Testi so v `app/test/` (unit testi za `logic/`, celotni tokovi aplikacije nad Firestore v pomnilniku v `app/test/flows/`), testi pravil pa v `tools/rules.test.mjs` (Firebase emulator). Testi scenarijev tečejo v slovenščini (`app/test/flutter_test_config.dart`), angleščino in preklop jezika preverja `language_test`. 🟡 pomeni, da scenariji uspejo v testih, preizkus na napravi pa še ni opravljen.
 
 Stanje: ⬜ ni narejeno, 🟡 v delu, ✅ narejeno in preizkušeno.
 

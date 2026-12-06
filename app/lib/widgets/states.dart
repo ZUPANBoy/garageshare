@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../l10n/lang.dart';
 
 /// Loading, empty and error states used by every list screen.
 class LoadingView extends StatelessWidget {
@@ -41,7 +42,7 @@ class ErrorView extends StatelessWidget {
     message: message,
     action: onRetry == null
         ? null
-        : FilledButton.tonal(onPressed: onRetry, child: const Text('Poskusi znova')),
+        : FilledButton.tonal(onPressed: onRetry, child: Text(tr('Poskusi znova', 'Try again'))),
   );
 }
 

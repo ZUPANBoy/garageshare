@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../viewmodels/booking_view_model.dart';
 import '../widgets/states.dart';
 import 's14_my_bookings_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-12 Izbira termina: days, free and occupied slots (live), "Rezerviraj" (US-06, A2).
 class SlotPickerScreen extends StatefulWidget {
@@ -39,9 +40,9 @@ class _SlotPickerScreenState extends State<SlotPickerScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Rezervacija potrjena'),
-        content: Text('${w.name}\n${DateFormat('EEEE, d. M. yyyy, HH:mm', 'sl_SI').format(_slot!)}'),
-        actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('V redu'))],
+        title: Text(tr('Rezervacija potrjena', 'Booking confirmed')),
+        content: Text('${w.name}\n${DateFormat(tr('EEEE, d. M. yyyy, HH:mm', 'EEEE d MMM yyyy, HH:mm'), Lang.locale).format(_slot!)}'),
+        actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('V redu', 'OK')))],
       ),
     );
     if (!mounted) return;
@@ -53,13 +54,13 @@ class _SlotPickerScreenState extends State<SlotPickerScreen> {
     final vm = context.watch<BookingViewModel>();
     final w = vm.workshopById(widget.workshopId);
     if (w == null) {
-      return Scaffold(appBar: AppBar(), body: const ErrorView(message: 'Delavnica ne obstaja'));
+      return Scaffold(appBar: AppBar(), body: ErrorView(message: tr('Delavnica ne obstaja', 'The workshop does not exist')));
     }
     final days = vm.openDays(w);
     final day = _day ?? (days.isEmpty ? null : days.first);
     final slots = day == null ? const <(DateTime, SlotState)>[] : vm.slots(w, day);
-    final dayFmt = DateFormat('EEE d. M.', 'sl_SI');
-    final timeFmt = DateFormat('HH:mm', 'sl_SI');
+    final dayFmt = DateFormat(tr('EEE d. M.', 'EEE d MMM'), Lang.locale);
+    final timeFmt = DateFormat('HH:mm', Lang.locale);
 
     return Scaffold(
       appBar: AppBar(title: Text(w.name)),
@@ -90,7 +91,7 @@ class _SlotPickerScreenState extends State<SlotPickerScreen> {
           const Divider(height: 1),
           Expanded(
             child: slots.isEmpty
-                ? const MessageView(icon: Icons.event_busy, message: 'Ni terminov')
+                ? MessageView(icon: Icons.event_busy, message: tr('Ni terminov', 'No slots'))
                 : GridView.count(
                     crossAxisCount: 3,
                     padding: const EdgeInsets.all(16),
@@ -112,7 +113,7 @@ class _SlotPickerScreenState extends State<SlotPickerScreen> {
             padding: const EdgeInsets.all(16),
             child: FilledButton(
               onPressed: _slot == null || vm.busy ? null : _book,
-              child: Text(_slot == null ? 'Izberite termin' : 'Rezerviraj ${timeFmt.format(_slot!)}'),
+              child: Text(_slot == null ? tr('Izberite termin', 'Choose a slot') : tr('Rezerviraj ${timeFmt.format(_slot!)}', 'Book ${timeFmt.format(_slot!)}')),
             ),
           ),
         ],
@@ -131,10 +132,10 @@ class _SlotButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = switch (state) {
-      SlotState.free => 'Prosto',
-      SlotState.taken => 'Zasedeno',
-      SlotState.mine => 'Vaš termin',
-      SlotState.past => 'Minilo',
+      SlotState.free => tr('Prosto', 'Free'),
+      SlotState.taken => tr('Zasedeno', 'Taken'),
+      SlotState.mine => tr('Vaš termin', 'Your slot'),
+      SlotState.past => tr('Minilo', 'Past'),
     };
     final child = Column(
       mainAxisAlignment: MainAxisAlignment.center,

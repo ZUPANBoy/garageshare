@@ -8,6 +8,7 @@ import '../viewmodels/cart_view_model.dart';
 import '../viewmodels/garage_view_model.dart';
 import 'format.dart';
 import 'states.dart';
+import '../l10n/lang.dart';
 
 /// Cart icon with item count; opens S-09.
 class CartButton extends StatelessWidget {
@@ -17,7 +18,7 @@ class CartButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final count = context.select<CartViewModel, int>((c) => c.count);
     return IconButton(
-      tooltip: 'Košarica',
+      tooltip: tr('Košarica', 'Cart'),
       icon: Badge(
         isLabelVisible: count > 0,
         label: Text('$count'),
@@ -64,7 +65,7 @@ class VehiclePicker extends StatelessWidget {
       initialValue: selected.id,
       key: ValueKey(selected.id),
       isExpanded: true,
-      decoration: const InputDecoration(labelText: 'Izbrano vozilo', border: OutlineInputBorder()),
+      decoration: InputDecoration(labelText: tr('Izbrano vozilo', 'Selected vehicle'), border: OutlineInputBorder()),
       items: [
         for (final v in garage.vehicles)
           DropdownMenuItem(value: v.id, child: Text('${v.label} (${v.year})')),
@@ -90,7 +91,7 @@ class OfferTile extends StatelessWidget {
       if (showName) offer.supplierName,
       if (!showName) '${offer.supplierName}, ${p.sku}',
       if (days != null) deliveryDays(days),
-      if (!p.inStock) 'Ni na zalogi',
+      if (!p.inStock) tr('Ni na zalogi', 'Out of stock'),
     ].join(' · ');
     return ListTile(
       title: Text(showName ? p.name : eur(p.priceEur)),
@@ -102,11 +103,11 @@ class OfferTile extends StatelessWidget {
           if (showName) Text(eur(p.priceEur), style: Theme.of(context).textTheme.titleMedium),
           if (p.inStock)
             IconButton(
-              tooltip: 'V košarico',
+              tooltip: tr('V košarico', 'Add to cart'),
               icon: const Icon(Icons.add_shopping_cart),
               onPressed: () {
                 context.read<CartViewModel>().add(offer);
-                showSnack(context, 'Dodano v košarico: ${p.name}');
+                showSnack(context, tr('Dodano v košarico: ${p.name}', 'Added to cart: ${p.name}'));
               },
             )
           else

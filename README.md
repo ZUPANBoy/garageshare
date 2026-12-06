@@ -63,6 +63,9 @@ tools/      nalaganje podatkov, ocena tržnih oglasov, testi pravil
 firestore.rules   varnostna pravila baze
 ```
 
+## Jezik
+Aplikacija je privzeto v angleščini, v zavihku Več → Jezik se lahko preklopi v slovenščino.
+
 ## Opomba o podatkih
 Katalog delov in delavnice so izmišljeni (demo). Tržni oglasi niso pravi oglasi, ampak ocene modela amortizacije
 za okoli 130 generacij modelov (`tools/generate_listings.mjs`), ki se samodejno osvežijo vsake 3 mesece. Ocena

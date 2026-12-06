@@ -5,6 +5,7 @@ import '../viewmodels/booking_view_model.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
 import 's12_slot_picker_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-11 Delavnice: list of workshops, price per hour, tools (US-06).
 class WorkshopsScreen extends StatefulWidget {
@@ -25,13 +26,13 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
   Widget build(BuildContext context) {
     final vm = context.watch<BookingViewModel>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Delavnice')),
+      appBar: AppBar(title: Text(tr('Delavnice', 'Workshops'))),
       body: vm.workshopsLoading
           ? const LoadingView()
           : vm.workshopsError != null
           ? ErrorView(message: vm.workshopsError!)
           : vm.workshops.isEmpty
-          ? const MessageView(icon: Icons.home_repair_service_outlined, message: 'Ni delavnic')
+          ? MessageView(icon: Icons.home_repair_service_outlined, message: tr('Ni delavnic', 'No workshops'))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -42,8 +43,8 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
                       title: Text(w.name),
                       subtitle: Text([
                         if (w.address.isNotEmpty) w.address,
-                        '${eur(w.pricePerHourEur)} na uro',
-                        if (w.tools.isNotEmpty) 'Orodje: ${w.tools.join(', ')}',
+                        tr('${eur(w.pricePerHourEur)} na uro', '${eur(w.pricePerHourEur)} per hour'),
+                        if (w.tools.isNotEmpty) tr('Orodje: ${w.tools.join(', ')}', 'Tools: ${w.tools.join(', ')}'),
                       ].join('\n')),
                       isThreeLine: true,
                       trailing: const Icon(Icons.chevron_right),

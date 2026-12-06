@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/lang.dart';
 
 /// Result of a Firestore write from the user's point of view.
 enum WriteOutcome { saved, queued, failed }
@@ -23,8 +24,8 @@ Future<WriteResult> awaitWrite(Future<void> done, {Duration wait = const Duratio
   } catch (e) {
     final text = e.toString();
     if (text.contains('permission-denied')) {
-      return const WriteResult(WriteOutcome.failed, 'Ni dovoljenja za to dejanje');
+      return WriteResult(WriteOutcome.failed, tr('Ni dovoljenja za to dejanje', 'You are not allowed to do this'));
     }
-    return const WriteResult(WriteOutcome.failed, 'Shranjevanje ni uspelo. Poskusite znova.');
+    return WriteResult(WriteOutcome.failed, tr('Shranjevanje ni uspelo. Poskusite znova.', 'Saving failed. Try again.'));
   }
 }

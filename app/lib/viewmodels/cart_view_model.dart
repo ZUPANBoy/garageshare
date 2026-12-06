@@ -8,6 +8,7 @@ import '../models/order.dart';
 import '../repositories/local_repository.dart';
 import '../repositories/order_repository.dart';
 import 'write_result.dart';
+import '../l10n/lang.dart';
 
 /// Local cart (SharedPreferences) and order creation (US-05).
 class CartViewModel extends ChangeNotifier {
@@ -68,8 +69,8 @@ class CartViewModel extends ChangeNotifier {
 
   /// Checks the order; returns the reason it cannot be placed, or null.
   String? validate({required String? vehicleId, required String address}) {
-    if (_items.isEmpty) return 'Košarica je prazna';
-    if (vehicleId == null) return 'Izberite vozilo';
+    if (_items.isEmpty) return tr('Košarica je prazna', 'The cart is empty');
+    if (vehicleId == null) return tr('Izberite vozilo', 'Choose a vehicle');
     return validateDeliveryAddress(address);
   }
 

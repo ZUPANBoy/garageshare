@@ -24,7 +24,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 5W-30, 5 L",
+        "category": "Oils"
+      }
     },
     {
       "id": "p-olje-5w30-mp",
@@ -37,7 +41,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 5W-30, 5 L",
+        "category": "Oils"
+      }
     },
     {
       "id": "p-filter-olje-ad",
@@ -50,7 +58,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Oil filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-filter-olje-mp",
@@ -63,7 +75,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Oil filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-tesnilo-cep-ad",
@@ -76,7 +92,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Drain plug washer",
+        "category": "Seals"
+      }
     },
     {
       "id": "p-ploscice-sp-mp",
@@ -89,7 +109,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads (set)",
+        "category": "Brakes"
+      }
     },
     {
       "id": "p-ploscice-sp-ad",
@@ -102,7 +126,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads (set)",
+        "category": "Brakes"
+      }
     },
     {
       "id": "p-koluti-sp-mp",
@@ -115,7 +143,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Front brake discs (pair)",
+        "category": "Brakes"
+      }
     },
     {
       "id": "p-filter-zrak-ad",
@@ -128,7 +160,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Air filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-filter-zrak-mp",
@@ -141,7 +177,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Air filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-jermen-kit-mp",
@@ -154,7 +194,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": false
+      "inStock": false,
+      "en": {
+        "name": "Timing belt kit with tensioner",
+        "category": "Drivetrain"
+      }
     },
     {
       "id": "p-filter-olje-bmw",
@@ -167,7 +211,11 @@
       "compatible": [
         "BMW Serija 3 (E46)"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Oil filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-ploscice-sp-bmw",
@@ -180,7 +228,11 @@
       "compatible": [
         "BMW Serija 3 (E46)"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads, E46 (set)",
+        "category": "Brakes"
+      }
     },
     {
       "id": "p-ploscice-zad-ad",
@@ -193,7 +245,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Rear brake pads (set)",
+        "category": "Brakes"
+      }
     },
     {
       "id": "p-ploscice-zad-mp",
@@ -206,7 +262,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Rear brake pads (set)",
+        "category": "Brakes"
+      }
     },
     {
       "id": "p-filter-kabina-ad",
@@ -219,7 +279,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-filter-kabina-mp",
@@ -232,7 +296,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-filter-kabina-bmw",
@@ -245,7 +313,11 @@
       "compatible": [
         "BMW Serija 3 (E46)"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter with activated carbon",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-filter-zrak-bmw",
@@ -258,7 +330,11 @@
       "compatible": [
         "BMW Serija 3 (E46)"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Air filter",
+        "category": "Filters"
+      }
     },
     {
       "id": "p-brisalci-ad",
@@ -271,7 +347,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Wiper blades (pair)",
+        "category": "Wipers"
+      }
     },
     {
       "id": "p-brisalci-mp",
@@ -284,7 +364,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Wiper blades (pair)",
+        "category": "Wipers"
+      }
     },
     {
       "id": "p-zavorna-tek-ad",
@@ -297,7 +381,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Brake fluid DOT 4, 1 L",
+        "category": "Fluids"
+      }
     },
     {
       "id": "p-zavorna-tek-mp",
@@ -310,7 +398,11 @@
       "compatible": [
         "*"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Brake fluid DOT 4, 1 L",
+        "category": "Fluids"
+      }
     },
     {
       "id": "p-sklopka-mp",
@@ -323,7 +415,11 @@
       "compatible": [
         "VW Golf IV"
       ],
-      "inStock": true
+      "inStock": true,
+      "en": {
+        "name": "Clutch kit with dual-mass flywheel",
+        "category": "Drivetrain"
+      }
     }
   ],
   "tasks": [
@@ -351,7 +447,22 @@
       "partNumbers": [
         "OIL-5W30-5L",
         "DP-002"
-      ]
+      ],
+      "en": {
+        "name": "Engine oil change",
+        "description": "Regular engine oil change. The oil filter is a separate task; they are usually changed together.",
+        "steps": [
+          "Warm up the engine, switch it off and safely lift the vehicle or put it on stands.",
+          "Place a pan under the engine and undo the drain plug.",
+          "Refit the drain plug with a new washer, tightened to the torque in the vehicle manual.",
+          "Fill with oil, check the level on the dipstick and for leaks, then start the engine."
+        ],
+        "tools": [
+          "Oil drain pan",
+          "Torque wrench",
+          "Lift or stands"
+        ]
+      }
     },
     {
       "kind": "small",
@@ -375,7 +486,20 @@
       "partNumbers": [
         "OF-001",
         "OF-320D"
-      ]
+      ],
+      "en": {
+        "name": "Oil filter change",
+        "description": "Oil filter replacement, usually together with the oil change.",
+        "steps": [
+          "Drain the oil (see the engine oil change).",
+          "Unscrew the oil filter or the filter housing cap.",
+          "Fit the new filter, lightly oil the seal and tighten by hand or to the torque in the manual."
+        ],
+        "tools": [
+          "Oil filter wrench",
+          "Oil drain pan"
+        ]
+      }
     },
     {
       "kind": "small",
@@ -404,7 +528,24 @@
         "BP-F-010",
         "BD-F-011",
         "BP-F-E46"
-      ]
+      ],
+      "en": {
+        "name": "Front brake pad replacement",
+        "description": "Replacing the pads (and the discs if needed) on the front axle.",
+        "steps": [
+          "Safely lift the vehicle and remove both front wheels.",
+          "Unbolt the brake caliper and hang it up so it does not hang on the brake hose.",
+          "Replace the pads and, if needed, the discs; clean and grease the sliding surfaces.",
+          "Refit the caliper, tighten to the torque in the manual and fit the wheels.",
+          "Before driving, press the brake pedal a few times and check the brake fluid level."
+        ],
+        "tools": [
+          "Lift or stands",
+          "Torque wrench",
+          "Wheel wrench",
+          "Piston compressor"
+        ]
+      }
     },
     {
       "kind": "small",
@@ -431,7 +572,24 @@
       ],
       "partNumbers": [
         "BP-R-012"
-      ]
+      ],
+      "en": {
+        "name": "Rear brake pad replacement",
+        "description": "Replacing the pads on the rear axle. Some vehicles have drums at the rear.",
+        "steps": [
+          "Safely lift the vehicle and remove both rear wheels.",
+          "Release the handbrake and unbolt the brake caliper.",
+          "Push the piston back (some calipers must be wound back) and replace the pads.",
+          "Refit the caliper, tighten to the torque in the manual and fit the wheels.",
+          "Press the brake pedal a few times and check that the handbrake works."
+        ],
+        "tools": [
+          "Lift or stands",
+          "Torque wrench",
+          "Wheel wrench",
+          "Piston wind-back tool"
+        ]
+      }
     },
     {
       "kind": "small",
@@ -454,7 +612,19 @@
       "partNumbers": [
         "CF-005",
         "CF-E46"
-      ]
+      ],
+      "en": {
+        "name": "Cabin filter change",
+        "description": "Air filter for the passenger compartment (pollen, dust).",
+        "steps": [
+          "Open the filter housing cover (often behind the glovebox or under the windscreen).",
+          "Pull out the old filter and clean the housing.",
+          "Insert the new filter in the right flow direction (arrow) and close the cover."
+        ],
+        "tools": [
+          "Screwdriver"
+        ]
+      }
     },
     {
       "kind": "small",
@@ -477,7 +647,19 @@
       "partNumbers": [
         "AF-003",
         "AF-E46"
-      ]
+      ],
+      "en": {
+        "name": "Air filter change",
+        "description": "Replacing the engine air filter in its housing.",
+        "steps": [
+          "Open the air filter housing.",
+          "Remove the old filter and clean the housing.",
+          "Insert the new filter and close the housing."
+        ],
+        "tools": [
+          "Screwdriver"
+        ]
+      }
     },
     {
       "kind": "small",
@@ -497,7 +679,17 @@
       "tools": [],
       "partNumbers": [
         "WB-600"
-      ]
+      ],
+      "en": {
+        "name": "Wiper blade change",
+        "description": "Rubber blades age, replace them once a year.",
+        "steps": [
+          "Lift the wiper arm.",
+          "Unclip the old blade.",
+          "Clip on the new blade and carefully lower the arm."
+        ],
+        "tools": []
+      }
     },
     {
       "kind": "small",
@@ -521,7 +713,21 @@
       ],
       "partNumbers": [
         "BF-DOT4-1L"
-      ]
+      ],
+      "en": {
+        "name": "Brake fluid change",
+        "description": "Brake fluid absorbs moisture, change it every two years.",
+        "steps": [
+          "Suck the old fluid out of the reservoir and fill with new fluid.",
+          "Bleed the brakes from the wheel furthest away to the nearest, until clean fluid comes out.",
+          "Check the level and that the brake pedal feels firm."
+        ],
+        "tools": [
+          "Bleed screw wrench",
+          "Tube and bottle",
+          "Helper or bleeding kit"
+        ]
+      }
     },
     {
       "id": "t-jermen",
@@ -551,7 +757,23 @@
       "engines": [
         "1.9 TDI",
         "1.9 SDI"
-      ]
+      ],
+      "en": {
+        "name": "Timing belt change",
+        "description": "A demanding job, a workshop with the right tools is recommended.",
+        "steps": [
+          "Prepare the special engine locking tools listed in the manual.",
+          "Lock the engine in the timing position and release the tensioner.",
+          "Replace the belt, the tensioner and other parts if needed.",
+          "Tension the belt as in the manual, remove the locks and turn the engine two turns by hand.",
+          "Check the timing position and reassemble everything."
+        ],
+        "tools": [
+          "Engine locking tool set",
+          "Torque wrench",
+          "Lift"
+        ]
+      }
     },
     {
       "id": "t-sklopka",
@@ -584,7 +806,24 @@
       ],
       "partNumbers": [
         "CL-KIT-006"
-      ]
+      ],
+      "en": {
+        "name": "Clutch and dual-mass flywheel change",
+        "description": "A demanding job: the gearbox has to come off. A workshop with a lift is recommended.",
+        "steps": [
+          "Put the vehicle on a lift and disconnect the battery.",
+          "Remove the drive shafts and support the engine.",
+          "Unbolt and remove the gearbox.",
+          "Replace the flywheel, clutch disc, pressure plate and release bearing.",
+          "Centre the clutch disc, refit the gearbox and tighten to the torques in the manual."
+        ],
+        "tools": [
+          "Lift",
+          "Gearbox jack",
+          "Clutch alignment tool",
+          "Torque wrench"
+        ]
+      }
     }
   ],
   "workshops": [
@@ -608,7 +847,15 @@
       ],
       "openHour": 9,
       "closeHour": 19,
-      "slotMinutes": 60
+      "slotMinutes": 60,
+      "en": {
+        "name": "Community workshop (demo)",
+        "tools": [
+          "Lift",
+          "Torque wrenches",
+          "OBD diagnostics"
+        ]
+      }
     },
     {
       "id": "w-garaza",
@@ -625,7 +872,14 @@
       ],
       "openHour": 8,
       "closeHour": 16,
-      "slotMinutes": 60
+      "slotMinutes": 60,
+      "en": {
+        "name": "Self-service garage (demo)",
+        "tools": [
+          "Pit",
+          "Basic tools"
+        ]
+      }
     }
   ],
   "marketListings": [

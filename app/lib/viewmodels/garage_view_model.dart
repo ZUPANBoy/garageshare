@@ -13,6 +13,7 @@ import '../repositories/garage_repository.dart';
 import '../repositories/local_repository.dart';
 import '../repositories/order_repository.dart';
 import 'write_result.dart';
+import '../l10n/lang.dart';
 
 class TaskDue {
   const TaskDue(this.task, this.due, this.lastRecord);
@@ -66,7 +67,7 @@ class GarageViewModel extends ChangeNotifier {
     _selectedId = await _local.loadSelectedVehicleId();
     _vehiclesSub = _garage.watchVehicles().listen(_onVehicles, onError: (_) {
       loading = false;
-      error = 'Vozil ni bilo mogoče naložiti';
+      error = tr('Vozil ni bilo mogoče naložiti', 'Vehicles could not be loaded');
       notifyListeners();
     });
     _ordersSub = _orders.watchOrders().listen(
@@ -78,7 +79,7 @@ class GarageViewModel extends ChangeNotifier {
       },
       onError: (_) {
         ordersLoading = false;
-        ordersError = 'Naročil ni bilo mogoče naložiti';
+        ordersError = tr('Naročil ni bilo mogoče naložiti', 'Orders could not be loaded');
         notifyListeners();
       },
     );

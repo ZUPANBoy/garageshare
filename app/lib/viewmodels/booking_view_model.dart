@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../logic/slot_id.dart';
 import '../models/booking.dart';
 import '../repositories/booking_repository.dart';
+import '../l10n/lang.dart';
 
 enum SlotState { free, taken, mine, past }
 
@@ -21,7 +22,7 @@ class BookingViewModel extends ChangeNotifier {
       },
       onError: (_) {
         myLoading = false;
-        myError = 'Rezervacij ni bilo mogoče naložiti';
+        myError = tr('Rezervacij ni bilo mogoče naložiti', 'Bookings could not be loaded');
         notifyListeners();
       },
     );
@@ -62,7 +63,7 @@ class BookingViewModel extends ChangeNotifier {
     try {
       workshops = await _repo.loadWorkshops();
     } catch (_) {
-      workshopsError = 'Delavnic ni bilo mogoče naložiti';
+      workshopsError = tr('Delavnic ni bilo mogoče naložiti', 'Workshops could not be loaded');
     }
     workshopsLoading = false;
     notifyListeners();
@@ -105,25 +106,25 @@ class BookingViewModel extends ChangeNotifier {
 
   /// Returns null on success, otherwise the message to show.
   Future<String?> book(Workshop w, DateTime start) async {
-    if (!isBookableSlot(start, w.hours, now: now)) return 'Termina ni mogoče izbrati';
+    if (!isBookableSlot(start, w.hours, now: now)) return tr('Termina ni mogoče izbrati', 'This slot cannot be chosen');
     busy = true;
     notifyListeners();
     String? error;
     try {
       await _repo.book(w.id, start).timeout(const Duration(seconds: 10));
     } on SlotTakenException {
-      error = 'Termin je medtem že zaseden';
+      error = tr('Termin je medtem že zaseden', 'The slot has just been taken');
     } on TimeoutException {
-      error = 'Ni povezave z internetom';
+      error = tr('Ni povezave z internetom', 'No internet connection');
     } on FirebaseException catch (e) {
       error = switch (e.code) {
-        'unavailable' => 'Ni povezave z internetom',
+        'unavailable' => tr('Ni povezave z internetom', 'No internet connection'),
         // The rules deny a create on an existing document (someone else was faster).
-        'permission-denied' || 'aborted' || 'already-exists' => 'Termin je medtem že zaseden',
-        _ => 'Rezervacija ni uspela. Poskusite znova.',
+        'permission-denied' || 'aborted' || 'already-exists' => tr('Termin je medtem že zaseden', 'The slot has just been taken'),
+        _ => tr('Rezervacija ni uspela. Poskusite znova.', 'Booking failed. Try again.'),
       };
     } catch (_) {
-      error = 'Rezervacija ni uspela. Poskusite znova.';
+      error = tr('Rezervacija ni uspela. Poskusite znova.', 'Booking failed. Try again.');
     }
     busy = false;
     notifyListeners();
@@ -136,7 +137,7 @@ class BookingViewModel extends ChangeNotifier {
     } on TimeoutException {
       // Deleted locally, syncs when online.
     } catch (_) {
-      return 'Preklic ni uspel. Poskusite znova.';
+      return tr('Preklic ni uspel. Poskusite znova.', 'Cancelling failed. Try again.');
     }
     return null;
   }

@@ -9,6 +9,7 @@ import '../widgets/states.dart';
 import 's04_new_vehicle_screen.dart';
 import 's06_new_record_screen.dart';
 import 's08_task_detail_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-07 Opravila: compatible tasks sorted by urgency with state and reason (US-07).
 class TasksScreen extends StatelessWidget {
@@ -26,28 +27,28 @@ class TasksScreen extends StatelessWidget {
     } else if (catalog.error != null) {
       body = ErrorView(message: catalog.error!, onRetry: () => catalog.load(force: true));
     } else if (vehicle == null) {
-      body = const MessageView(icon: Icons.garage_outlined, message: 'Najprej dodajte vozilo v garažo');
+      body = MessageView(icon: Icons.garage_outlined, message: tr('Najprej dodajte vozilo v garažo', 'Add a vehicle to the garage first'));
     } else {
       final items = garage.dueTasks(vehicle, catalog.tasksFor(vehicle));
       final small = [for (final t in items) if (!t.task.big) t];
       final big = [for (final t in items) if (t.task.big) t];
       final needsEngine = catalog.hasEngineTasks(vehicle);
       body = items.isEmpty
-          ? const MessageView(icon: Icons.build_outlined, message: 'Za to vozilo ni opravil v katalogu')
+          ? MessageView(icon: Icons.build_outlined, message: tr('Za to vozilo ni opravil v katalogu', 'No tasks in the catalog for this vehicle'))
           : ListView(
               children: [
                 const Padding(padding: EdgeInsets.all(16), child: VehiclePicker()),
-                if (small.isNotEmpty) const _SectionTitle('Mali servis'),
+                if (small.isNotEmpty) _SectionTitle(tr('Mali servis', 'Small service')),
                 for (final t in small) _TaskCard(item: t, vehicleId: vehicle.id),
-                if (big.isNotEmpty || needsEngine) const _SectionTitle('Veliki servis'),
+                if (big.isNotEmpty || needsEngine) _SectionTitle(tr('Veliki servis', 'Major service')),
                 for (final t in big) _TaskCard(item: t, vehicleId: vehicle.id),
                 if (needsEngine)
                   Card(
                     margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     child: ListTile(
                       leading: const Icon(Icons.info_outline),
-                      title: const Text('Vnesite motor vozila'),
-                      subtitle: const Text('Veliki servisi (npr. zobati jermen, sklopka) so odvisni od motorja.'),
+                      title: Text(tr('Vnesite motor vozila', 'Enter the vehicle\'s engine')),
+                      subtitle: Text(tr('Veliki servisi (npr. zobati jermen, sklopka) so odvisni od motorja.', 'Major services (e.g. timing belt, clutch) depend on the engine.')),
                       trailing: const Icon(Icons.edit_outlined),
                       onTap: () => Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => NewVehicleScreen(vehicle: vehicle),
@@ -59,7 +60,7 @@ class TasksScreen extends StatelessWidget {
             );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Opravila'), actions: const [CartButton()]),
+      appBar: AppBar(title: Text(tr('Opravila', 'Tasks')), actions: const [CartButton()]),
       body: body,
     );
   }
@@ -104,7 +105,7 @@ class _TaskCard extends StatelessWidget {
                 padding: const EdgeInsets.only(right: 8, bottom: 4),
                 child: TextButton.icon(
                   icon: const Icon(Icons.add),
-                  label: const Text('Dodaj zadnji servis'),
+                  label: Text(tr('Dodaj zadnji servis', 'Add last service')),
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => NewRecordScreen(vehicleId: vehicleId, initialTaskId: t.task.id),
                   )),

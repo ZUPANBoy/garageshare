@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import '../l10n/lang.dart';
 
 /// Device notifications (US-11).
 abstract class NotificationRepository {
@@ -12,11 +13,11 @@ class LocalNotificationRepository implements NotificationRepository {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
-  static const _details = NotificationDetails(
+  static NotificationDetails get _details => NotificationDetails(
     android: AndroidNotificationDetails(
       'service_reminders',
-      'Opomniki za servis',
-      channelDescription: 'Opomniki, ko se bliža ali zamuja servis vozila',
+      tr('Opomniki za servis', 'Service reminders'),
+      channelDescription: tr('Opomniki, ko se bliža ali zamuja servis vozila', 'Reminders when a vehicle service is due soon or overdue'),
       importance: Importance.defaultImportance,
     ),
   );

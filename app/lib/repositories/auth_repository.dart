@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import '../l10n/lang.dart';
 
 /// Thrown with a Slovenian message that can be shown to the user.
 class AuthFailure implements Exception {
@@ -49,12 +50,12 @@ class FirebaseAuthRepository implements AuthRepository {
 
 /// Maps Firebase Auth error codes to Slovenian messages.
 String authMessage(String code) => switch (code) {
-  'network-request-failed' => 'Ni povezave z internetom',
-  'invalid-email' => 'Vnesite veljaven e-naslov',
-  'weak-password' => 'Geslo mora imeti vsaj 8 znakov',
-  'email-already-in-use' => 'Račun s tem e-naslovom že obstaja',
-  'invalid-credential' || 'wrong-password' || 'user-not-found' => 'Napačen e-naslov ali geslo',
-  'too-many-requests' => 'Preveč poskusov. Poskusite pozneje.',
-  'user-disabled' => 'Račun je onemogočen',
-  _ => 'Prišlo je do napake. Poskusite znova.',
+  'network-request-failed' => tr('Ni povezave z internetom', 'No internet connection'),
+  'invalid-email' => tr('Vnesite veljaven e-naslov', 'Enter a valid email address'),
+  'weak-password' => tr('Geslo mora imeti vsaj 8 znakov', 'Password must have at least 8 characters'),
+  'email-already-in-use' => tr('Račun s tem e-naslovom že obstaja', 'An account with this email already exists'),
+  'invalid-credential' || 'wrong-password' || 'user-not-found' => tr('Napačen e-naslov ali geslo', 'Wrong email or password'),
+  'too-many-requests' => tr('Preveč poskusov. Poskusite pozneje.', 'Too many attempts. Try again later.'),
+  'user-disabled' => tr('Račun je onemogočen', 'The account is disabled'),
+  _ => tr('Prišlo je do napake. Poskusite znova.', 'Something went wrong. Try again.'),
 };

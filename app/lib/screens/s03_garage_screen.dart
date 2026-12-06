@@ -10,6 +10,7 @@ import '../widgets/states.dart';
 import 's04_new_vehicle_screen.dart';
 import 's05_service_log_screen.dart';
 import 's17_vehicle_value_screen.dart';
+import '../l10n/lang.dart';
 
 /// S-03 Garaža: vehicles with estimate and invested money, garage totals (US-02, US-10).
 class GarageScreen extends StatelessWidget {
@@ -24,10 +25,10 @@ class GarageScreen extends StatelessWidget {
     final catalog = context.watch<CatalogViewModel>();
     final totals = garage.garageTotals((v) => catalog.valuationFor(v)?.value);
     return Scaffold(
-      appBar: AppBar(title: const Text('Garaža')),
+      appBar: AppBar(title: Text(tr('Garaža', 'Garage'))),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
-        label: const Text('Dodaj vozilo'),
+        label: Text(tr('Dodaj vozilo', 'Add vehicle')),
         onPressed: () => _addVehicle(context),
       ),
       body: garage.loading
@@ -35,7 +36,7 @@ class GarageScreen extends StatelessWidget {
           : garage.error != null
           ? ErrorView(message: garage.error!)
           : garage.vehicles.isEmpty
-          ? const MessageView(icon: Icons.garage_outlined, message: 'V garaži še ni vozil')
+          ? MessageView(icon: Icons.garage_outlined, message: tr('V garaži še ni vozil', 'No vehicles in the garage yet'))
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
               children: [
@@ -57,7 +58,7 @@ String unvaluedText(int n) {
       : (r == 3 || r == 4)
       ? 'vozila'
       : 'vozil';
-  return '$n $word brez ocene';
+  return tr('$n $word brez ocene', n == 1 ? '1 vehicle without an estimate' : '$n vehicles without an estimate');
 }
 
 class _TotalsCard extends StatelessWidget {
@@ -85,11 +86,11 @@ class _TotalsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Skupaj za garažo', style: style.titleMedium),
+            Text(tr('Skupaj za garažo', 'Garage total'), style: style.titleMedium),
             const SizedBox(height: 8),
-            row('Skupna vrednost (ocena)', eur(t.garageValue)),
-            row('Skupaj vloženo', eur(t.garageInvested)),
-            row('Razlika', eur(t.difference)),
+            row(tr('Skupna vrednost (ocena)', 'Total value (estimate)'), eur(t.garageValue)),
+            row(tr('Skupaj vloženo', 'Total invested'), eur(t.garageInvested)),
+            row(tr('Razlika', 'Difference'), eur(t.difference)),
             if (t.unvalued > 0) ...[
               const SizedBox(height: 4),
               Text(unvaluedText(t.unvalued), style: style.bodySmall),
@@ -119,11 +120,11 @@ class _VehicleCard extends StatelessWidget {
               if ((v.engine ?? '').isNotEmpty) v.engine!,
               km(v.odometerKm),
               valuation != null
-                  ? 'Ocena: ${eur(valuation.value)}'
+                  ? tr('Ocena: ${eur(valuation.value)}', 'Estimate: ${eur(valuation.value)}')
                   : context.read<CatalogViewModel>().valuationLoading(v)
-                  ? 'Ocena: nalagam …'
-                  : 'Ocena: ni dovolj podatkov',
-              'Vloženo: ${eur(garage.investedIn(v))}',
+                  ? tr('Ocena: nalagam …', 'Estimate: loading …')
+                  : tr('Ocena: ni dovolj podatkov', 'Estimate: not enough data'),
+              tr('Vloženo: ${eur(garage.investedIn(v))}', 'Invested: ${eur(garage.investedIn(v))}'),
             ].join('\n')),
             isThreeLine: true,
             onTap: () => Navigator.of(context).push(
@@ -134,19 +135,19 @@ class _VehicleCard extends StatelessWidget {
             alignment: MainAxisAlignment.end,
             children: [
               TextButton(
-                child: const Text('Uredi'),
+                child: Text(tr('Uredi', 'Edit')),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => NewVehicleScreen(vehicle: v)),
                 ),
               ),
               TextButton(
-                child: const Text('Servisni dnevnik'),
+                child: Text(tr('Servisni dnevnik', 'Service log')),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => ServiceLogScreen(vehicleId: v.id)),
                 ),
               ),
               TextButton(
-                child: const Text('Vrednost vozila'),
+                child: Text(tr('Vrednost vozila', 'Vehicle value')),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => VehicleValueScreen(vehicleId: v.id)),
                 ),

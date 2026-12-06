@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../logic/validation.dart';
 import '../viewmodels/auth_view_model.dart';
+import '../l10n/lang.dart';
 
 /// S-01 Prijava (US-01).
 class LoginScreen extends StatefulWidget {
@@ -54,13 +55,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text('GarageShare',
                       textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 4),
-                  const Text('Prijava', textAlign: TextAlign.center),
+                  Text(tr('Prijava', 'Sign in'), textAlign: TextAlign.center),
                   const SizedBox(height: 32),
                   TextFormField(
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(labelText: 'E-naslov', border: OutlineInputBorder()),
+                    decoration: InputDecoration(labelText: tr('E-naslov', 'Email'), border: OutlineInputBorder()),
                     validator: validateEmail,
                   ),
                   const SizedBox(height: 16),
@@ -69,10 +70,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     obscureText: _hidePassword,
                     autofillHints: const [AutofillHints.password],
                     decoration: InputDecoration(
-                      labelText: 'Geslo',
+                      labelText: tr('Geslo', 'Password'),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
-                        tooltip: _hidePassword ? 'Pokaži geslo' : 'Skrij geslo',
+                        tooltip: _hidePassword ? tr('Pokaži geslo', 'Show password') : tr('Skrij geslo', 'Hide password'),
                         icon: Icon(_hidePassword ? Icons.visibility : Icons.visibility_off),
                         onPressed: () => setState(() => _hidePassword = !_hidePassword),
                       ),
@@ -88,12 +89,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 24),
                   FilledButton(
                     onPressed: vm.busy ? null : () => _submit(register: false),
-                    child: const Text('Prijava'),
+                    child: Text(tr('Prijava', 'Sign in')),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton(
                     onPressed: vm.busy ? null : () => _submit(register: true),
-                    child: const Text('Registracija'),
+                    child: Text(tr('Registracija', 'Register')),
                   ),
                   if (vm.busy) ...[
                     const SizedBox(height: 16),
