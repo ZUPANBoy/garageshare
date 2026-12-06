@@ -24,7 +24,10 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.status == 'placed'
-        && request.resource.data.items.size() > 0;
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.vehicleId is string
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/vehicles/$(request.resource.data.vehicleId));
       allow update, delete: if false;
     }
 
