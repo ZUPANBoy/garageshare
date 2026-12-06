@@ -3,15 +3,23 @@
 //
 // These are NOT real ads. Prices come from a simple depreciation model:
 //   new price of the model family (EUR, year 2000 level, +2.5 % per year for later years)
-//   x (0.005 + 0.995 * e^(-age / 10))         value curve by age
-//   x (kW / median kW of the generation)^0.35 engine: stronger engines cost a bit more
+//   x generation factor (default 1)
+//   x (0.015 + 0.985 * e^(-age / tau))        value curve by age; tau depends on the class:
+//                                             normal 9, premium 10, budget (Dacia) 10,
+//                                             Japanese 8, SUV 12 years
+//   x (kW / median kW of the generation)^0.45 engine: stronger engines cost more
 //   x (1 + min(1.5, age / 18)) for sporty engines (kW >= 1.3 x median): they keep their value
-//                                             (GTI, 1.8T, 150 hp TDI), more so the older the car
-// No diesel bonus: in a hand-checked sample of Slovenian Golf IV listings (2026) a 1.9 TDI
-// sold for about the same as a 1.4 petrol; the curve was calibrated on that sample.
-//   x e^(-(km - typicalKm) / 600000)          more / fewer km than typical lowers / raises it,
-//                                             typicalKm = 300000 * (1 - e^(-age / 15))
+//   x e^(0.15 * e^(-age / 50)) for diesels    about +15 % when young, +9 % at 25 years
+//   x e^(-(km - typicalKm) / 350000)          more / fewer km than typical lowers / raises it,
+//                                             typicalKm = 260000 * (1 - e^(-age / 7)), as in real ads
+//                                             (about 160k km at 6 years, 240k km at 15+ years)
 //   x (1 + noise), noise ~ N(0, 0.10)          spread between individual cars
+// Engines are drawn with weight 1, sporty ones with weight 0.25 (they are rarer in real ads).
+// Calibration (December 2026): the curve parameters and the new prices of 19 families were
+// fitted (mean absolute log error 0.21) on about 2450 hand-collected Slovenian used-car
+// prices, 46 generations from 1997 to 2023. The raw sample is not part of the repository.
+// Generations that differed by more than 10 % get their own factor (GENERATION_FACTOR).
+// Families outside the sample use their list price scaled by the average of their class.
 // The result is rounded to 50 EUR, at least 400 EUR. The app fits A5 on these points.
 //
 // The output depends only on the month (deterministic random seed), so re-running in the same
@@ -28,28 +36,58 @@ const LISTINGS_PER_MODEL = 40;
 
 /// New price of the model family in EUR at the year-2000 price level.
 const NEW_PRICE = {
-  'Audi A3': 26000, 'Audi A4': 33000, 'Audi A6': 45000,
-  'BMW Serija 1': 27000, 'BMW Serija 3': 35000, 'BMW Serija 5': 48000, 'BMW X3': 45000,
-  'Citroën C3': 13000, 'Citroën C4': 18000, 'Citroën Berlingo': 17000,
-  'Dacia Logan': 8500, 'Dacia Sandero': 8500, 'Dacia Duster': 13000,
-  'Fiat Punto': 11000, 'Fiat Grande Punto': 12000, 'Fiat Panda': 9500, 'Fiat 500': 13000,
-  'Ford Fiesta': 12500, 'Ford Focus': 18000, 'Ford Mondeo': 24000,
-  'Honda Civic': 19000, 'Honda Jazz': 13500,
-  'Hyundai i20': 12500, 'Hyundai i30': 16500, 'Hyundai Tucson': 24000,
-  'Kia Ceed': 16500, 'Kia Rio': 12000, 'Kia Sportage': 23000,
-  'Mazda 3': 18500, 'Mazda 6': 24000,
-  'Mercedes-Benz Razred A': 24000, 'Mercedes-Benz Razred C': 36000, 'Mercedes-Benz Razred E': 48000,
-  'Nissan Micra': 12000, 'Nissan Qashqai': 22000,
-  'Opel Astra': 17000, 'Opel Corsa': 12000, 'Opel Vectra': 22000, 'Opel Insignia': 26000, 'Opel Zafira': 21000,
-  'Peugeot 206': 11500, 'Peugeot 207': 13000, 'Peugeot 208': 14000, 'Peugeot 307': 16500, 'Peugeot 308': 18500,
-  'Renault Clio': 12000, 'Renault Mégane': 17000, 'Renault Scénic': 19000, 'Renault Kangoo': 15000,
-  'Seat Ibiza': 12500, 'Seat Leon': 17500,
-  'Škoda Fabia': 11500, 'Škoda Octavia': 18500, 'Škoda Superb': 26000,
-  'Suzuki Swift': 11500, 'Suzuki Vitara': 19000,
-  'Toyota Yaris': 12500, 'Toyota Corolla': 18000, 'Toyota Auris': 18000, 'Toyota RAV4': 27000,
-  'Volvo V70': 33000, 'Volvo V40': 26000, 'Volvo XC60': 42000,
-  'VW Golf': 19000, 'VW Passat': 26000, 'VW Polo': 13000, 'VW Touran': 23000, 'VW Tiguan': 28000, 'VW Caddy': 17000,
+  'Audi A3': 16300, 'Audi A4': 21600, 'Audi A6': 28400,
+  'BMW Serija 1': 16800, 'BMW Serija 3': 20700, 'BMW Serija 5': 30100, 'BMW X3': 29200,
+  'Citroën C3': 8200, 'Citroën C4': 11200, 'Citroën Berlingo': 10800,
+  'Dacia Logan': 7700, 'Dacia Sandero': 8200, 'Dacia Duster': 10700,
+  'Fiat Punto': 6900, 'Fiat Grande Punto': 7500, 'Fiat Panda': 6000, 'Fiat 500': 8200,
+  'Ford Fiesta': 7800, 'Ford Focus': 9600, 'Ford Mondeo': 15000,
+  'Honda Civic': 19600, 'Honda Jazz': 13900,
+  'Hyundai i20': 9400, 'Hyundai i30': 12300, 'Hyundai Tucson': 14800,
+  'Kia Ceed': 12200, 'Kia Rio': 8900, 'Kia Sportage': 14900,
+  'Mazda 3': 19100, 'Mazda 6': 24800,
+  'Mercedes-Benz Razred A': 15000, 'Mercedes-Benz Razred C': 22600, 'Mercedes-Benz Razred E': 30100,
+  'Nissan Micra': 12400, 'Nissan Qashqai': 14200,
+  'Opel Astra': 9600, 'Opel Corsa': 7500, 'Opel Vectra': 13800, 'Opel Insignia': 16300, 'Opel Zafira': 13200,
+  'Peugeot 206': 6800, 'Peugeot 207': 8200, 'Peugeot 208': 8800, 'Peugeot 307': 10300, 'Peugeot 308': 11600,
+  'Renault Clio': 10000, 'Renault Mégane': 10300, 'Renault Scénic': 12000, 'Renault Kangoo': 9500,
+  'Seat Ibiza': 10400, 'Seat Leon': 14600,
+  'Škoda Fabia': 9700, 'Škoda Octavia': 15900, 'Škoda Superb': 21700,
+  'Suzuki Swift': 11900, 'Suzuki Vitara': 14700,
+  'Toyota Yaris': 16200, 'Toyota Corolla': 21700, 'Toyota Auris': 21700, 'Toyota RAV4': 20900,
+  'Volvo V70': 20700, 'Volvo V40': 16300, 'Volvo XC60': 27100,
+  'VW Golf': 17500, 'VW Passat': 19400, 'VW Polo': 10800, 'VW Touran': 19200, 'VW Tiguan': 18900, 'VW Caddy': 14200,
 };
+
+/// Generations whose real median differed from the family curve by more than 10 % in the
+/// calibration sample (at least 8 prices; factor capped at 0.6 to 1.6). Popular old cars such as
+/// the Golf IV and the E46 hold their value, some others are cheaper than their family.
+const GENERATION_FACTOR = {
+  'VW Golf IV': 1.27, 'VW Passat B6': 0.88, 'BMW Serija 3 (E46)': 1.59, 'Audi A4 (B6)': 0.65,
+  'Škoda Octavia I': 0.83, 'Škoda Octavia II': 0.85, 'Škoda Fabia I': 0.69,
+  'Renault Clio II': 0.6, 'Renault Mégane II': 0.62, 'Opel Astra H': 0.74, 'Hyundai i30 (I)': 0.81,
+};
+
+/// Years after which a car of the class has lost about 63 % of its value (curve time constant).
+const TAU = { normal: 9, premium: 10, budget: 10, japanese: 8, suv: 12 };
+const SUVS = new Set(['BMW X3', 'Dacia Duster', 'Hyundai Tucson', 'Kia Sportage', 'Nissan Qashqai',
+  'Suzuki Vitara', 'Toyota RAV4', 'Volvo XC60', 'VW Tiguan']);
+
+/// Weighted pick: sporty engines (kW >= 1.3 x median) are a quarter as likely as the others.
+function pickEngine(engines, medianKw, u) {
+  const w = engines.map((e) => (e[2] >= 1.3 * medianKw ? 0.25 : 1));
+  let x = u * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < engines.length; i++) if ((x -= w[i]) < 0) return engines[i];
+  return engines[engines.length - 1];
+}
+
+export function classOf(make, family) {
+  if (SUVS.has(family)) return 'suv';
+  if (['Audi', 'BMW', 'Mercedes-Benz', 'Volvo'].includes(make)) return 'premium';
+  if (make === 'Dacia') return 'budget';
+  if (['Toyota', 'Honda', 'Mazda', 'Suzuki', 'Nissan'].includes(make)) return 'japanese';
+  return 'normal';
+}
 
 /// "Golf IV" -> "Golf", "Serija 3 (E46)" -> "Serija 3", "Ibiza III (6L)" -> "Ibiza".
 export function familyOf(make, model) {
@@ -89,6 +127,7 @@ export function generate(catalog, month) {
   for (const make of catalog.makes) {
     for (const g of make.models) {
       const family = familyOf(make.name, g.name);
+      const tau = TAU[classOf(make.name, family)];
       const rand = rng(`${month}/${make.name}/${g.name}`);
       const kws = g.engines.map((e) => e[2]).sort((a, b) => a - b);
       const medianKw = kws[Math.floor(kws.length / 2)];
@@ -96,17 +135,19 @@ export function generate(catalog, month) {
       for (let i = 0; i < LISTINGS_PER_MODEL; i++) {
         const year = g.from + Math.floor(rand() * (lastYear - g.from + 1));
         const age = Math.max(0.3, now - (year + 0.5));
-        const expectedKm = 300000 * (1 - Math.exp(-age / 15));
+        const expectedKm = 260000 * (1 - Math.exp(-age / 7));
         const km = Math.max(1000, Math.round((expectedKm * Math.exp(0.3 * normal(rand))) / 1000) * 1000);
-        const engine = g.engines[Math.floor(rand() * g.engines.length)];
-        const [engineName, , kw] = engine;
-        const newPrice = NEW_PRICE[family] * 1.025 ** (year - 2000);
+        const engine = pickEngine(g.engines, medianKw, rand());
+        const [engineName, fuel, kw] = engine;
+        const newPrice =
+          NEW_PRICE[family] * (GENERATION_FACTOR[`${make.name} ${g.name}`] ?? 1) * 1.025 ** (year - 2000);
         const value =
           newPrice *
-          (0.005 + 0.995 * Math.exp(-age / 10)) *
-          (kw / medianKw) ** 0.35 *
+          (0.015 + 0.985 * Math.exp(-age / tau)) *
+          (kw / medianKw) ** 0.45 *
           (kw >= 1.3 * medianKw ? 1 + Math.min(1.5, age / 18) : 1) *
-          Math.exp(-(km - expectedKm) / 600000) *
+          (fuel === 'D' ? Math.exp(0.15 * Math.exp(-age / 50)) : 1) *
+          Math.exp(-(km - expectedKm) / 350000) *
           (1 + Math.max(-0.25, Math.min(0.25, 0.1 * normal(rand))));
         out.push({
           id: `g-${slug(make.name)}-${slug(g.name)}-${String(i + 1).padStart(2, '0')}`,
