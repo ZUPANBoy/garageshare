@@ -12,11 +12,13 @@ import '../l10n/lang.dart';
 
 const _otherTask = '__other__';
 
-/// S-06 Nov zapis: task, date (also past), km, cost, note (US-03).
+/// S-06 Nov zapis / Uredi zapis: task, date (also past), km, cost, note (US-03).
+/// With [record] the form edits that record and offers "Izbriši".
 class NewRecordScreen extends StatefulWidget {
-  const NewRecordScreen({super.key, required this.vehicleId, this.initialTaskId});
+  const NewRecordScreen({super.key, required this.vehicleId, this.initialTaskId, this.record});
   final String vehicleId;
   final String? initialTaskId;
+  final ServiceRecord? record;
 
   @override
   State<NewRecordScreen> createState() => _NewRecordScreenState();
@@ -28,13 +30,21 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
   final _km = TextEditingController();
   final _cost = TextEditingController();
   final _note = TextEditingController();
-  late String _taskId = widget.initialTaskId ?? _otherTask;
-  DateTime _date = DateTime.now();
+  late String _taskId = widget.record?.taskId ?? widget.initialTaskId ?? _otherTask;
+  late DateTime _date = widget.record?.date ?? DateTime.now();
   bool _saving = false;
 
   @override
   void initState() {
     super.initState();
+    final r = widget.record;
+    if (r != null) {
+      _title.text = r.title;
+      _km.text = '${r.odometerKm}';
+      _cost.text = r.costEur == null ? '' : r.costEur!.toStringAsFixed(2).replaceAll('.', ',');
+      _note.text = r.note ?? '';
+      return;
+    }
     final v = context.read<GarageViewModel>().vehicleById(widget.vehicleId);
     if (v != null) _km.text = '${v.odometerKm}';
   }
@@ -69,8 +79,9 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     final vehicle = garage.vehicleById(widget.vehicleId);
     if (vehicle == null) return;
     final task = context.read<CatalogViewModel>().taskById(_taskId);
+    final editing = widget.record;
     final record = ServiceRecord(
-      id: '',
+      id: editing?.id ?? '',
       taskId: task?.id,
       title: task?.name ?? _title.text.trim(),
       date: DateTime(_date.year, _date.month, _date.day, 12),
@@ -79,7 +90,9 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
       note: _note.text.trim(),
     );
     setState(() => _saving = true);
-    final result = await garage.addService(vehicle, record);
+    final result = editing == null
+        ? await garage.addService(vehicle, record)
+        : await garage.updateService(vehicle, record);
     if (!mounted) return;
     setState(() => _saving = false);
     if (!result.ok) {
@@ -95,6 +108,34 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     Navigator.of(context).pop();
   }
 
+  Future<void> _delete() async {
+    final garage = context.read<GarageViewModel>();
+    final vehicle = garage.vehicleById(widget.vehicleId);
+    final record = widget.record;
+    if (vehicle == null || record == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Izbriši zapis?', 'Delete the record?')),
+        content: Text(tr(
+          '»${record.title}« bo izbrisan iz dnevnika. Stanje kilometrov vozila ostane enako.',
+          '"${record.title}" will be removed from the log. The vehicle odometer stays the same.',
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(tr('Ne', 'No'))),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(tr('Izbriši', 'Delete'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _saving = true);
+    final result = await garage.deleteService(vehicle, record);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    showSnack(context, result.message ?? tr('Zapis izbrisan', 'Record deleted'));
+    if (result.ok) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final garage = context.watch<GarageViewModel>();
@@ -104,7 +145,9 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     final taskIds = tasks.map((t) => t.id).toSet();
     const gap = SizedBox(height: 16);
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Nov zapis', 'New record'))),
+      appBar: AppBar(
+        title: Text(widget.record == null ? tr('Nov zapis', 'New record') : tr('Uredi zapis', 'Edit record')),
+      ),
       body: Form(
         key: _form,
         child: ListView(
@@ -178,6 +221,14 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
             ),
             const SizedBox(height: 16),
             FilledButton(onPressed: _saving ? null : _save, child: Text(tr('Shrani', 'Save'))),
+            if (widget.record != null) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.delete_outline),
+                label: Text(tr('Izbriši', 'Delete')),
+                onPressed: _saving ? null : _delete,
+              ),
+            ],
           ],
         ),
       ),

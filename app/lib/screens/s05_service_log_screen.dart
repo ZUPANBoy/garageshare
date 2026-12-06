@@ -7,7 +7,7 @@ import '../widgets/states.dart';
 import 's06_new_record_screen.dart';
 import '../l10n/lang.dart';
 
-/// S-05 Servisni dnevnik: records by date (newest first) and total costs (US-03).
+/// S-05 Servisni dnevnik: records by date (newest first) and total costs; tap a record to edit (US-03).
 class ServiceLogScreen extends StatelessWidget {
   const ServiceLogScreen({super.key, required this.vehicleId});
   final String vehicleId;
@@ -50,6 +50,9 @@ class ServiceLogScreen extends StatelessWidget {
                       if (r.note != null && r.note!.isNotEmpty) r.note!,
                     ].join('\n')),
                     trailing: r.costEur == null ? null : Text(eur(r.costEur!)),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => NewRecordScreen(vehicleId: vehicleId, record: r)),
+                    ),
                   ),
               ],
             ),

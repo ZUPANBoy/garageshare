@@ -154,6 +154,68 @@ void main() {
       expect((await vehiclesOf(db).doc(vid).get()).data()!['odometerKm'], 228000);
       expect((await vehiclesOf(db).doc(vid).collection('services').get()).docs, hasLength(1));
     });
+
+    Future<FakeFirebaseFirestore> golfWithOilChange() async {
+      final db = await seeded();
+      final vid = await addVehicle(db, price: 1800);
+      await addRecord(db, vid, taskId: 't-olje', title: 'Menjava motornega olja', date: monthsAgo(1), km: 214000, cost: 45.90);
+      return db;
+    }
+
+    Future<void> openRecord(WidgetTester tester) async {
+      await tester.tap(find.text('Servisni dnevnik'));
+      await settle(tester);
+      await tester.tap(find.text('Menjava motornega olja'));
+      await settle(tester);
+      expect(find.text('Uredi zapis'), findsOneWidget);
+    }
+
+    testWidgets('popravek zapisa: one record with 49,90 €, invested +4 €', (tester) async {
+      final db = await pumpApp(tester, db: await golfWithOilChange());
+      await openRecord(tester);
+      expect(find.widgetWithText(TextFormField, '45,90'), findsOneWidget);
+      await enterField(tester, 'Strošek (neobvezno)', '49,90');
+      await tester.tap(find.text('Shrani'));
+      await settle(tester);
+
+      final vid = (await vehiclesOf(db).get()).docs.single.id;
+      final s = await vehiclesOf(db).doc(vid).collection('services').get();
+      expect(s.docs.single.data()['costEur'], 49.90);
+      expect(s.docs.single.data()['taskId'], 't-olje');
+      expect(textContaining('49,90'), findsWidgets);
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      await goToTab(tester, 'Garaža');
+      expect(textContaining('Vloženo: 1.849,90'), findsOneWidget); // 1800 + 49,90
+    });
+
+    testWidgets('popravek zapisa: higher km raises the odometer', (tester) async {
+      final db = await pumpApp(tester, db: await golfWithOilChange());
+      await openRecord(tester);
+      await enterField(tester, 'Stanje kilometrov', '215000');
+      await tester.tap(find.text('Shrani'));
+      await settle(tester);
+      expect((await vehiclesOf(db).get()).docs.single.data()['odometerKm'], 215000);
+    });
+
+    testWidgets('brisanje zapisa: gone from the log and from invested', (tester) async {
+      final db = await pumpApp(tester, db: await golfWithOilChange());
+      await openRecord(tester);
+      await tester.tap(find.text('Izbriši'));
+      await settle(tester);
+      expect(find.text('Izbriši zapis?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Izbriši'));
+      await settle(tester);
+
+      expect(find.text('V dnevniku še ni zapisov'), findsOneWidget);
+      final vid = (await vehiclesOf(db).get()).docs.single.id;
+      expect((await vehiclesOf(db).doc(vid).collection('services').get()).docs, isEmpty);
+      expect((await vehiclesOf(db).doc(vid).get()).data()!['odometerKm'], 214000);
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      await goToTab(tester, 'Garaža');
+      expect(textContaining('Vloženo: 1.800,00'), findsOneWidget);
+    });
   });
 
   group('US-07 Priporočilo', () {
