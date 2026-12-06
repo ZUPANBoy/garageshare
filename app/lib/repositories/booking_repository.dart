@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../logic/rating.dart';
 import '../logic/slot_id.dart';
 import '../models/booking.dart';
 import 'firestore_util.dart';
@@ -54,4 +55,24 @@ class BookingRepository {
 
   /// Cancel: the owner deletes the document and the slot is free again.
   Future<void> cancel(String bookingId) => _bookings.doc(bookingId).delete();
+
+  /// US-14: all workshop ratings as (workshopId, userId, stars). The collection is small.
+  Stream<List<(String, String, int)>> watchRatings() =>
+      _db.collection('workshopRatings').snapshots().map((s) => [
+        for (final d in s.docs)
+          (
+            d.data()['workshopId'] as String? ?? '',
+            d.data()['userId'] as String? ?? '',
+            (d.data()['stars'] as num?)?.toInt() ?? 0,
+          ),
+      ]);
+
+  /// Saves or replaces the user's rating of a workshop.
+  Future<void> rate(String workshopId, int stars) =>
+      _db.collection('workshopRatings').doc(ratingId(workshopId, uid)).set({
+        'userId': uid,
+        'workshopId': workshopId,
+        'stars': stars,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
 }

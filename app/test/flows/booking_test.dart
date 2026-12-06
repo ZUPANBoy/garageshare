@@ -135,4 +135,54 @@ void main() {
       expect(a.openDays(w).any((d) => d.weekday == DateTime.sunday), isFalse);
     });
   });
+
+  group('US-14 Ocena delavnice', ratingTests);
+}
+
+// US-14 Ocena delavnice (Could).
+Future<void> openWorkshops(WidgetTester tester) async {
+  await goToTab(tester, 'Več');
+  await tester.tap(find.text('Delavnice'));
+  await settle(tester);
+}
+
+Future<void> rateFirst(WidgetTester tester, int stars) async {
+  // Workshops are sorted by name: "Samopostrežna garaža" before "Skupnostna delavnica".
+  await tester.tap(find.text('Oceni').last);
+  await settle(tester);
+  await tester.tap(find.byTooltip('$stars od 5'));
+  await settle(tester);
+}
+
+void ratingTests() {
+  testWidgets('delavnica brez ocen: "Še ni ocen"', (tester) async {
+    await pumpApp(tester, db: await seeded());
+    await openWorkshops(tester);
+    expect(textContaining('Še ni ocen'), findsNWidgets(2));
+  });
+
+  testWidgets('ocena delavnice: "4,0 ★ (1 ocena)"', (tester) async {
+    final db = await seeded();
+    await pumpApp(tester, db: db);
+    await openWorkshops(tester);
+    await rateFirst(tester, 4);
+    expect(find.text('Hvala za oceno'), findsOneWidget);
+    expect(textContaining('4,0 ★ (1 ocena)'), findsOneWidget);
+    final doc = await db.collection('workshopRatings').doc('w-skupnostna_$uid').get();
+    expect(doc.data()!['stars'], 4);
+    expect(doc.data()!['userId'], uid);
+  });
+
+  testWidgets('ponovna ocena: only the new rating counts, average with other users', (tester) async {
+    final db = await seeded();
+    await db.collection('workshopRatings').doc('w-skupnostna_u2').set({'userId': 'u2', 'workshopId': 'w-skupnostna', 'stars': 5});
+    await pumpApp(tester, db: db);
+    await openWorkshops(tester);
+    expect(textContaining('5,0 ★ (1 ocena)'), findsOneWidget);
+    await rateFirst(tester, 4);
+    expect(textContaining('4,5 ★ (2 oceni)'), findsOneWidget);
+    await rateFirst(tester, 2);
+    expect(textContaining('3,5 ★ (2 oceni)'), findsOneWidget);
+    expect((await db.collection('workshopRatings').get()).docs, hasLength(2));
+  });
 }

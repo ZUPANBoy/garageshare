@@ -191,3 +191,35 @@ describe('bookings', () => {
     await assertSucceeds(deleteDoc(doc(alice(), `bookings/${id}`)));
   });
 });
+
+describe('workshop ratings (US-14)', () => {
+  const rating = (uid, overrides = {}) => ({ userId: uid, workshopId: 'w-skupnostna', stars: 4, ...overrides });
+
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'workshops/w-skupnostna'), { name: 'W' }));
+  });
+
+  test('user can rate a workshop and change the rating; others can read it', async () => {
+    await assertSucceeds(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_alice'), rating('alice')));
+    await assertSucceeds(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_alice'), rating('alice', { stars: 2 })));
+    await assertSucceeds(getDocs(collection(bob(), 'workshopRatings')));
+    await assertFails(getDocs(collection(anon(), 'workshopRatings')));
+  });
+
+  test('stars must be an integer from 1 to 5', async () => {
+    for (const stars of [0, 6, 4.5, '5']) {
+      await assertFails(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_alice'), rating('alice', { stars })));
+    }
+  });
+
+  test("cannot rate as someone else, under another id, or a missing workshop", async () => {
+    await assertFails(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_bob'), rating('bob')));
+    await assertFails(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_bob'), rating('alice')));
+    await assertFails(setDoc(doc(alice(), 'workshopRatings/x_alice'), rating('alice', { workshopId: 'x' })));
+  });
+
+  test('ratings cannot be deleted by users', async () => {
+    await assertSucceeds(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_alice'), rating('alice')));
+    await assertFails(deleteDoc(doc(alice(), 'workshopRatings/w-skupnostna_alice')));
+  });
+});

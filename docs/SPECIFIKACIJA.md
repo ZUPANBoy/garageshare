@@ -417,7 +417,7 @@ Scenario: delavnica brez ocen
   Given delavnice še nihče ni ocenil
   Then pri njej piše »Še ni ocen«
 ```
-Ocena je celo število od 1 do 5 v dokumentu `workshopRatings/{workshopId}_{uid}`, zato ima vsak uporabnik za delavnico največ eno oceno, ki jo lahko spremeni. Povprečje se izračuna v aplikaciji iz vseh ocen (zbirka je majhna, bere se enkrat ob odprtju zaslona).
+Ocena je celo število od 1 do 5 v dokumentu `workshopRatings/{workshopId}_{uid}`, zato ima vsak uporabnik za delavnico največ eno oceno, ki jo lahko spremeni. Povprečje se izračuna v aplikaciji iz vseh ocen (zbirka je majhna; aplikacija jo posluša od prvega odprtja zaslona »Delavnice«, zato se povprečje po oceni takoj posodobi). Pravila dovolijo pisati samo lastno oceno obstoječe delavnice, z `stars` med 1 in 5.
 
 ---
 
@@ -920,7 +920,7 @@ stateDiagram-v2
 | US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
 | US-12 | Should | S-13, S-14 | `orders`, `bookings`, A4 | 3 scenariji: `must_stories_test`, `rules.test.mjs` | 🟡 |
 | US-13 | Won't | – | – | izločeno (glej 1.3) | – |
-| US-14 | Could | S-11 | `workshopRatings` | 3 scenariji: `booking_test`, `rules.test.mjs` | 🟡 |
+| US-14 | Could | S-11 | `workshopRatings` | 3 scenariji: `booking_test`, `rating_test`, `rules.test.mjs` | 🟡 |
 
 Testi so v `app/test/` (unit testi za `logic/`, celotni tokovi aplikacije nad Firestore v pomnilniku v `app/test/flows/`), testi pravil pa v `tools/rules.test.mjs` (Firebase emulator). Testi scenarijev tečejo v slovenščini (`app/test/flutter_test_config.dart`), angleščino in preklop jezika preverja `language_test`. 🟡 pomeni, da scenariji uspejo v testih, preizkus na napravi pa še ni opravljen.
 

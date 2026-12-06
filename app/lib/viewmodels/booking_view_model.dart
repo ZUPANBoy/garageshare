@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseException;
 import 'package:flutter/foundation.dart';
 
+import '../logic/rating.dart';
 import '../logic/slot_id.dart';
 import '../models/booking.dart';
 import '../repositories/booking_repository.dart';
@@ -32,6 +33,8 @@ class BookingViewModel extends ChangeNotifier {
   final DateTime Function() _clock;
   StreamSubscription<List<Booking>>? _mineSub;
   StreamSubscription<List<Booking>>? _workshopSub;
+  StreamSubscription<List<(String, String, int)>>? _ratingsSub;
+  List<(String, String, int)> _ratings = const [];
 
   List<Workshop> workshops = const [];
   bool workshopsLoading = false;
@@ -55,7 +58,35 @@ class BookingViewModel extends ChangeNotifier {
     return null;
   }
 
+  /// US-14: average and count of the ratings of a workshop.
+  RatingSummary ratingOf(String workshopId) =>
+      summarizeRatings(_ratings.where((r) => r.$1 == workshopId).map((r) => r.$3));
+
+  /// Stars the signed-in user gave the workshop, or null.
+  int? myStars(String workshopId) {
+    for (final r in _ratings) {
+      if (r.$1 == workshopId && r.$2 == _repo.uid) return r.$3;
+    }
+    return null;
+  }
+
+  /// Returns null on success (also when queued offline), otherwise the message to show.
+  Future<String?> rate(Workshop w, int stars) async {
+    try {
+      await _repo.rate(w.id, stars).timeout(const Duration(seconds: 3));
+    } on TimeoutException {
+      // Saved locally, syncs when online.
+    } catch (_) {
+      return tr('Ocene ni bilo mogoče shraniti. Poskusite znova.', 'The rating could not be saved. Try again.');
+    }
+    return null;
+  }
+
   Future<void> loadWorkshops() async {
+    _ratingsSub ??= _repo.watchRatings().listen((list) {
+      _ratings = list;
+      notifyListeners();
+    }, onError: (_) {});
     if (workshopsLoading || workshops.isNotEmpty) return;
     // No notify here: this is called from initState, and the flag is read by the first build.
     workshopsLoading = true;
@@ -146,6 +177,7 @@ class BookingViewModel extends ChangeNotifier {
   void dispose() {
     _mineSub?.cancel();
     _workshopSub?.cancel();
+    _ratingsSub?.cancel();
     super.dispose();
   }
 }
