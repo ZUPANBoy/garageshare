@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Predmet | Elektronsko in mobilno poslovanje, FRI 2026/27 |
-| Avtor(ji) | Aljaž Zupan, [vpisna številka] |
+| Avtor(ji) | Aljaž Zupan, 63240364 |
 | Različica | 0.2 (osnutek) |
 | Repozitorij | https://github.com/ZUPANBoy/garageshare |
 | Platforma | Android (Flutter, Dart) |
