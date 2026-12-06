@@ -20,9 +20,11 @@ Specifikacija: [docs/SPECIFIKACIJA.md](docs/SPECIFIKACIJA.md)
 | US-08 | Iskanje delov in primerjava ponudb | Must | 🟡 |
 | US-09 | Ocena tržne vrednosti vozila | Must | 🟡 |
 | US-10 | Vloženi denar in vrednost garaže | Must | 🟡 |
-| US-06 | Rezervacija delavnice | Should | ⬜ |
-| US-11 | Opomniki z obvestili | Should | ⬜ |
-| US-12 | Zgodovina naročil in rezervacij | Should | ⬜ |
+| US-06 | Rezervacija delavnice | Should | 🟡 |
+| US-11 | Opomniki z obvestili | Should | 🟡 |
+| US-12 | Zgodovina naročil in rezervacij | Should | 🟡 |
+
+🟡 = scenariji uspejo v testih, preizkus na napravi še ni opravljen.
 
 ## Tehnologije
 Flutter (Dart), Firebase Authentication, Cloud Firestore, `provider`, `shared_preferences`, `intl`.
@@ -37,6 +39,19 @@ flutter run
 Aplikacija uporablja Firebase projekt, nastavljen v `app/lib/firebase_options.dart` (javna odjemalska
 konfiguracija, dostop varujejo `firestore.rules`). Demo podatke (katalog delov, opravila, delavnice, sintetični
 tržni oglasi) naloži `tools/seed.mjs` (navodila v zgornjem delu datoteke).
+
+## Testi
+```
+cd app && flutter analyze && flutter test        # unit testi in celotni tokovi aplikacije
+cd tools && npm install && npm test              # varnostna pravila na Firebase emulatorju (Java 21+)
+```
+
+## Razvoj z lokalnimi emulatorji
+```
+firebase emulators:start --only auth,firestore --project demo-garageshare
+cd tools && FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node seed.mjs
+cd app && flutter run --dart-define=USE_EMULATOR=true
+```
 
 ## Struktura
 ```

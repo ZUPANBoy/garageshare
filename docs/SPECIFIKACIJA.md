@@ -303,6 +303,7 @@ Scenario: uporabnik zavrne dovoljenje za obvestila
   Then se opomnik prikaže samo v aplikaciji
   And aplikacija deluje normalno
 ```
+Opomniki se preverijo ob vsaki spremembi vozil, zapisov ali kataloga, dokler aplikacija teče (ni opravila v ozadju). Za isto stanje opravila se opomni samo enkrat (A7). Ko je opomnik vklopljen in dovoljenje zavrnjeno, se opomnik prikaže na zaslonu »Domov«.
 
 #### US-12 Zgodovina naročil in rezervacij (Should)
 ```gherkin
@@ -325,7 +326,7 @@ US-13 in US-14 (Could) se razdelata šele, če ostane čas.
 | NFR-02 | Zanesljivost | Zapis, narejen brez povezave, se v 60 s po vzpostavitvi povezave sinhronizira. | Ročni test: način letala, zapis, izklop načina |
 | NFR-03 | Varnost: STORAGE | V repozitoriju ni skrivnosti (service account, keystore). Geslo hrani samo Firebase Authentication. | Pregled repozitorija, `.gitignore` |
 | NFR-04 | Varnost: AUTH | Uporabnik lahko bere in piše samo svoja vozila, zapise in naročila (`firestore.rules`). Nakupna cena je vidna samo lastniku. | Preizkus pravil z Firebase emulatorjem |
-| NFR-05 | Varnost: NETWORK | Ves promet poteka prek TLS, `usesCleartextTraffic` je izključen. | Pregled `AndroidManifest.xml` |
+| NFR-05 | Varnost: NETWORK | Ves promet poteka prek TLS, `usesCleartextTraffic` je izključen. Izjema je samo razvojna (debug) različica, ki sme prek HTTP do lokalnih Firebase emulatorjev na `10.0.2.2`. | Pregled `AndroidManifest.xml` in `src/debug/res/xml/network_security_config_debug.xml` |
 | NFR-06 | Zasebnost: PRIVACY | Zbiramo samo e-naslov, podatke o vozilih (tudi nakupno ceno), servisne zapise, naslov dostave in rezervacije. Lokacije ne zbiramo. Baza je v EU regiji. | Pregled podatkovnega modela, nastavitev Firestore |
 | NFR-07 | Uporabnost: dostopnost | Interaktivni elementi so večji od 48 × 48 dp, ikonski gumbi imajo opis za bralnik zaslona, kontrast besedila je vsaj 4,5 : 1. | Pregled s TalkBack, Flutter `meetsGuideline` testi |
 | NFR-08 | Prenosljivost | Deluje na Androidu 8.0 (API 26) ali novejšem. | Preizkus na [naprava / emulator] |
@@ -378,7 +379,7 @@ flowchart TD
 | ID | Zaslon | Glavni elementi | Pokriva |
 |---|---|---|---|
 | S-01 | Prijava | e-naslov, geslo, »Prijava«, »Registracija« | US-01 |
-| S-02 | Domov | izbrano vozilo, stanje km, največ 3 priporočila, vrednost in vloženo | US-01, US-07, US-09, US-10 |
+| S-02 | Domov | opomnik v aplikaciji (US-11), izbrano vozilo, stanje km, največ 3 priporočila, vrednost in vloženo | US-01, US-07, US-09, US-10, US-11 |
 | S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo« | US-02, US-10 |
 | S-04 | Novo vozilo | znamka, model, letnik, motor (neobvezno), km, nakupna cena (neobvezno), »Shrani« | US-02 |
 | S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški | US-03 |
@@ -388,10 +389,10 @@ flowchart TD
 | S-09 | Košarica | artikli, količine, skupaj z DDV, izbira vozila, »Naprej« | US-05 |
 | S-10 | Potrditev naročila | naslov dostave, povzetek, »Oddaj naročilo« | US-05 |
 | S-11 | Delavnice | seznam delavnic, cena na uro, orodje | US-06 |
-| S-12 | Izbira termina | koledar, prosti in zasedeni termini, »Rezerviraj« | US-06 |
+| S-12 | Izbira termina | izbira dneva (naslednjih 14 dni, samo odprti dnevi), termini s stanjem prosto, zasedeno, vaš termin, minilo (sprotno), »Rezerviraj« | US-06 |
 | S-13 | Moja naročila | seznam naročil in stanja | US-05, US-12 |
 | S-14 | Moje rezervacije | seznam rezervacij, »Prekliči« | US-06, US-12 |
-| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, odjava | US-01, US-11 |
+| S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, odjava | US-01, US-06, US-11, US-12 |
 | S-16 | Iskanje delov | iskalno polje, stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
 | S-17 | Vrednost vozila | ocena in razpon, število oglasov, mesec podatkov, vloženo, razlika, razčlenitev vloženega | US-09, US-10 |
 
@@ -762,24 +763,34 @@ stateDiagram-v2
 | Robni primeri | prazen niz: prikaže se ves (filtriran) katalog. Ni zadetkov: sporočilo z iskanim nizom. |
 | Primer | niz `ploscice` najde »Sprednje zavorne ploščice (komplet)« |
 
+**A7: opomniki (US-11)**
+| | |
+|---|---|
+| Vhod | stanja vseh združljivih opravil vseh vozil (A1), stanja ob prejšnjem preverjanju (shranjena na napravi) |
+| Izhod | opravila, za katera se pokaže opomnik |
+| Pravilo | Opomni se za opravilo, ki je v stanju `KMALU` ali `ZAMUDA` in je imelo ob prejšnjem preverjanju drugačno stanje. Ob vklopljenih opomnikih in danem dovoljenju se pokaže obvestilo naprave, brez dovoljenja opomnik na zaslonu »Domov«. |
+| Robni primeri | prehod `KMALU` → `ZAMUDA` sproži nov opomnik. Po novem zapisu (stanje `OK`) se lahko opravilo kasneje znova opomni. |
+
 ---
 
 ## 9. Sledljivost
 
 | Zgodba | MoSCoW | Zasloni | Podatki, algoritmi | Testi | Stanje |
 |---|---|---|---|---|---|
-| US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji (widget test `login_screen_test`) | 🟡 |
-| US-02 | Must | S-03, S-04 | `vehicles` | 2 scenarija | 🟡 |
-| US-03 | Must | S-05, S-06 | `services` | 4 scenariji | 🟡 |
-| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija | 🟡 |
-| US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji | 🟡 |
-| US-06 | Should | S-11, S-12, S-14 | `bookings`, A2 | 3 scenariji | ⬜ |
-| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 4 scenariji (unit test `service_due_test`) | 🟡 |
-| US-08 | Must | S-16 | `parts`, A6 | 4 scenariji (unit test `part_search_test`) | 🟡 |
-| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji (unit test `valuation_test`) | 🟡 |
-| US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji (unit test `money_test`) | 🟡 |
-| US-11 | Should | S-15 | A1 | 1 scenarij | ⬜ |
-| US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij | ⬜ |
+| US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji: `login_screen_test`, `must_stories_test` | 🟡 |
+| US-02 | Must | S-03, S-04 | `vehicles` | 2 scenarija: `must_stories_test`, `validation_test` | 🟡 |
+| US-03 | Must | S-05, S-06 | `services` | 4 scenariji: `must_stories_test`, `validation_test` (offline: ročni test NFR-02) | 🟡 |
+| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 2 scenarija: `must_stories_test` | 🟡 |
+| US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji: `must_stories_test`, `money_test` | 🟡 |
+| US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
+| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 4 scenariji: `must_stories_test`, `service_due_test` | 🟡 |
+| US-08 | Must | S-16 | `parts`, A6 | 4 scenariji: `must_stories_test`, `part_search_test` | 🟡 |
+| US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 3 scenariji: `must_stories_test`, `valuation_test` | 🟡 |
+| US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji: `must_stories_test`, `money_test` | 🟡 |
+| US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
+| US-12 | Should | S-13, S-14 | `orders`, `bookings` | 1 scenarij: `must_stories_test` | 🟡 |
+
+Testi so v `app/test/` (unit testi za `logic/`, celotni tokovi aplikacije nad Firestore v pomnilniku v `app/test/flows/`), testi pravil pa v `tools/rules.test.mjs` (Firebase emulator). 🟡 pomeni, da scenariji uspejo v testih, preizkus na napravi pa še ni opravljen.
 
 Stanje: ⬜ ni narejeno, 🟡 v delu, ✅ narejeno in preizkušeno.
 
@@ -787,6 +798,7 @@ Stanje: ⬜ ni narejeno, 🟡 v delu, ✅ narejeno in preizkušeno.
 
 ## Dodatek: tehnologije in odprta vprašanja
 
-- Paketi: `firebase_core`, `firebase_auth`, `cloud_firestore`, `provider`, `shared_preferences`, `intl`, `flutter_local_notifications` (US-11).
+- Paketi: `firebase_core`, `firebase_auth`, `cloud_firestore`, `provider`, `shared_preferences`, `intl`, `flutter_local_notifications` (US-11). Za teste: `fake_cloud_firestore`, v `tools/` pa `firebase-admin` (seed) in `@firebase/rules-unit-testing` (testi pravil).
+- Razvoj brez pravega projekta: `firebase emulators:start --project demo-garageshare` in `flutter run --dart-define=USE_EMULATOR=true` (aplikacija se poveže na Auth in Firestore emulator).
 - Demo podatki (katalog, delavnice, tržni oglasi) so izmišljeni (`seed/katalog.json`). Tržni oglasi so sintetični, zato je ocena vrednosti v demu ponazoritev delovanja in ne prava tržna cena.
 - Odprto: priključitev resničnih tržnih podatkov (uvoz oglasov ali komercialni API za vrednotenje), vir podatkov o združljivosti delov (v tej različici ročno vzdrževan katalog za nekaj modelov), poslovni model (npr. provizija od naročil in rezervacij), resnično plačilo.
