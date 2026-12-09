@@ -47,11 +47,11 @@ Aplikacija je primer elektronskega poslovanja: spletna prodaja delov (iskanje, p
 | US-01 | Kot uporabnik se želim registrirati in prijaviti z e-naslovom, da so moji podatki shranjeni in dostopni na vsaki napravi. | Must |
 | US-02 | Kot uporabnik želim dodati svoje vozilo (tudi nakupno ceno) z izbiro znamke, modela in motorja s seznama ter ga pozneje urediti ali izbrisati, da aplikacija ve, za kateri avto vodim dnevnik, iščem dele in računam vrednost. | Must |
 | US-03 | Kot uporabnik želim v dnevnik zapisati opravljen servis, tudi pretekli (datum, kilometri, strošek), ter zapis popraviti ali izbrisati, da imam točen pregled nad vzdrževanjem. | Must |
-| US-04 | Kot uporabnik želim za opravilo (servis ali projekt za udobje in videz, npr. zvočniki, radio, sedeži) videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
+| US-04 | Kot uporabnik želim za opravilo (servis, občasno popravilo, npr. svečke ali akumulator, ali projekt za udobje in videz, npr. zvočniki, radio, sedeži) videti korake, orodje in združljive dele, da vem, kaj potrebujem, preden začnem. | Must |
 | US-05 | Kot uporabnik želim dele dati v košarico in oddati naročilo za izbrano vozilo, da mi jih ni treba iskati po več trgovinah. | Must |
 | US-06 | Kot uporabnik želim rezervirati termin v skupnostni delavnici, da imam za zahtevnejše delo dvigalo in orodje. | Should |
 | US-07 | Kot uporabnik želim, da mi aplikacija na podlagi zadnjih servisov predlaga, kaj naj zamenjam naslednje, da se odločim, kaj je nujno. | Must |
-| US-08 | Kot uporabnik želim iskati dele in jih filtrirati po združljivosti z mojim vozilom, da hitro najdem pravi del po najboljši ceni. | Must |
+| US-08 | Kot uporabnik želim iskati dele in jih filtrirati po kategoriji in združljivosti z mojim vozilom, da hitro najdem pravi del po najboljši ceni. | Must |
 | US-09 | Kot uporabnik želim videti ocenjeno tržno vrednost svojega vozila, da vem, koliko je vredno. | Must |
 | US-10 | Kot uporabnik želim videti, koliko denarja sem vložil v vozilo in kakšna je skupna vrednost moje garaže, da vem, ali se mi vzdrževanje izplača. | Must |
 | US-11 | Kot uporabnik želim obvestilo, ko se bliža naslednji servis, da ga ne pozabim. | Should |
@@ -196,15 +196,20 @@ Scenario: ni združljivih delov
   And gumb »V košarico« ni prikazan
 ```
 
-Projekti za udobje in videz (`kind: upgrade`) nimajo intervala, zato nimajo stanja (Zamuda, Kmalu ...), niso med priporočili na »Domov« in ne sprožijo opomnikov. V S-07 so v razdelku »Udobje in videz«, v S-08 pa namesto »Dodaj zadnji servis« piše »Zapiši v servisni dnevnik« (strošek se tako šteje v vloženi denar).
+Občasna popravila (`kind: other`, npr. svečke, akumulator, hladilna tekočina, žarnice, amortizerji) in projekti za udobje in videz (`kind: upgrade`) nimajo intervala, zato nimajo stanja (Zamuda, Kmalu ...), niso med priporočili na »Domov« in ne sprožijo opomnikov. V S-07 ima vsaka skupina eno kartico (»Drugo« oziroma »Udobje in videz«), ki odpre zaslon S-18 s spustnim seznamom opravil te skupine; pod izbranim opravilom so koraki, orodje in deli kot v S-08. Namesto »Dodaj zadnji servis« piše »Zapiši v servisni dnevnik« (strošek se tako šteje v vloženi denar).
 
 ```gherkin
 Scenario: projekt za udobje in videz
   Given ima uporabnik v garaži »VW Golf IV«
-  When odpre »Opravila« in v razdelku »Udobje in videz« tapne »Menjava zvočnikov«
+  When odpre »Opravila«, tapne »Udobje in videz« in v spustnem seznamu izbere »Menjava zvočnikov«
   Then vidi korake, orodje in dele, med njimi »Adapterji za zvočnike, VW Golf IV (par)«
   And ne vidi stanja opravila
   And na »Domov« projekt ni med priporočili
+
+Scenario: občasno popravilo
+  Given ima uporabnik v garaži vozilo
+  When odpre »Opravila«, tapne »Drugo« in v spustnem seznamu izbere »Menjava vžigalnih svečk«
+  Then vidi korake, orodje in dele s ponudbami
 ```
 
 #### US-05 Košarica in naročilo
@@ -256,26 +261,36 @@ Scenario: zamuda
   Given je zadnja menjava olja pred 14 meseci pri 214500 km
   And je interval opravila 15000 km ali 12 mesecev
   And ima vozilo 220000 km
-  When uporabnik odpre »Opravila«
-  Then je »Menjava motornega olja« na vrhu s stanjem »Zamuda«
+  When uporabnik odpre »Domov«
+  Then je »Menjava motornega olja« prva med priporočili s stanjem »Zamuda«
   And razlog pove, da je mesečni interval potekel pred 2 mesecema
 
 Scenario: kmalu
   Given je zadnja menjava olja pri 214500 km, interval 15000 km, in ima vozilo 228900 km
-  When uporabnik odpre »Opravila«
+  When uporabnik odpre »Domov«
   Then ob opravilu piše »Kmalu« in »še 600 km«
 
 Scenario: ni podatkov o servisu
   Given za opravilo ni nobenega zapisa v dnevniku
-  When uporabnik odpre »Opravila«
+  When uporabnik na »Domov« tapne »Pokaži vse«
   Then ob opravilu piše »Ni podatkov«
-  And je gumb »Dodaj zadnji servis«
   And je opravilo uvrščeno za opravili s podatki
+  When opravilo tapne
+  Then je v podrobnostih gumb »Dodaj zadnji servis«
 
 Scenario: povzetek na začetnem zaslonu
   Given ima vozilo več opravil v stanju »Zamuda« ali »Kmalu«
   When uporabnik odpre »Domov«
   Then vidi največ 3 najnujnejša opravila
+  When tapne »Pokaži vse«
+  Then vidi vsa opravila malega in velikega servisa s stanjem, urejena po nujnosti
+
+Scenario: opravila brez stanja
+  Given ima vozilo zamujeno menjavo olja
+  When uporabnik odpre »Opravila«
+  Then vidi »Menjava motornega olja« z intervalom »vsakih 15.000 km ali 12 mesecev«
+  And pri opravilih ni stanja (Zamuda, Kmalu ...)
+  And pod servisi sta kartici »Drugo« in »Udobje in videz«
 
 Scenario: veliki servis glede na motor
   Given ima vozilo »VW Golf IV« brez vpisanega motorja
@@ -301,10 +316,18 @@ Scenario: samo za moje vozilo
   Then so rezultati samo deli, združljivi s tem vozilom
 
 Scenario: primerjava ponudb
-  Given isti del ponujata dva dobavitelja
+  Given isti del ponujajo trije dobavitelji
   When uporabnik odpre rezultate
-  Then vidi obe ponudbi z ceno in dobavnim rokom
+  Then vidi vse tri ponudbe s ceno in dobavnim rokom
   And so ponudbe razvrščene po ceni naraščajoče
+
+Scenario: iskanje po kategoriji
+  Given je uporabnik na zaslonu »Deli«
+  When tapne kategorijo »Olja«
+  Then vidi samo dele kategorije »Olja«
+  And iskalni niz se upošteva znotraj izbrane kategorije
+  When ponovno tapne »Olja«
+  Then vidi dele vseh kategorij
 
 Scenario: ni zadetkov
   Given noben del ne ustreza iskanju
@@ -469,6 +492,8 @@ flowchart TD
   SD --> NZ[S-06 Nov zapis]
   D --> O[S-07 Opravila]
   O --> PO[S-08 Podrobnosti opravila]
+  O --> DR[S-18 Drugo / Udobje in videz]
+  D --> PO
   O --> NZ
   PO --> K[S-09 Košarica]
   D --> DP[S-16 Iskanje delov]
@@ -485,13 +510,14 @@ flowchart TD
 | ID | Zaslon | Glavni elementi | Pokriva |
 |---|---|---|---|
 | S-01 | Prijava | e-naslov, geslo, »Prijava«, »Registracija« | US-01 |
-| S-02 | Domov | opomnik v aplikaciji (US-11), izbrano vozilo, stanje km, največ 3 priporočila, vrednost in vloženo | US-01, US-07, US-09, US-10, US-11 |
+| S-02 | Domov | opomnik v aplikaciji (US-11), izbrano vozilo, stanje km, največ 3 priporočila s stanjem in razlogom, »Pokaži vse« (vsa opravila malega in velikega servisa s stanjem, urejena po nujnosti), vrednost in vloženo | US-01, US-07, US-09, US-10, US-11 |
 | S-03 | Garaža | seznam vozil z oceno vrednosti in vloženim denarjem, skupna vrednost, skupaj vloženo, razlika, »Dodaj vozilo«, pri vozilu motor, »Uredi« in »Izbriši« (s potrditvijo) | US-02, US-10 |
 | S-04 | Novo vozilo / Uredi vozilo | znamka, model in motor (neobvezno) s seznamom predlogov, ki se oži med tipkanjem (model z leti izdelave, motor s kW, KM in gorivom), letnik z opozorilom, km, nakupna cena (neobvezno), »Shrani« | US-02 |
 | S-05 | Servisni dnevnik | seznam zapisov po datumu, skupni stroški; tap na zapis odpre S-06 za popravek | US-03 |
 | S-06 | Nov zapis / Uredi zapis | opravilo, datum (tudi pretekli), km, strošek, opomba, »Shrani«; pri urejanju še »Izbriši« (s potrditvijo) | US-03 |
-| S-07 | Opravila | razdelki »Mali servis«, »Veliki servis« in »Udobje in videz« (projekti brez intervala: zvočniki, radio, prevleke in gretje sedežev, LED osvetlitev, avtokamera, parkirni senzorji); v prvih dveh opravila za izbrano vozilo, urejena po nujnosti, stanje (Zamuda, Kmalu, OK, Ni podatkov), razlog; brez motorja poziv »Vnesite motor vozila« | US-07 |
+| S-07 | Opravila | razdelka »Mali servis« in »Veliki servis« (opravila za izbrano vozilo po abecedi, z intervalom, brez stanja; brez motorja poziv »Vnesite motor vozila«), kartici »Drugo« (občasna popravila) in »Udobje in videz« (projekti brez intervala), ki odpreta S-18 | US-04, US-07 |
 | S-08 | Podrobnosti opravila | koraki, orodje, deli s ponudbami, »V košarico«, »Dodaj zadnji servis« | US-04, US-05, US-07 |
+| S-18 | Drugo / Udobje in videz | spustni seznam opravil skupine, pod izbranim opravilom koraki, orodje, deli s ponudbami, »V košarico«, »Zapiši v servisni dnevnik« | US-04, US-05 |
 | S-09 | Košarica | artikli, količine, skupaj z DDV, izbira vozila, »Naprej« | US-05 |
 | S-10 | Potrditev naročila | naslov dostave, povzetek, »Oddaj naročilo« | US-05 |
 | S-11 | Delavnice | seznam delavnic, cena na uro, orodje, povprečna ocena in število ocen, »Oceni« (1 do 5 zvezdic) | US-06, US-14 |
@@ -499,7 +525,7 @@ flowchart TD
 | S-13 | Moja naročila | seznam naročil in stanja, »Prekliči« pri naročilih v stanju »oddano« (s potrditvijo) | US-05, US-12 |
 | S-14 | Moje rezervacije | seznam rezervacij, »Prekliči« | US-06, US-12 |
 | S-15 | Več | povezave na delavnice, naročila, rezervacije, vklop opomnikov, »Jezik« (English, Slovenščina), »Videz« (Sistem, Svetla, Temna), odjava | US-01, US-06, US-11, US-12 |
-| S-16 | Iskanje delov | iskalno polje, stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
+| S-16 | Iskanje delov | iskalno polje, kategorije (npr. Olja, Filtri, Tekočine, Zvok; tap izbere ali počisti), stikalo »Samo za moje vozilo«, razvrščanje po ceni, ponudbe z dobavnim rokom, »V košarico« | US-08, US-05 |
 | S-17 | Vrednost vozila | ocena in razpon, število oglasov, mesec podatkov, vloženo, razlika, razčlenitev vloženega | US-09, US-10 |
 
 Smernice: Material Design 3 (Android).
@@ -646,7 +672,7 @@ Tržni oglasi so **ocene, ne pravi oglasi**. Skripta `tools/generate_listings.mj
 |---|---|---|
 | `users/{uid}/vehicles/{vehicleId}` | vozila uporabnika (garaža) | lastnik |
 | `users/{uid}/vehicles/{vehicleId}/services/{serviceId}` | servisni zapisi | lastnik |
-| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible`, `kind` (`small` mali servis, `big` veliki servis, `upgrade` projekt za udobje in videz brez intervala), `engines` (neobvezno) | skrbnik |
+| `tasks/{taskId}` | opravila: koraki, orodje, interval, `partNumbers`, `compatible`, `kind` (`small` mali servis, `big` veliki servis, `other` občasno popravilo brez intervala, `upgrade` projekt za udobje in videz brez intervala), `engines` (neobvezno) | skrbnik |
 | `parts/{partId}` | ponudbe delov: `partNumber`, cena z DDV, dobavitelj, `compatible`, zaloga | skrbnik |
 | `suppliers/{supplierId}` | dobavitelji, dobavni rok | skrbnik |
 | `workshops/{workshopId}` | delavnice, odpiralni čas, dolžina termina | skrbnik |
@@ -887,9 +913,9 @@ stateDiagram-v2
 **A6: iskanje delov**
 | | |
 |---|---|
-| Vhod | iskalni niz, vozilo (lahko prazno), stikalo »Samo za moje vozilo«, katalog delov |
+| Vhod | iskalni niz, izbrana kategorija (lahko prazna), vozilo (lahko prazno), stikalo »Samo za moje vozilo«, katalog delov |
 | Izhod | seznam ponudb, razvrščen po ceni naraščajoče |
-| Pravilo | Niz in polja `name`, `sku`, `partNumber`, `category` se normalizirajo (male črke, brez šumnikov in drugih naglasov, npr. ë, é, ter brez presledkov na robovih). Del se prikaže, če normaliziran niz najde v katerem polju. Če je stikalo vklopljeno, mora biti `compatible` enak `"*"` ali oznaki vozila. |
+| Pravilo | Niz in polja `name`, `sku`, `partNumber`, `category` se normalizirajo (male črke, brez šumnikov in drugih naglasov, npr. ë, é, ter brez presledkov na robovih). Del se prikaže, če normaliziran niz najde v katerem polju. Če je izbrana kategorija, mora biti `category` dela enaka izbrani (normalizirano). Če je stikalo vklopljeno, mora biti `compatible` enak `"*"` ali oznaki vozila. Seznam kategorij so vse različne vrednosti `category` v katalogu, po abecedi. |
 | Robni primeri | prazen niz: prikaže se ves (filtriran) katalog. Ni zadetkov: sporočilo z iskanim nizom. |
 | Primer | niz `ploscice` najde »Sprednje zavorne ploščice (komplet)« |
 
@@ -910,11 +936,11 @@ stateDiagram-v2
 | US-01 | Must | S-01, S-02, S-15 | Firebase Auth | 3 scenariji: `login_screen_test`, `must_stories_test` | 🟡 |
 | US-02 | Must | S-03, S-04 | `vehicles`, `services`, katalog vozil | 7 scenarijev: `must_stories_test`, `vehicle_picker_test`, `vehicle_catalog_test`, `validation_test` | 🟡 |
 | US-03 | Must | S-05, S-06 | `services` | 6 scenarijev: `must_stories_test`, `validation_test` (offline: ročni test NFR-02) | 🟡 |
-| US-04 | Must | S-07, S-08 | `tasks`, `parts` | 3 scenariji: `must_stories_test`, `upgrades_test` | 🟡 |
+| US-04 | Must | S-07, S-08, S-18 | `tasks`, `parts` | 4 scenariji: `must_stories_test`, `upgrades_test` | 🟡 |
 | US-05 | Must | S-08, S-09, S-10, S-13, S-16 | `orders`, A3 | 3 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-06 | Should | S-11, S-12, S-14, S-15 | `bookings`, A2 | 3 scenariji: `booking_test`, `slot_id_test`, `rules.test.mjs` | 🟡 |
-| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 5 scenarijev: `must_stories_test`, `vehicle_picker_test`, `service_due_test`, `vehicle_catalog_test` | 🟡 |
-| US-08 | Must | S-16 | `parts`, A6 | 4 scenariji: `must_stories_test`, `part_search_test` | 🟡 |
+| US-07 | Must | S-02, S-07, S-08 | `services`, `tasks`, A1 | 6 scenarijev: `must_stories_test`, `vehicle_picker_test`, `service_due_test`, `vehicle_catalog_test` | 🟡 |
+| US-08 | Must | S-16 | `parts`, A6 | 5 scenarijev: `must_stories_test`, `part_search_test` | 🟡 |
 | US-09 | Must | S-02, S-03, S-17 | `marketListings`, A5 | 4 scenariji: `must_stories_test`, `valuation_test`, `generate_listings.test.mjs` | 🟡 |
 | US-10 | Must | S-02, S-03, S-17 | `orders`, `services`, A4 | 4 scenariji: `must_stories_test`, `money_test` | 🟡 |
 | US-11 | Should | S-02, S-15 | A1, A7 | 1 scenarij: `reminders_test` (oba) | 🟡 |
