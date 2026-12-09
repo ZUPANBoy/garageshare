@@ -55,7 +55,6 @@ void main() {
     await tester.tap(find.byTooltip('Zapri opomnik'));
     await settle(tester);
     expect(find.text('Opomnik'), findsNothing);
-    await goToTab(tester, 'Opravila');
     expect(find.text('Zamuda'), findsOneWidget);
   });
 }

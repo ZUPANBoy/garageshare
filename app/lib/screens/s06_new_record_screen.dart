@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../logic/validation.dart';
+import '../models/catalog.dart';
 import '../models/service_record.dart';
 import '../viewmodels/catalog_view_model.dart';
 import '../viewmodels/garage_view_model.dart';
@@ -141,7 +142,11 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     final garage = context.watch<GarageViewModel>();
     final catalog = context.watch<CatalogViewModel>();
     final vehicle = garage.vehicleById(widget.vehicleId);
-    final tasks = [...catalog.tasksFor(vehicle), ...catalog.upgradesFor(vehicle)];
+    final tasks = [
+      ...catalog.tasksFor(vehicle),
+      ...catalog.tasksOfKind(TaskKind.other, vehicle),
+      ...catalog.tasksOfKind(TaskKind.upgrade, vehicle),
+    ];
     final taskIds = tasks.map((t) => t.id).toSet();
     const gap = SizedBox(height: 16);
     return Scaffold(

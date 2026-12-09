@@ -22,11 +22,12 @@ void main() {
     for (final label in ['Home', 'Garage', 'Tasks', 'Parts', 'More']) {
       expect(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)), findsOneWidget);
     }
+    expect(find.text('Overdue'), findsWidgets);
+    expect(find.text('The time interval ran out 2 months ago'), findsWidgets);
     await goToTab(tester, 'Tasks');
     expect(find.text('Small service'), findsOneWidget);
     expect(find.text('Engine oil change'), findsOneWidget);
-    expect(find.text('Overdue'), findsWidgets);
-    expect(find.text('The time interval ran out 2 months ago'), findsWidgets);
+    expect(find.text('every 15,000 km or 12 months'), findsWidgets);
 
     await tester.tap(find.text('Engine oil change'));
     await settle(tester);

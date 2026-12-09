@@ -18,6 +18,7 @@ class PartSearchScreen extends StatefulWidget {
 class _PartSearchScreenState extends State<PartSearchScreen> {
   final _query = TextEditingController();
   bool _onlyMine = false;
+  String? _category;
 
   @override
   void dispose() {
@@ -37,11 +38,13 @@ class _PartSearchScreenState extends State<PartSearchScreen> {
     } else if (catalog.error != null) {
       results = ErrorView(message: catalog.error!, onRetry: () => catalog.load(force: true));
     } else {
-      final offers = catalog.search(query, vehicle, onlyCompatible: _onlyMine && vehicle != null);
+      final offers = catalog.search(query, vehicle, onlyCompatible: _onlyMine && vehicle != null, category: _category);
       results = offers.isEmpty
           ? MessageView(
               icon: Icons.search_off,
-              message: query.isEmpty ? tr('Katalog je prazen', 'The catalog is empty') : tr('Ni zadetkov za »$query«', 'No results for "$query"'),
+              message: _category != null
+                  ? tr('Ni zadetkov v kategoriji »$_category«', 'No results in category "$_category"')
+                  : query.isEmpty ? tr('Katalog je prazen', 'The catalog is empty') : tr('Ni zadetkov za »$query«', 'No results for "$query"'),
             )
           : ListView.separated(
               itemCount: offers.length,
@@ -73,6 +76,25 @@ class _PartSearchScreenState extends State<PartSearchScreen> {
               onChanged: (_) => setState(() {}),
             ),
           ),
+          if (catalog.categories.isNotEmpty)
+            SizedBox(
+              height: 56,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                children: [
+                  for (final c in catalog.categories)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: FilterChip(
+                        label: Text(c),
+                        selected: _category == c,
+                        onSelected: (on) => setState(() => _category = on ? c : null),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           SwitchListTile(
             title: Text(tr('Samo za moje vozilo', 'Only for my vehicle')),
             subtitle: Text(vehicle == null ? tr('Ni izbranega vozila', 'No vehicle selected') : vehicle.label),

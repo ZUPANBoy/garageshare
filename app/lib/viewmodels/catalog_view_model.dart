@@ -61,12 +61,18 @@ class CatalogViewModel extends ChangeNotifier {
   bool _fits(ServiceTask t, Vehicle? v) =>
       isCompatible(t.compatible, v?.label) && engineMatches(t.engines, v?.engine);
 
-  /// Maintenance tasks (small and big services) for the vehicle: these have intervals (A1).
-  List<ServiceTask> tasksFor(Vehicle? v) => tasks.where((t) => !t.upgrade && _fits(t, v)).toList();
+  static int _byName(ServiceTask a, ServiceTask b) => a.name.compareTo(b.name);
 
-  /// Comfort and looks DIY projects for the vehicle (no interval).
-  List<ServiceTask> upgradesFor(Vehicle? v) =>
-      tasks.where((t) => t.upgrade && _fits(t, v)).toList();
+  /// Maintenance tasks (small and big services) for the vehicle: these have intervals (A1).
+  List<ServiceTask> tasksFor(Vehicle? v) =>
+      tasks.where((t) => t.maintenance && _fits(t, v)).toList()..sort(_byName);
+
+  /// One group without an interval for the vehicle (S-18): `other` repairs or `upgrade` projects.
+  List<ServiceTask> tasksOfKind(TaskKind kind, Vehicle? v) =>
+      tasks.where((t) => t.kind == kind && _fits(t, v)).toList()..sort(_byName);
+
+  /// Part categories for the filter on S-16, in the app language, alphabetical (A6).
+  List<String> get categories => ({for (final p in parts) p.category}.toList()..sort());
 
   /// Big jobs for this model that stay hidden until the vehicle's engine is entered.
   bool hasEngineTasks(Vehicle v) =>
@@ -90,10 +96,12 @@ class CatalogViewModel extends ChangeNotifier {
   }
 
   /// A6 on the cached catalog.
-  List<Offer> search(String query, Vehicle? v, {required bool onlyCompatible}) => searchParts<Part>(
+  List<Offer> search(String query, Vehicle? v, {required bool onlyCompatible, String? category}) =>
+      searchParts<Part>(
     catalog: parts,
     fields: (p) => p.searchable,
     query: query,
+    category: category,
     vehicleLabel: v?.label,
     onlyCompatible: onlyCompatible,
   ).map(offerOf).toList();

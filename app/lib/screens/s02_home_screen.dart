@@ -78,19 +78,24 @@ class _OdometerCard extends StatelessWidget {
   );
 }
 
-class _RecommendationsCard extends StatelessWidget {
+/// Top 3 tasks with data; "Pokaži vse" lists every task sorted by urgency (US-07).
+class _RecommendationsCard extends StatefulWidget {
   const _RecommendationsCard(this.vehicle);
   final Vehicle vehicle;
+
+  @override
+  State<_RecommendationsCard> createState() => _RecommendationsCardState();
+}
+
+class _RecommendationsCardState extends State<_RecommendationsCard> {
+  bool _all = false;
 
   @override
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogViewModel>();
     final garage = context.watch<GarageViewModel>();
-    final top = garage
-        .dueTasks(vehicle, catalog.tasksFor(vehicle))
-        .where((t) => t.due.status != DueStatus.noData)
-        .take(3)
-        .toList();
+    final items = garage.dueTasks(widget.vehicle, catalog.tasksFor(widget.vehicle));
+    final top = _all ? items : items.where((t) => t.due.status != DueStatus.noData).take(3).toList();
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -120,6 +125,14 @@ class _RecommendationsCard extends StatelessWidget {
                     builder: (_) => TaskDetailScreen(taskId: t.task.id),
                   )),
                 ),
+            if (!catalog.loading && catalog.error == null && items.length > 3)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => setState(() => _all = !_all),
+                  child: Text(_all ? tr('Pokaži manj', 'Show less') : tr('Pokaži vse (${items.length})', 'Show all (${items.length})')),
+                ),
+              ),
           ],
         ),
       ),

@@ -53,6 +53,19 @@ void main() {
     expect(all, hasLength(2));
   });
 
+  test('category filter: only that category, query applies inside, bilingual category text', () {
+    final bilingual = [
+      SearchablePart(name: 'Oljni filter', sku: 'S', partNumber: 'P', category: 'Filtri Filters', filterCategory: 'Filtri', priceEur: 8.5, compatible: ['*']),
+      SearchablePart(name: 'Motorno olje', sku: 'S', partNumber: 'P', category: 'Olja Oils', filterCategory: 'Olja', priceEur: 39.9, compatible: ['*']),
+    ];
+    List<SearchablePart> cat(String q, String c) =>
+        searchParts(catalog: bilingual, fields: (x) => x, query: q, category: c);
+    expect(cat('', 'olja').map((x) => x.name), ['Motorno olje']);
+    expect(cat('filter', 'Olja'), isEmpty);
+    expect(cat('filter', 'Filtri'), hasLength(1));
+    expect(run('').length, catalog.length); // no category = all
+  });
+
   test('"*" is compatible with every vehicle', () {
     final r = run('olje', label: 'BMW 320d', only: true);
     expect(r, hasLength(1));

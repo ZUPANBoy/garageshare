@@ -26,6 +26,7 @@ class SearchablePart {
     required this.category,
     required this.priceEur,
     required this.compatible,
+    this.filterCategory,
   });
   final String name;
   final String sku;
@@ -33,22 +34,27 @@ class SearchablePart {
   final String category;
   final double priceEur;
   final List<String> compatible;
+  /// The one category the S-16 chips filter on; [category] may hold both languages for the text search.
+  final String? filterCategory;
 }
 
 /// Returns matching items sorted by price ascending.
-/// An empty query returns the whole (filtered) catalog.
+/// An empty query returns the whole (filtered) catalog. With [category] only that category.
 List<T> searchParts<T>({
   required Iterable<T> catalog,
   required SearchablePart Function(T) fields,
   required String query,
+  String? category,
   String? vehicleLabel,
   bool onlyCompatible = false,
 }) {
   final q = normalizeSearch(query);
+  final c = category == null ? null : normalizeSearch(category);
   final result = <T>[];
   for (final item in catalog) {
     final f = fields(item);
     if (onlyCompatible && !isCompatible(f.compatible, vehicleLabel)) continue;
+    if (c != null && normalizeSearch(f.filterCategory ?? f.category) != c) continue;
     if (q.isNotEmpty &&
         ![f.name, f.sku, f.partNumber, f.category].any((s) => normalizeSearch(s).contains(q))) {
       continue;

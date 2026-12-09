@@ -12,9 +12,10 @@ Map<String, dynamic> _en(Map<String, dynamic> m) =>
 
 List<String>? _stringsOrNull(dynamic v) => v == null ? null : _strings(v);
 
-/// `kind` in Firestore: `small` (default), `big` (major job) or `upgrade` (comfort and looks DIY,
-/// e.g. speakers or a head unit: no interval, so no due state and no reminders).
-enum TaskKind { small, big, upgrade }
+/// `kind` in Firestore: `small` (default), `big` (major job), `other` (occasional repair, e.g. spark
+/// plugs or the battery) or `upgrade` (comfort and looks DIY, e.g. speakers or a head unit).
+/// `other` and `upgrade` have no interval, so no due state and no reminders.
+enum TaskKind { small, big, other, upgrade }
 
 class ServiceTask {
   const ServiceTask({
@@ -57,7 +58,9 @@ class ServiceTask {
 
   final TaskKind kind;
   bool get big => kind == TaskKind.big;
-  bool get upgrade => kind == TaskKind.upgrade;
+
+  /// Small and big services: the tasks with intervals (A1).
+  bool get maintenance => kind == TaskKind.small || kind == TaskKind.big;
 
   /// Engines the task applies to (name prefixes, e.g. "1.9 TDI"); empty = every engine.
   final List<String> engines;
@@ -148,6 +151,7 @@ class Part {
     category: '$_category ${categoryEn ?? ''}',
     priceEur: priceEur,
     compatible: compatible,
+    filterCategory: category,
   );
 }
 

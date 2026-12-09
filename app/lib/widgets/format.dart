@@ -23,3 +23,13 @@ String deliveryDays(int d) => tr(
   d % 100 == 1 ? 'dostava v $d dnevu' : 'dostava v $d dneh',
   d == 1 ? 'delivery in 1 day' : 'delivery in $d days',
 );
+
+/// Task interval: "vsakih 15.000 km ali 12 mesecev" / "every 15,000 km or 12 months"; empty without one.
+String intervalText(int intervalKm, int intervalMonths) {
+  final m = intervalMonths % 100;
+  final months = m == 1 ? 'mesec' : m == 2 ? 'meseca' : (m == 3 || m == 4) ? 'mesece' : 'mesecev';
+  final sl = [if (intervalKm > 0) km(intervalKm), if (intervalMonths > 0) '$intervalMonths $months'];
+  final en = [if (intervalKm > 0) km(intervalKm), if (intervalMonths > 0) intervalMonths == 1 ? '1 month' : '$intervalMonths months'];
+  if (sl.isEmpty) return '';
+  return tr('vsakih ${sl.join(' ali ')}', 'every ${en.join(' or ')}');
+}

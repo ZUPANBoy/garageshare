@@ -10,6 +10,11 @@
       "id": "s-motopart",
       "name": "MotoPart (demo)",
       "deliveryDays": 4
+    },
+    {
+      "id": "s-autoshop",
+      "name": "AutoShop (demo)",
+      "deliveryDays": 1
     }
   ],
   "parts": [
@@ -709,6 +714,2080 @@
         "name": "Parking sensors, 4-sensor kit with buzzer",
         "category": "Electronics"
       }
+    },
+    {
+      "id": "p-oil-5w40-5l-ad",
+      "partNumber": "OIL-5W40-5L",
+      "name": "Motorno olje 5W-40, 5 L",
+      "sku": "AD-OIL-5W40-5L",
+      "category": "Olja",
+      "priceEur": 37.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 5W-40, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-0w30-5l-ad",
+      "partNumber": "OIL-0W30-5L",
+      "name": "Motorno olje 0W-30, 5 L",
+      "sku": "AD-OIL-0W30-5L",
+      "category": "Olja",
+      "priceEur": 49.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 0W-30, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-10w40-5l-ad",
+      "partNumber": "OIL-10W40-5L",
+      "name": "Motorno olje 10W-40, 5 L",
+      "sku": "AD-OIL-10W40-5L",
+      "category": "Olja",
+      "priceEur": 29.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 10W-40, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-go-75w90-1l-ad",
+      "partNumber": "GO-75W90-1L",
+      "name": "Olje za menjalnik 75W-90, 1 L",
+      "sku": "AD-GO-75W90-1L",
+      "category": "Olja",
+      "priceEur": 14.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Gear oil 75W-90, 1 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-cf-005c-ad",
+      "partNumber": "CF-005C",
+      "name": "Kabinski filter z aktivnim ogljem",
+      "sku": "AD-CF-005C",
+      "category": "Filtri",
+      "priceEur": 19.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter with activated carbon",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-bp-f-010c-ad",
+      "partNumber": "BP-F-010C",
+      "name": "Sprednje zavorne ploščice, keramične (komplet)",
+      "sku": "AD-BP-F-010C",
+      "category": "Zavore",
+      "priceEur": 52.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads, ceramic (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-wb-aero-ad",
+      "partNumber": "WB-AERO",
+      "name": "Ploske metlice brisalcev (par)",
+      "sku": "AD-WB-AERO",
+      "category": "Brisalci",
+      "priceEur": 29.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Flat wiper blades (pair)",
+        "category": "Wipers"
+      }
+    },
+    {
+      "id": "p-cool-g12-5l-ad",
+      "partNumber": "COOL-G12-5L",
+      "name": "Hladilna tekočina G12+, 5 L (razredčena)",
+      "sku": "AD-COOL-G12-5L",
+      "category": "Tekočine",
+      "priceEur": 19.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coolant G12+, 5 L (ready mixed)",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-cool-g13-5l-ad",
+      "partNumber": "COOL-G13-5L",
+      "name": "Hladilna tekočina G13, 5 L (razredčena)",
+      "sku": "AD-COOL-G13-5L",
+      "category": "Tekočine",
+      "priceEur": 24.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coolant G13, 5 L (ready mixed)",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-sp-4-ad",
+      "partNumber": "SP-4",
+      "name": "Vžigalne svečke, nikljeve (komplet 4)",
+      "sku": "AD-SP-4",
+      "category": "Vžig",
+      "priceEur": 19.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Spark plugs, nickel (set of 4)",
+        "category": "Ignition"
+      }
+    },
+    {
+      "id": "p-sp-4-ir-ad",
+      "partNumber": "SP-4-IR",
+      "name": "Vžigalne svečke, iridijeve (komplet 4)",
+      "sku": "AD-SP-4-IR",
+      "category": "Vžig",
+      "priceEur": 49.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Spark plugs, iridium (set of 4)",
+        "category": "Ignition"
+      }
+    },
+    {
+      "id": "p-bat-60-ad",
+      "partNumber": "BAT-60",
+      "name": "Akumulator 12 V, 60 Ah, 540 A",
+      "sku": "AD-BAT-60",
+      "category": "Akumulatorji",
+      "priceEur": 89.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Battery 12 V, 60 Ah, 540 A",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-74-ad",
+      "partNumber": "BAT-74",
+      "name": "Akumulator 12 V, 74 Ah, 680 A",
+      "sku": "AD-BAT-74",
+      "category": "Akumulatorji",
+      "priceEur": 109.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Battery 12 V, 74 Ah, 680 A",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-70-agm-ad",
+      "partNumber": "BAT-70-AGM",
+      "name": "Akumulator AGM 12 V, 70 Ah (start-stop)",
+      "sku": "AD-BAT-70-AGM",
+      "category": "Akumulatorji",
+      "priceEur": 179.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "AGM battery 12 V, 70 Ah (start-stop)",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-h7-pair-ad",
+      "partNumber": "H7-PAIR",
+      "name": "Žarnici H7 12 V 55 W (par)",
+      "sku": "AD-H7-PAIR",
+      "category": "Osvetlitev",
+      "priceEur": 9.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "H7 bulbs 12 V 55 W (pair)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-h7-plus-ad",
+      "partNumber": "H7-PLUS",
+      "name": "Žarnici H7 +150 % svetlobe (par)",
+      "sku": "AD-H7-PLUS",
+      "category": "Osvetlitev",
+      "priceEur": 24.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "H7 bulbs +150 % light (pair)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-shock-f-g4-ad",
+      "partNumber": "SHOCK-F-G4",
+      "name": "Sprednja amortizerja, VW Golf IV (par)",
+      "sku": "AD-SHOCK-F-G4",
+      "category": "Podvozje",
+      "priceEur": 119.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front shock absorbers, VW Golf IV (pair)",
+        "category": "Suspension"
+      }
+    },
+    {
+      "id": "p-strut-mount-g4-ad",
+      "partNumber": "STRUT-MOUNT-G4",
+      "name": "Ležaja zgornjih nosilcev amortizerjev, VW Golf IV (par)",
+      "sku": "AD-STRUT-MOUNT-G4",
+      "category": "Podvozje",
+      "priceEur": 39.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Strut top mounts, VW Golf IV (pair)",
+        "category": "Suspension"
+      }
+    },
+    {
+      "id": "p-tyre-w-195-65-15-ad",
+      "partNumber": "TYRE-W-195-65-15",
+      "name": "Zimske pnevmatike 195/65 R15 (komplet 4)",
+      "sku": "AD-TYRE-W-195-65-15",
+      "category": "Pnevmatike",
+      "priceEur": 279.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Winter tyres 195/65 R15 (set of 4)",
+        "category": "Tyres"
+      }
+    },
+    {
+      "id": "p-tyre-s-195-65-15-ad",
+      "partNumber": "TYRE-S-195-65-15",
+      "name": "Letne pnevmatike 195/65 R15 (komplet 4)",
+      "sku": "AD-TYRE-S-195-65-15",
+      "category": "Pnevmatike",
+      "priceEur": 249.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Summer tyres 195/65 R15 (set of 4)",
+        "category": "Tyres"
+      }
+    },
+    {
+      "id": "p-belt-6pk-g4-ad",
+      "partNumber": "BELT-6PK-G4",
+      "name": "Rebrasti pogonski jermen 6PK, VW Golf IV",
+      "sku": "AD-BELT-6PK-G4",
+      "category": "Pogon",
+      "priceEur": 18.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Ribbed drive belt 6PK, VW Golf IV",
+        "category": "Drivetrain"
+      }
+    },
+    {
+      "id": "p-spk-165-comp-ad",
+      "partNumber": "SPK-165-COMP",
+      "name": "Komponentni zvočniki 16,5 cm z visokotonci (par)",
+      "sku": "AD-SPK-165-COMP",
+      "category": "Zvok",
+      "priceEur": 99.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Component speakers 16.5 cm with tweeters (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-spk-130-ad",
+      "partNumber": "SPK-130",
+      "name": "Koaksialni zvočniki 13 cm (par)",
+      "sku": "AD-SPK-130",
+      "category": "Zvok",
+      "priceEur": 44.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coaxial speakers 13 cm (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-hu-and-2din-ad",
+      "partNumber": "HU-AND-2DIN",
+      "name": "Avtoradio 2-DIN, 9\" zaslon, Android",
+      "sku": "AD-HU-AND-2DIN",
+      "category": "Zvok",
+      "priceEur": 229.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Head unit 2-DIN, 9\" screen, Android",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-sc-eco-ad",
+      "partNumber": "SC-ECO",
+      "name": "Prevleke sedežev iz eko usnja (komplet)",
+      "sku": "AD-SC-ECO",
+      "category": "Notranjost",
+      "priceEur": 119.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Eco-leather seat covers (set)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-dc-4k-ad",
+      "partNumber": "DC-4K",
+      "name": "Avtokamera 4K s sprednjo in zadnjo kamero",
+      "sku": "AD-DC-4K",
+      "category": "Elektronika",
+      "priceEur": 169.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Dash cam 4K, front and rear",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-ps-8-ad",
+      "partNumber": "PS-8",
+      "name": "Parkirni senzorji spredaj in zadaj, komplet 8 z zaslonom",
+      "sku": "AD-PS-8",
+      "category": "Elektronika",
+      "priceEur": 99.0,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Parking sensors front and rear, set of 8 with display",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-led-amb-ad",
+      "partNumber": "LED-AMB",
+      "name": "Ambientalna LED osvetlitev z aplikacijo (RGB)",
+      "sku": "AD-LED-AMB",
+      "category": "Osvetlitev",
+      "priceEur": 34.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Ambient LED lighting with app (RGB)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-oil-5w30-5l-as",
+      "partNumber": "OIL-5W30-5L",
+      "name": "Motorno olje 5W-30, 5 L",
+      "sku": "AS-OIL-5W30-5L",
+      "category": "Olja",
+      "priceEur": 42.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 5W-30, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-of-001-as",
+      "partNumber": "OF-001",
+      "name": "Oljni filter",
+      "sku": "AS-OF-001",
+      "category": "Filtri",
+      "priceEur": 9.1,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Oil filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-dp-002-mp",
+      "partNumber": "DP-002",
+      "name": "Tesnilo odtočnega čepa",
+      "sku": "MP-DP-002",
+      "category": "Tesnila",
+      "priceEur": 1.1,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Drain plug washer",
+        "category": "Seals"
+      }
+    },
+    {
+      "id": "p-dp-002-as",
+      "partNumber": "DP-002",
+      "name": "Tesnilo odtočnega čepa",
+      "sku": "AS-DP-002",
+      "category": "Tesnila",
+      "priceEur": 1.3,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Drain plug washer",
+        "category": "Seals"
+      }
+    },
+    {
+      "id": "p-bp-f-010-as",
+      "partNumber": "BP-F-010",
+      "name": "Sprednje zavorne ploščice (komplet)",
+      "sku": "AS-BP-F-010",
+      "category": "Zavore",
+      "priceEur": 41.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-bd-f-011-ad",
+      "partNumber": "BD-F-011",
+      "name": "Sprednji zavorni koluti (par)",
+      "sku": "AD-BD-F-011",
+      "category": "Zavore",
+      "priceEur": 64.5,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake discs (pair)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-bd-f-011-as",
+      "partNumber": "BD-F-011",
+      "name": "Sprednji zavorni koluti (par)",
+      "sku": "AS-BD-F-011",
+      "category": "Zavore",
+      "priceEur": 68.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake discs (pair)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-af-003-as",
+      "partNumber": "AF-003",
+      "name": "Zračni filter",
+      "sku": "AS-AF-003",
+      "category": "Filtri",
+      "priceEur": 13.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Air filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-of-320d-mp",
+      "partNumber": "OF-320D",
+      "name": "Oljni filter",
+      "sku": "MP-OF-320D",
+      "category": "Filtri",
+      "priceEur": 10.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Oil filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-of-320d-as",
+      "partNumber": "OF-320D",
+      "name": "Oljni filter",
+      "sku": "AS-OF-320D",
+      "category": "Filtri",
+      "priceEur": 12.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Oil filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-bp-f-e46-ad",
+      "partNumber": "BP-F-E46",
+      "name": "Zavorne ploščice spredaj, E46 (komplet)",
+      "sku": "AD-BP-F-E46",
+      "category": "Zavore",
+      "priceEur": 49.5,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads, E46 (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-bp-f-e46-as",
+      "partNumber": "BP-F-E46",
+      "name": "Zavorne ploščice spredaj, E46 (komplet)",
+      "sku": "AS-BP-F-E46",
+      "category": "Zavore",
+      "priceEur": 52.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads, E46 (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-bp-r-012-as",
+      "partNumber": "BP-R-012",
+      "name": "Zadnje zavorne ploščice (komplet)",
+      "sku": "AS-BP-R-012",
+      "category": "Zavore",
+      "priceEur": 32.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Rear brake pads (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-cf-005-as",
+      "partNumber": "CF-005",
+      "name": "Kabinski filter",
+      "sku": "AS-CF-005",
+      "category": "Filtri",
+      "priceEur": 15.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-cf-e46-mp",
+      "partNumber": "CF-E46",
+      "name": "Kabinski filter z aktivnim ogljem",
+      "sku": "MP-CF-E46",
+      "category": "Filtri",
+      "priceEur": 20.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter with activated carbon",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-cf-e46-as",
+      "partNumber": "CF-E46",
+      "name": "Kabinski filter z aktivnim ogljem",
+      "sku": "AS-CF-E46",
+      "category": "Filtri",
+      "priceEur": 23.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter with activated carbon",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-af-e46-mp",
+      "partNumber": "AF-E46",
+      "name": "Zračni filter",
+      "sku": "MP-AF-E46",
+      "category": "Filtri",
+      "priceEur": 17.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Air filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-af-e46-as",
+      "partNumber": "AF-E46",
+      "name": "Zračni filter",
+      "sku": "AS-AF-E46",
+      "category": "Filtri",
+      "priceEur": 20.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "BMW Serija 3 (E46)"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Air filter",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-wb-600-as",
+      "partNumber": "WB-600",
+      "name": "Metlice brisalcev (par)",
+      "sku": "AS-WB-600",
+      "category": "Brisalci",
+      "priceEur": 21.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Wiper blades (pair)",
+        "category": "Wipers"
+      }
+    },
+    {
+      "id": "p-bf-dot4-1l-as",
+      "partNumber": "BF-DOT4-1L",
+      "name": "Zavorna tekočina DOT 4, 1 L",
+      "sku": "AS-BF-DOT4-1L",
+      "category": "Tekočine",
+      "priceEur": 10.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Brake fluid DOT 4, 1 L",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-cl-kit-006-ad",
+      "partNumber": "CL-KIT-006",
+      "name": "Komplet sklopke z dvomasnim vztrajnikom",
+      "sku": "AD-CL-KIT-006",
+      "category": "Pogon",
+      "priceEur": 418.5,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Clutch kit with dual-mass flywheel",
+        "category": "Drivetrain"
+      }
+    },
+    {
+      "id": "p-cl-kit-006-as",
+      "partNumber": "CL-KIT-006",
+      "name": "Komplet sklopke z dvomasnim vztrajnikom",
+      "sku": "AS-CL-KIT-006",
+      "category": "Pogon",
+      "priceEur": 447.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Clutch kit with dual-mass flywheel",
+        "category": "Drivetrain"
+      }
+    },
+    {
+      "id": "p-spk-165-as",
+      "partNumber": "SPK-165",
+      "name": "Koaksialni zvočniki 16,5 cm (par)",
+      "sku": "AS-SPK-165",
+      "category": "Zvok",
+      "priceEur": 64.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coaxial speakers 16.5 cm (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-spk-ring-g4-mp",
+      "partNumber": "SPK-RING-G4",
+      "name": "Adapterji za zvočnike, VW Golf IV (par)",
+      "sku": "MP-SPK-RING-G4",
+      "category": "Zvok",
+      "priceEur": 12.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Speaker adapter rings, VW Golf IV (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-spk-ring-g4-as",
+      "partNumber": "SPK-RING-G4",
+      "name": "Adapterji za zvočnike, VW Golf IV (par)",
+      "sku": "AS-SPK-RING-G4",
+      "category": "Zvok",
+      "priceEur": 13.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Speaker adapter rings, VW Golf IV (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-hu-cp-1din-as",
+      "partNumber": "HU-CP-1DIN",
+      "name": "Avtoradio 1-DIN z Apple CarPlay in Android Auto",
+      "sku": "AS-HU-CP-1DIN",
+      "category": "Zvok",
+      "priceEur": 202.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "1-DIN head unit with Apple CarPlay and Android Auto",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-iso-adapt-mp",
+      "partNumber": "ISO-ADAPT",
+      "name": "ISO adapter za radio",
+      "sku": "MP-ISO-ADAPT",
+      "category": "Zvok",
+      "priceEur": 9.2,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "ISO radio harness adapter",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-iso-adapt-as",
+      "partNumber": "ISO-ADAPT",
+      "name": "ISO adapter za radio",
+      "sku": "AS-ISO-ADAPT",
+      "category": "Zvok",
+      "priceEur": 10.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "ISO radio harness adapter",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-frame-g4-ad",
+      "partNumber": "FRAME-G4",
+      "name": "Vgradni okvir za radio, VW Golf IV",
+      "sku": "AD-FRAME-G4",
+      "category": "Zvok",
+      "priceEur": 26.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Radio fitting frame, VW Golf IV",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-frame-g4-as",
+      "partNumber": "FRAME-G4",
+      "name": "Vgradni okvir za radio, VW Golf IV",
+      "sku": "AS-FRAME-G4",
+      "category": "Zvok",
+      "priceEur": 28.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Radio fitting frame, VW Golf IV",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-sc-uni-as",
+      "partNumber": "SC-UNI",
+      "name": "Prevleke sedežev, univerzalne, primerne za stranske zračne blazine (komplet)",
+      "sku": "AS-SC-UNI",
+      "category": "Notranjost",
+      "priceEur": 74.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Seat covers, universal, side-airbag compatible (set)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-sh-pad-ad",
+      "partNumber": "SH-PAD",
+      "name": "Grelne blazine za sedeže s stikalom (par)",
+      "sku": "AD-SH-PAD",
+      "category": "Notranjost",
+      "priceEur": 84.9,
+      "supplierId": "s-avtodeli",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Seat heating pads with switch (pair)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-sh-pad-as",
+      "partNumber": "SH-PAD",
+      "name": "Grelne blazine za sedeže s stikalom (par)",
+      "sku": "AS-SH-PAD",
+      "category": "Notranjost",
+      "priceEur": 90.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Seat heating pads with switch (pair)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-led-int-as",
+      "partNumber": "LED-INT",
+      "name": "LED komplet notranje osvetlitve",
+      "sku": "AS-LED-INT",
+      "category": "Osvetlitev",
+      "priceEur": 21.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "LED interior light kit",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-dc-fhd-mp",
+      "partNumber": "DC-FHD",
+      "name": "Avtokamera Full HD",
+      "sku": "MP-DC-FHD",
+      "category": "Elektronika",
+      "priceEur": 82.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Full HD dashcam",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-dc-fhd-as",
+      "partNumber": "DC-FHD",
+      "name": "Avtokamera Full HD",
+      "sku": "AS-DC-FHD",
+      "category": "Elektronika",
+      "priceEur": 95.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Full HD dashcam",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-hw-kit-as",
+      "partNumber": "HW-KIT",
+      "name": "Komplet za trajni priklop kamere (adapter varovalke)",
+      "sku": "AS-HW-KIT",
+      "category": "Elektronika",
+      "priceEur": 21.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Dashcam hardwire kit (fuse tap)",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-ps-4-as",
+      "partNumber": "PS-4",
+      "name": "Parkirni senzorji, komplet 4 senzorjev z zvočnim opozorilom",
+      "sku": "AS-PS-4",
+      "category": "Elektronika",
+      "priceEur": 58.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Parking sensors, 4-sensor kit with buzzer",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-oil-5w40-5l-mp",
+      "partNumber": "OIL-5W40-5L",
+      "name": "Motorno olje 5W-40, 5 L",
+      "sku": "MP-OIL-5W40-5L",
+      "category": "Olja",
+      "priceEur": 35.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 5W-40, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-5w40-5l-as",
+      "partNumber": "OIL-5W40-5L",
+      "name": "Motorno olje 5W-40, 5 L",
+      "sku": "AS-OIL-5W40-5L",
+      "category": "Olja",
+      "priceEur": 40.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 5W-40, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-0w30-5l-mp",
+      "partNumber": "OIL-0W30-5L",
+      "name": "Motorno olje 0W-30, 5 L",
+      "sku": "MP-OIL-0W30-5L",
+      "category": "Olja",
+      "priceEur": 46.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 0W-30, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-0w30-5l-as",
+      "partNumber": "OIL-0W30-5L",
+      "name": "Motorno olje 0W-30, 5 L",
+      "sku": "AS-OIL-0W30-5L",
+      "category": "Olja",
+      "priceEur": 53.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 0W-30, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-10w40-5l-mp",
+      "partNumber": "OIL-10W40-5L",
+      "name": "Motorno olje 10W-40, 5 L",
+      "sku": "MP-OIL-10W40-5L",
+      "category": "Olja",
+      "priceEur": 27.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 10W-40, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-oil-10w40-5l-as",
+      "partNumber": "OIL-10W40-5L",
+      "name": "Motorno olje 10W-40, 5 L",
+      "sku": "AS-OIL-10W40-5L",
+      "category": "Olja",
+      "priceEur": 32.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Engine oil 10W-40, 5 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-go-75w90-1l-mp",
+      "partNumber": "GO-75W90-1L",
+      "name": "Olje za menjalnik 75W-90, 1 L",
+      "sku": "MP-GO-75W90-1L",
+      "category": "Olja",
+      "priceEur": 13.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Gear oil 75W-90, 1 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-go-75w90-1l-as",
+      "partNumber": "GO-75W90-1L",
+      "name": "Olje za menjalnik 75W-90, 1 L",
+      "sku": "AS-GO-75W90-1L",
+      "category": "Olja",
+      "priceEur": 15.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Gear oil 75W-90, 1 L",
+        "category": "Oils"
+      }
+    },
+    {
+      "id": "p-cf-005c-mp",
+      "partNumber": "CF-005C",
+      "name": "Kabinski filter z aktivnim ogljem",
+      "sku": "MP-CF-005C",
+      "category": "Filtri",
+      "priceEur": 18.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter with activated carbon",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-cf-005c-as",
+      "partNumber": "CF-005C",
+      "name": "Kabinski filter z aktivnim ogljem",
+      "sku": "AS-CF-005C",
+      "category": "Filtri",
+      "priceEur": 21.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Cabin filter with activated carbon",
+        "category": "Filters"
+      }
+    },
+    {
+      "id": "p-bp-f-010c-mp",
+      "partNumber": "BP-F-010C",
+      "name": "Sprednje zavorne ploščice, keramične (komplet)",
+      "sku": "MP-BP-F-010C",
+      "category": "Zavore",
+      "priceEur": 49.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads, ceramic (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-bp-f-010c-as",
+      "partNumber": "BP-F-010C",
+      "name": "Sprednje zavorne ploščice, keramične (komplet)",
+      "sku": "AS-BP-F-010C",
+      "category": "Zavore",
+      "priceEur": 56.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front brake pads, ceramic (set)",
+        "category": "Brakes"
+      }
+    },
+    {
+      "id": "p-wb-aero-mp",
+      "partNumber": "WB-AERO",
+      "name": "Ploske metlice brisalcev (par)",
+      "sku": "MP-WB-AERO",
+      "category": "Brisalci",
+      "priceEur": 27.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Flat wiper blades (pair)",
+        "category": "Wipers"
+      }
+    },
+    {
+      "id": "p-wb-aero-as",
+      "partNumber": "WB-AERO",
+      "name": "Ploske metlice brisalcev (par)",
+      "sku": "AS-WB-AERO",
+      "category": "Brisalci",
+      "priceEur": 32.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Flat wiper blades (pair)",
+        "category": "Wipers"
+      }
+    },
+    {
+      "id": "p-cool-g12-5l-mp",
+      "partNumber": "COOL-G12-5L",
+      "name": "Hladilna tekočina G12+, 5 L (razredčena)",
+      "sku": "MP-COOL-G12-5L",
+      "category": "Tekočine",
+      "priceEur": 18.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coolant G12+, 5 L (ready mixed)",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-cool-g12-5l-as",
+      "partNumber": "COOL-G12-5L",
+      "name": "Hladilna tekočina G12+, 5 L (razredčena)",
+      "sku": "AS-COOL-G12-5L",
+      "category": "Tekočine",
+      "priceEur": 21.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coolant G12+, 5 L (ready mixed)",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-cool-g13-5l-mp",
+      "partNumber": "COOL-G13-5L",
+      "name": "Hladilna tekočina G13, 5 L (razredčena)",
+      "sku": "MP-COOL-G13-5L",
+      "category": "Tekočine",
+      "priceEur": 23.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coolant G13, 5 L (ready mixed)",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-cool-g13-5l-as",
+      "partNumber": "COOL-G13-5L",
+      "name": "Hladilna tekočina G13, 5 L (razredčena)",
+      "sku": "AS-COOL-G13-5L",
+      "category": "Tekočine",
+      "priceEur": 26.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coolant G13, 5 L (ready mixed)",
+        "category": "Fluids"
+      }
+    },
+    {
+      "id": "p-sp-4-mp",
+      "partNumber": "SP-4",
+      "name": "Vžigalne svečke, nikljeve (komplet 4)",
+      "sku": "MP-SP-4",
+      "category": "Vžig",
+      "priceEur": 18.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Spark plugs, nickel (set of 4)",
+        "category": "Ignition"
+      }
+    },
+    {
+      "id": "p-sp-4-as",
+      "partNumber": "SP-4",
+      "name": "Vžigalne svečke, nikljeve (komplet 4)",
+      "sku": "AS-SP-4",
+      "category": "Vžig",
+      "priceEur": 21.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Spark plugs, nickel (set of 4)",
+        "category": "Ignition"
+      }
+    },
+    {
+      "id": "p-sp-4-ir-mp",
+      "partNumber": "SP-4-IR",
+      "name": "Vžigalne svečke, iridijeve (komplet 4)",
+      "sku": "MP-SP-4-IR",
+      "category": "Vžig",
+      "priceEur": 46.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Spark plugs, iridium (set of 4)",
+        "category": "Ignition"
+      }
+    },
+    {
+      "id": "p-sp-4-ir-as",
+      "partNumber": "SP-4-IR",
+      "name": "Vžigalne svečke, iridijeve (komplet 4)",
+      "sku": "AS-SP-4-IR",
+      "category": "Vžig",
+      "priceEur": 53.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Spark plugs, iridium (set of 4)",
+        "category": "Ignition"
+      }
+    },
+    {
+      "id": "p-bat-60-mp",
+      "partNumber": "BAT-60",
+      "name": "Akumulator 12 V, 60 Ah, 540 A",
+      "sku": "MP-BAT-60",
+      "category": "Akumulatorji",
+      "priceEur": 83.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Battery 12 V, 60 Ah, 540 A",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-60-as",
+      "partNumber": "BAT-60",
+      "name": "Akumulator 12 V, 60 Ah, 540 A",
+      "sku": "AS-BAT-60",
+      "category": "Akumulatorji",
+      "priceEur": 96.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Battery 12 V, 60 Ah, 540 A",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-74-mp",
+      "partNumber": "BAT-74",
+      "name": "Akumulator 12 V, 74 Ah, 680 A",
+      "sku": "MP-BAT-74",
+      "category": "Akumulatorji",
+      "priceEur": 101.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Battery 12 V, 74 Ah, 680 A",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-74-as",
+      "partNumber": "BAT-74",
+      "name": "Akumulator 12 V, 74 Ah, 680 A",
+      "sku": "AS-BAT-74",
+      "category": "Akumulatorji",
+      "priceEur": 116.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Battery 12 V, 74 Ah, 680 A",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-70-agm-mp",
+      "partNumber": "BAT-70-AGM",
+      "name": "Akumulator AGM 12 V, 70 Ah (start-stop)",
+      "sku": "MP-BAT-70-AGM",
+      "category": "Akumulatorji",
+      "priceEur": 166.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": false,
+      "en": {
+        "name": "AGM battery 12 V, 70 Ah (start-stop)",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-bat-70-agm-as",
+      "partNumber": "BAT-70-AGM",
+      "name": "Akumulator AGM 12 V, 70 Ah (start-stop)",
+      "sku": "AS-BAT-70-AGM",
+      "category": "Akumulatorji",
+      "priceEur": 191.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "AGM battery 12 V, 70 Ah (start-stop)",
+        "category": "Batteries"
+      }
+    },
+    {
+      "id": "p-h7-pair-mp",
+      "partNumber": "H7-PAIR",
+      "name": "Žarnici H7 12 V 55 W (par)",
+      "sku": "MP-H7-PAIR",
+      "category": "Osvetlitev",
+      "priceEur": 9.2,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "H7 bulbs 12 V 55 W (pair)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-h7-pair-as",
+      "partNumber": "H7-PAIR",
+      "name": "Žarnici H7 12 V 55 W (par)",
+      "sku": "AS-H7-PAIR",
+      "category": "Osvetlitev",
+      "priceEur": 10.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "H7 bulbs 12 V 55 W (pair)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-h7-plus-mp",
+      "partNumber": "H7-PLUS",
+      "name": "Žarnici H7 +150 % svetlobe (par)",
+      "sku": "MP-H7-PLUS",
+      "category": "Osvetlitev",
+      "priceEur": 23.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "H7 bulbs +150 % light (pair)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-h7-plus-as",
+      "partNumber": "H7-PLUS",
+      "name": "Žarnici H7 +150 % svetlobe (par)",
+      "sku": "AS-H7-PLUS",
+      "category": "Osvetlitev",
+      "priceEur": 26.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "H7 bulbs +150 % light (pair)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-shock-f-g4-mp",
+      "partNumber": "SHOCK-F-G4",
+      "name": "Sprednja amortizerja, VW Golf IV (par)",
+      "sku": "MP-SHOCK-F-G4",
+      "category": "Podvozje",
+      "priceEur": 110.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front shock absorbers, VW Golf IV (pair)",
+        "category": "Suspension"
+      }
+    },
+    {
+      "id": "p-shock-f-g4-as",
+      "partNumber": "SHOCK-F-G4",
+      "name": "Sprednja amortizerja, VW Golf IV (par)",
+      "sku": "AS-SHOCK-F-G4",
+      "category": "Podvozje",
+      "priceEur": 127.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Front shock absorbers, VW Golf IV (pair)",
+        "category": "Suspension"
+      }
+    },
+    {
+      "id": "p-strut-mount-g4-mp",
+      "partNumber": "STRUT-MOUNT-G4",
+      "name": "Ležaja zgornjih nosilcev amortizerjev, VW Golf IV (par)",
+      "sku": "MP-STRUT-MOUNT-G4",
+      "category": "Podvozje",
+      "priceEur": 37.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Strut top mounts, VW Golf IV (pair)",
+        "category": "Suspension"
+      }
+    },
+    {
+      "id": "p-strut-mount-g4-as",
+      "partNumber": "STRUT-MOUNT-G4",
+      "name": "Ležaja zgornjih nosilcev amortizerjev, VW Golf IV (par)",
+      "sku": "AS-STRUT-MOUNT-G4",
+      "category": "Podvozje",
+      "priceEur": 42.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Strut top mounts, VW Golf IV (pair)",
+        "category": "Suspension"
+      }
+    },
+    {
+      "id": "p-tyre-w-195-65-15-mp",
+      "partNumber": "TYRE-W-195-65-15",
+      "name": "Zimske pnevmatike 195/65 R15 (komplet 4)",
+      "sku": "MP-TYRE-W-195-65-15",
+      "category": "Pnevmatike",
+      "priceEur": 259.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Winter tyres 195/65 R15 (set of 4)",
+        "category": "Tyres"
+      }
+    },
+    {
+      "id": "p-tyre-w-195-65-15-as",
+      "partNumber": "TYRE-W-195-65-15",
+      "name": "Zimske pnevmatike 195/65 R15 (komplet 4)",
+      "sku": "AS-TYRE-W-195-65-15",
+      "category": "Pnevmatike",
+      "priceEur": 298.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Winter tyres 195/65 R15 (set of 4)",
+        "category": "Tyres"
+      }
+    },
+    {
+      "id": "p-tyre-s-195-65-15-mp",
+      "partNumber": "TYRE-S-195-65-15",
+      "name": "Letne pnevmatike 195/65 R15 (komplet 4)",
+      "sku": "MP-TYRE-S-195-65-15",
+      "category": "Pnevmatike",
+      "priceEur": 231.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Summer tyres 195/65 R15 (set of 4)",
+        "category": "Tyres"
+      }
+    },
+    {
+      "id": "p-tyre-s-195-65-15-as",
+      "partNumber": "TYRE-S-195-65-15",
+      "name": "Letne pnevmatike 195/65 R15 (komplet 4)",
+      "sku": "AS-TYRE-S-195-65-15",
+      "category": "Pnevmatike",
+      "priceEur": 266.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": false,
+      "en": {
+        "name": "Summer tyres 195/65 R15 (set of 4)",
+        "category": "Tyres"
+      }
+    },
+    {
+      "id": "p-belt-6pk-g4-mp",
+      "partNumber": "BELT-6PK-G4",
+      "name": "Rebrasti pogonski jermen 6PK, VW Golf IV",
+      "sku": "MP-BELT-6PK-G4",
+      "category": "Pogon",
+      "priceEur": 17.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Ribbed drive belt 6PK, VW Golf IV",
+        "category": "Drivetrain"
+      }
+    },
+    {
+      "id": "p-belt-6pk-g4-as",
+      "partNumber": "BELT-6PK-G4",
+      "name": "Rebrasti pogonski jermen 6PK, VW Golf IV",
+      "sku": "AS-BELT-6PK-G4",
+      "category": "Pogon",
+      "priceEur": 20.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "VW Golf IV"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Ribbed drive belt 6PK, VW Golf IV",
+        "category": "Drivetrain"
+      }
+    },
+    {
+      "id": "p-spk-165-comp-mp",
+      "partNumber": "SPK-165-COMP",
+      "name": "Komponentni zvočniki 16,5 cm z visokotonci (par)",
+      "sku": "MP-SPK-165-COMP",
+      "category": "Zvok",
+      "priceEur": 92.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Component speakers 16.5 cm with tweeters (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-spk-165-comp-as",
+      "partNumber": "SPK-165-COMP",
+      "name": "Komponentni zvočniki 16,5 cm z visokotonci (par)",
+      "sku": "AS-SPK-165-COMP",
+      "category": "Zvok",
+      "priceEur": 105.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Component speakers 16.5 cm with tweeters (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-spk-130-mp",
+      "partNumber": "SPK-130",
+      "name": "Koaksialni zvočniki 13 cm (par)",
+      "sku": "MP-SPK-130",
+      "category": "Zvok",
+      "priceEur": 41.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coaxial speakers 13 cm (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-spk-130-as",
+      "partNumber": "SPK-130",
+      "name": "Koaksialni zvočniki 13 cm (par)",
+      "sku": "AS-SPK-130",
+      "category": "Zvok",
+      "priceEur": 48.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Coaxial speakers 13 cm (pair)",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-hu-and-2din-mp",
+      "partNumber": "HU-AND-2DIN",
+      "name": "Avtoradio 2-DIN, 9\" zaslon, Android",
+      "sku": "MP-HU-AND-2DIN",
+      "category": "Zvok",
+      "priceEur": 213.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Head unit 2-DIN, 9\" screen, Android",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-hu-and-2din-as",
+      "partNumber": "HU-AND-2DIN",
+      "name": "Avtoradio 2-DIN, 9\" zaslon, Android",
+      "sku": "AS-HU-AND-2DIN",
+      "category": "Zvok",
+      "priceEur": 245.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Head unit 2-DIN, 9\" screen, Android",
+        "category": "Audio"
+      }
+    },
+    {
+      "id": "p-sc-eco-mp",
+      "partNumber": "SC-ECO",
+      "name": "Prevleke sedežev iz eko usnja (komplet)",
+      "sku": "MP-SC-ECO",
+      "category": "Notranjost",
+      "priceEur": 110.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Eco-leather seat covers (set)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-sc-eco-as",
+      "partNumber": "SC-ECO",
+      "name": "Prevleke sedežev iz eko usnja (komplet)",
+      "sku": "AS-SC-ECO",
+      "category": "Notranjost",
+      "priceEur": 127.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Eco-leather seat covers (set)",
+        "category": "Interior"
+      }
+    },
+    {
+      "id": "p-dc-4k-mp",
+      "partNumber": "DC-4K",
+      "name": "Avtokamera 4K s sprednjo in zadnjo kamero",
+      "sku": "MP-DC-4K",
+      "category": "Elektronika",
+      "priceEur": 157.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Dash cam 4K, front and rear",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-dc-4k-as",
+      "partNumber": "DC-4K",
+      "name": "Avtokamera 4K s sprednjo in zadnjo kamero",
+      "sku": "AS-DC-4K",
+      "category": "Elektronika",
+      "priceEur": 180.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Dash cam 4K, front and rear",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-ps-8-mp",
+      "partNumber": "PS-8",
+      "name": "Parkirni senzorji spredaj in zadaj, komplet 8 z zaslonom",
+      "sku": "MP-PS-8",
+      "category": "Elektronika",
+      "priceEur": 92.5,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Parking sensors front and rear, set of 8 with display",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-ps-8-as",
+      "partNumber": "PS-8",
+      "name": "Parkirni senzorji spredaj in zadaj, komplet 8 z zaslonom",
+      "sku": "AS-PS-8",
+      "category": "Elektronika",
+      "priceEur": 105.9,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Parking sensors front and rear, set of 8 with display",
+        "category": "Electronics"
+      }
+    },
+    {
+      "id": "p-led-amb-mp",
+      "partNumber": "LED-AMB",
+      "name": "Ambientalna LED osvetlitev z aplikacijo (RGB)",
+      "sku": "MP-LED-AMB",
+      "category": "Osvetlitev",
+      "priceEur": 32.9,
+      "supplierId": "s-motopart",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Ambient LED lighting with app (RGB)",
+        "category": "Lighting"
+      }
+    },
+    {
+      "id": "p-led-amb-as",
+      "partNumber": "LED-AMB",
+      "name": "Ambientalna LED osvetlitev z aplikacijo (RGB)",
+      "sku": "AS-LED-AMB",
+      "category": "Osvetlitev",
+      "priceEur": 37.5,
+      "supplierId": "s-autoshop",
+      "compatible": [
+        "*"
+      ],
+      "inStock": true,
+      "en": {
+        "name": "Ambient LED lighting with app (RGB)",
+        "category": "Lighting"
+      }
     }
   ],
   "tasks": [
@@ -735,7 +2814,10 @@
       ],
       "partNumbers": [
         "OIL-5W30-5L",
-        "DP-002"
+        "DP-002",
+        "OIL-5W40-5L",
+        "OIL-0W30-5L",
+        "OIL-10W40-5L"
       ],
       "en": {
         "name": "Engine oil change",
@@ -816,7 +2898,8 @@
       "partNumbers": [
         "BP-F-010",
         "BD-F-011",
-        "BP-F-E46"
+        "BP-F-E46",
+        "BP-F-010C"
       ],
       "en": {
         "name": "Front brake pad replacement",
@@ -900,7 +2983,8 @@
       ],
       "partNumbers": [
         "CF-005",
-        "CF-E46"
+        "CF-E46",
+        "CF-005C"
       ],
       "en": {
         "name": "Cabin filter change",
@@ -967,7 +3051,8 @@
       ],
       "tools": [],
       "partNumbers": [
-        "WB-600"
+        "WB-600",
+        "WB-AERO"
       ],
       "en": {
         "name": "Wiper blade change",
@@ -1137,7 +3222,9 @@
       ],
       "partNumbers": [
         "SPK-165",
-        "SPK-RING-G4"
+        "SPK-RING-G4",
+        "SPK-165-COMP",
+        "SPK-130"
       ],
       "kind": "upgrade",
       "en": {
@@ -1181,7 +3268,8 @@
       "partNumbers": [
         "HU-CP-1DIN",
         "ISO-ADAPT",
-        "FRAME-G4"
+        "FRAME-G4",
+        "HU-AND-2DIN"
       ],
       "kind": "upgrade",
       "en": {
@@ -1223,7 +3311,8 @@
       ],
       "partNumbers": [
         "SC-UNI",
-        "SH-PAD"
+        "SH-PAD",
+        "SC-ECO"
       ],
       "kind": "upgrade",
       "en": {
@@ -1261,7 +3350,8 @@
         "*"
       ],
       "partNumbers": [
-        "LED-INT"
+        "LED-INT",
+        "LED-AMB"
       ],
       "kind": "upgrade",
       "en": {
@@ -1300,7 +3390,8 @@
       ],
       "partNumbers": [
         "DC-FHD",
-        "HW-KIT"
+        "HW-KIT",
+        "DC-4K"
       ],
       "kind": "upgrade",
       "en": {
@@ -1342,7 +3433,8 @@
         "*"
       ],
       "partNumbers": [
-        "PS-4"
+        "PS-4",
+        "PS-8"
       ],
       "kind": "upgrade",
       "en": {
@@ -1360,6 +3452,333 @@
           "Hole saw (supplied)",
           "Voltage tester",
           "Cable ties"
+        ]
+      }
+    },
+    {
+      "id": "t-svecke",
+      "kind": "other",
+      "name": "Menjava vžigalnih svečk",
+      "description": "Pri bencinskih motorjih. Slab vžig, tresenje v prostem teku ali večja poraba so znak za menjavo.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Počakajte, da se motor ohladi.",
+        "Snemite pokrov motorja in odklopite vžigalne tuljave ali kable.",
+        "S ključem za svečke odvijte stare svečke.",
+        "Preverite razmak novih svečk in jih najprej privijte z roko.",
+        "Zategnite z momentom po priročniku in priklopite tuljave nazaj."
+      ],
+      "tools": [
+        "Ključ za svečke",
+        "Momentni ključ",
+        "Merilo za razmak"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "SP-4",
+        "SP-4-IR"
+      ],
+      "en": {
+        "name": "Spark plug replacement",
+        "description": "For petrol engines. Misfires, rough idle or higher fuel use are signs it is time.",
+        "steps": [
+          "Let the engine cool down.",
+          "Remove the engine cover and unplug the ignition coils or leads.",
+          "Unscrew the old plugs with a spark plug socket.",
+          "Check the gap of the new plugs and start them by hand.",
+          "Tighten to the torque in the manual and refit the coils."
+        ],
+        "tools": [
+          "Spark plug socket",
+          "Torque wrench",
+          "Gap gauge"
+        ]
+      }
+    },
+    {
+      "id": "t-akumulator",
+      "kind": "other",
+      "name": "Menjava akumulatorja",
+      "description": "Ko avto pozimi težko vžge ali je akumulator starejši od 5 let. Izberite enako kapaciteto in tip (AGM za start-stop).",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Ugasnite vse porabnike in vžig.",
+        "Najprej odklopite minus (−), nato plus (+) pol.",
+        "Odvijte nosilec in dvignite stari akumulator.",
+        "Vstavite novega, privijte nosilec, priklopite najprej plus, nato minus.",
+        "Staro baterijo oddajte na zbirnem mestu ali v trgovini."
+      ],
+      "tools": [
+        "Ključ 10 mm",
+        "Krtača za pole"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "BAT-60",
+        "BAT-74",
+        "BAT-70-AGM"
+      ],
+      "en": {
+        "name": "Battery replacement",
+        "description": "When the car struggles to start in winter or the battery is older than 5 years. Choose the same capacity and type (AGM for start-stop).",
+        "steps": [
+          "Switch off the ignition and all loads.",
+          "Disconnect the negative (−) terminal first, then the positive (+).",
+          "Undo the clamp and lift out the old battery.",
+          "Fit the new one, tighten the clamp, connect positive first, then negative.",
+          "Take the old battery to a collection point or the shop."
+        ],
+        "tools": [
+          "10 mm spanner",
+          "Terminal brush"
+        ]
+      }
+    },
+    {
+      "id": "t-hladilna",
+      "kind": "other",
+      "name": "Menjava hladilne tekočine",
+      "description": "Hladilna tekočina se stara; menjajte jo približno vsakih 5 let. Uporabite tip, ki ga predpisuje proizvajalec (G12+, G13 ...).",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Počakajte, da se motor popolnoma ohladi (sistem je pod tlakom).",
+        "Pod hladilnik postavite posodo in odprite izpustni vijak.",
+        "Zaprite izpustni vijak in počasi nalijte novo tekočino v raztezno posodo.",
+        "Zaženite motor z vklopljenim gretjem, odzračite sistem in dolijte do oznake MAX."
+      ],
+      "tools": [
+        "Posoda za izpust",
+        "Lij",
+        "Izvijač"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "COOL-G12-5L",
+        "COOL-G13-5L"
+      ],
+      "en": {
+        "name": "Coolant change",
+        "description": "Coolant ages; change it about every 5 years. Use the type the manufacturer specifies (G12+, G13 ...).",
+        "steps": [
+          "Wait until the engine is completely cold (the system is under pressure).",
+          "Put a pan under the radiator and open the drain screw.",
+          "Close the drain screw and slowly fill the expansion tank with new coolant.",
+          "Run the engine with the heater on, bleed the system and top up to the MAX mark."
+        ],
+        "tools": [
+          "Drain pan",
+          "Funnel",
+          "Screwdriver"
+        ]
+      }
+    },
+    {
+      "id": "t-zarnice",
+      "kind": "other",
+      "name": "Menjava žarnic žarometov",
+      "description": "Pregorela žarnica je razlog za kazen in za neuspešen tehnični pregled. Menjajte ju v paru, da svetita enako.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Odprite pokrov motorja in snemite gumijasti pokrov za žarometom.",
+        "Odklopite konektor in sprostite vzmetno sponko.",
+        "Novo žarnico primite samo za podnožje (ne za steklo) in jo vstavite.",
+        "Pritrdite sponko, priklopite konektor in preverite svetlobo."
+      ],
+      "tools": [
+        "Rokavice"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "H7-PAIR",
+        "H7-PLUS"
+      ],
+      "en": {
+        "name": "Headlight bulb replacement",
+        "description": "A blown bulb means a fine and a failed inspection. Change them in pairs so they shine the same.",
+        "steps": [
+          "Open the bonnet and remove the rubber cap behind the headlight.",
+          "Unplug the connector and release the spring clip.",
+          "Hold the new bulb by its base only (not the glass) and fit it.",
+          "Fix the clip, plug in the connector and check the light."
+        ],
+        "tools": [
+          "Gloves"
+        ]
+      }
+    },
+    {
+      "id": "t-amortizerji",
+      "kind": "other",
+      "name": "Menjava sprednjih amortizerjev",
+      "description": "Obrabljeni amortizerji podaljšajo zavorno pot in povzročajo zibanje. Menjajte jih v paru, po menjavi nastavite geometrijo.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Dvignite vozilo in snemite kolo.",
+        "Odvijte spoj stabilizatorja in vijake amortizerja na pestu.",
+        "Z zategovalcem vzmeti stisnite vzmet in odvijte zgornjo matico.",
+        "Prenesite vzmet in ležaj na nov amortizer, sestavite in vgradite.",
+        "Zategnite vse vijake z momentom po priročniku; nato v servisu nastavite geometrijo."
+      ],
+      "tools": [
+        "Zategovalec vzmeti",
+        "Momentni ključ",
+        "Dvigalo ali podstavki"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "SHOCK-F-G4",
+        "STRUT-MOUNT-G4"
+      ],
+      "en": {
+        "name": "Front shock absorber replacement",
+        "description": "Worn shocks lengthen braking distance and make the car bounce. Change them in pairs and have the alignment set afterwards.",
+        "steps": [
+          "Lift the car and remove the wheel.",
+          "Undo the anti-roll bar link and the strut bolts on the hub.",
+          "Compress the spring with a spring compressor and undo the top nut.",
+          "Move the spring and top mount to the new strut, assemble and fit it.",
+          "Tighten all bolts to the torque in the manual, then have the alignment set at a garage."
+        ],
+        "tools": [
+          "Spring compressor",
+          "Torque wrench",
+          "Lift or stands"
+        ]
+      }
+    },
+    {
+      "id": "t-pnevmatike",
+      "kind": "other",
+      "name": "Sezonska menjava pnevmatik",
+      "description": "Zimske pnevmatike so v Sloveniji obvezne od 15. novembra do 15. marca (ali verige). Globina profila vsaj 3 mm pozimi.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Pred dvigom rahlo popustite vijake koles.",
+        "Dvignite vozilo na predpisanem mestu in snemite kolo.",
+        "Namestite drugo kolo in vijake privijte navzkriž.",
+        "Spustite vozilo in vijake zategnite z momentom po priročniku.",
+        "Preverite tlak v pnevmatikah; po 50 km ponovno preverite zategnjenost vijakov."
+      ],
+      "tools": [
+        "Dvigalka",
+        "Momentni ključ",
+        "Merilnik tlaka"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "TYRE-W-195-65-15",
+        "TYRE-S-195-65-15"
+      ],
+      "en": {
+        "name": "Seasonal tyre change",
+        "description": "In Slovenia winter tyres are required from 15 November to 15 March (or chains). Tread depth at least 3 mm in winter.",
+        "steps": [
+          "Slightly loosen the wheel bolts before lifting.",
+          "Lift the car at the jacking point and remove the wheel.",
+          "Fit the other wheel and tighten the bolts crosswise.",
+          "Lower the car and tighten the bolts to the torque in the manual.",
+          "Check tyre pressure; re-check the bolts after 50 km."
+        ],
+        "tools": [
+          "Jack",
+          "Torque wrench",
+          "Pressure gauge"
+        ]
+      }
+    },
+    {
+      "id": "t-olje-menjalnik",
+      "kind": "other",
+      "name": "Menjava olja v ročnem menjalniku",
+      "description": "Pri ročnih menjalnikih olje pogosto ni »za vso življenjsko dobo«; menjava pomaga pri trdem prestavljanju.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Vozilo postavite vodoravno in dvignite.",
+        "Najprej odvijte polnilni, nato izpustni čep.",
+        "Ko olje izteče, privijte izpustni čep z novim tesnilom.",
+        "Nalijte olje do spodnjega roba polnilne odprtine in privijte čep."
+      ],
+      "tools": [
+        "Posoda za izpust olja",
+        "Črpalka za olje",
+        "Inbus ključi"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "GO-75W90-1L"
+      ],
+      "en": {
+        "name": "Manual gearbox oil change",
+        "description": "Manual gearbox oil is often not really \"for life\"; a change helps with stiff shifting.",
+        "steps": [
+          "Put the car level and lift it.",
+          "Undo the filler plug first, then the drain plug.",
+          "When the oil has drained, refit the drain plug with a new washer.",
+          "Fill with oil up to the lower edge of the filler hole and refit the plug."
+        ],
+        "tools": [
+          "Oil drain pan",
+          "Oil pump",
+          "Hex keys"
+        ]
+      }
+    },
+    {
+      "id": "t-pogonski-jermen",
+      "kind": "other",
+      "name": "Menjava pogonskega (rebrastega) jermena",
+      "description": "Rebrasti jermen poganja alternator in klimo. Razpoke ali cviljenje pomenijo, da ga je treba zamenjati.",
+      "intervalKm": 0,
+      "intervalMonths": 0,
+      "steps": [
+        "Narišite ali fotografirajte potek jermena.",
+        "Z ključem sprostite napenjalec in snemite jermen.",
+        "Namestite nov jermen po risbi in počasi spustite napenjalec.",
+        "Zaženite motor in preverite, da jermen teče naravnost."
+      ],
+      "tools": [
+        "Ključ za napenjalec",
+        "Nasadni ključi"
+      ],
+      "compatible": [
+        "*"
+      ],
+      "partNumbers": [
+        "BELT-6PK-G4"
+      ],
+      "en": {
+        "name": "Drive (ribbed) belt replacement",
+        "description": "The ribbed belt drives the alternator and A/C. Cracks or squealing mean it needs replacing.",
+        "steps": [
+          "Draw or photograph the belt route.",
+          "Release the tensioner with a spanner and remove the belt.",
+          "Fit the new belt following the drawing and slowly release the tensioner.",
+          "Start the engine and check that the belt runs straight."
+        ],
+        "tools": [
+          "Tensioner tool",
+          "Socket set"
         ]
       }
     }

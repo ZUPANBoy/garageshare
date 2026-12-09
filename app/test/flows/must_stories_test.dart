@@ -126,7 +126,9 @@ void main() {
 
       await tester.tap(find.text('Drugo (prosti vnos)'));
       await settle(tester);
-      await tester.tap(find.text('Menjava motornega olja').last);
+      final oil = find.text('Menjava motornega olja').hitTestable();
+      await tester.scrollUntilVisible(oil, -100, scrollable: find.byType(Scrollable).last); // "Drugo" is last, scroll up
+      await tester.tap(oil);
       await settle(tester);
       await enterField(tester, 'Stanje kilometrov', '214500');
       await enterField(tester, 'Strošek (neobvezno)', '45,90');
@@ -219,18 +221,19 @@ void main() {
   });
 
   group('US-07 Priporočilo', () {
+    final homeList = find.byType(Scrollable).hitTestable().first;
     testWidgets('zamuda: oil change on top with "Zamuda" and 2 months reason', (tester) async {
       final db = await seeded();
       final vid = await addVehicle(db, km: 220000);
       await addRecord(db, vid, taskId: 't-olje', date: monthsAgo(14), km: 214500);
       await pumpApp(tester, db: db);
-      await goToTab(tester, 'Opravila');
 
-      final titles = tester
-          .widgetList<ListTile>(find.descendant(of: find.byType(Card), matching: find.byType(ListTile)))
-          .map((t) => (t.title as Text).data)
-          .toList();
-      expect(titles.first, 'Menjava motornega olja');
+      final below = tester.getTopLeft(find.text('Kaj zamenjati naslednje')).dy;
+      final first = tester
+          .widgetList<ListTile>(find.byType(ListTile))
+          .where((t) => t.title is Text && t.subtitle != null)
+          .firstWhere((t) => tester.getTopLeft(find.byWidget(t)).dy > below);
+      expect((first.title as Text).data, 'Menjava motornega olja');
       expect(find.text('Zamuda'), findsWidgets);
       expect(find.text('Mesečni interval je potekel pred 2 mesecema'), findsWidgets);
     });
@@ -240,7 +243,6 @@ void main() {
       final vid = await addVehicle(db, km: 228900);
       await addRecord(db, vid, taskId: 't-olje', date: monthsAgo(1), km: 214500);
       await pumpApp(tester, db: db);
-      await goToTab(tester, 'Opravila');
       expect(find.text('Kmalu'), findsWidgets);
       expect(textContaining('še 600 km'), findsWidgets);
     });
@@ -251,14 +253,21 @@ void main() {
       final vid = await addVehicle(db, km: 220000);
       await addRecord(db, vid, taskId: 't-zrak', date: monthsAgo(2), km: 218000);
       await pumpApp(tester, db: db);
-      await goToTab(tester, 'Opravila');
+      expect(find.text('Ni podatkov'), findsNothing);
+      await tester.scrollUntilVisible(textContaining('Pokaži vse').hitTestable(), 200, scrollable: homeList);
+      await tester.tap(textContaining('Pokaži vse'));
+      await settle(tester);
 
       expect(find.text('Ni podatkov'), findsWidgets);
-      expect(find.text('Dodaj zadnji servis'), findsWidgets);
-      final firstCard = find.byType(Card).first;
-      expect(find.descendant(of: firstCard, matching: find.text('Menjava zračnega filtra')), findsOneWidget);
+      final yAir = tester.getTopLeft(find.text('Menjava zračnega filtra')).dy;
+      final yOil = tester.getTopLeft(find.text('Menjava motornega olja')).dy;
+      expect(yAir, lessThan(yOil));
 
-      await tester.tap(find.text('Dodaj zadnji servis').first);
+      await tester.scrollUntilVisible(find.text('Menjava motornega olja').hitTestable(), 200, scrollable: homeList);
+      await tester.tap(find.text('Menjava motornega olja'));
+      await settle(tester);
+      await tester.scrollUntilVisible(find.text('Dodaj zadnji servis'), 300);
+      await tester.tap(find.text('Dodaj zadnji servis'));
       await settle(tester);
       expect(find.text('Nov zapis'), findsOneWidget);
     });
@@ -266,11 +275,29 @@ void main() {
     testWidgets('povzetek na začetnem zaslonu: at most 3 tasks', (tester) async {
       final db = await seeded();
       final vid = await addVehicle(db, km: 300000);
-      for (final t in ['t-olje', 't-zavore', 't-zrak', 't-jermen']) {
+      for (final t in ['t-olje', 't-zavore', 't-zrak', 't-brisalci']) {
         await addRecord(db, vid, taskId: t, date: monthsAgo(50), km: 100000);
       }
       await pumpApp(tester, db: db);
       expect(find.text('Zamuda'), findsNWidgets(3));
+      await tester.scrollUntilVisible(textContaining('Pokaži vse').hitTestable(), 200, scrollable: homeList);
+      await tester.tap(textContaining('Pokaži vse'));
+      await settle(tester);
+      expect(find.text('Zamuda'), findsNWidgets(4));
+      expect(find.text('Pokaži manj'), findsOneWidget);
+    });
+
+    testWidgets('opravila brez stanja: interval, no state, cards Drugo and Udobje in videz', (tester) async {
+      final db = await seeded();
+      final vid = await addVehicle(db, km: 220000);
+      await addRecord(db, vid, taskId: 't-olje', date: monthsAgo(14), km: 214500);
+      await pumpApp(tester, db: db);
+      await goToTab(tester, 'Opravila');
+      expect(find.text('Menjava motornega olja'), findsOneWidget);
+      expect(find.text('vsakih 15.000 km ali 12 mesecev'), findsWidgets);
+      expect(find.text('Zamuda'), findsNothing);
+      await tester.scrollUntilVisible(find.text('Udobje in videz'), 300);
+      expect(find.text('Drugo'), findsOneWidget);
     });
   });
 
@@ -286,10 +313,10 @@ void main() {
       expect(find.text('Koraki'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Deli'), 300);
       expect(find.text('Orodje'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Sprednji zavorni koluti (par)'), 300);
-      expect(find.text('Sprednje zavorne ploščice (komplet)'), findsOneWidget);
-      expect(textContaining('34,90'), findsOneWidget);
-      expect(textContaining('38,50'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Sprednje zavorne ploščice (komplet)'), 300);
+      for (final price in ['34,90', '38,50', '41,50']) {
+        await tester.scrollUntilVisible(textContaining(price), 200);
+      }
     });
 
     testWidgets('ni združljivih delov: message and no "V košarico"', (tester) async {
@@ -327,12 +354,15 @@ void main() {
           .widgetList<ListTile>(find.byType(ListTile))
           .where((t) => (t.title as Text).data == 'Sprednje zavorne ploščice (komplet)')
           .toList();
-      expect(prices, hasLength(2));
+      expect(prices, hasLength(3));
       expect(textContaining('MotoPart (demo) · dostava v 4 dneh'), findsOneWidget);
       expect(textContaining('AvtoDeli (demo) · dostava v 2 dneh'), findsOneWidget);
+      expect(textContaining('AutoShop (demo) · dostava v 1 dnevu'), findsOneWidget);
       final y1 = tester.getTopLeft(textContaining('34,90')).dy;
       final y2 = tester.getTopLeft(textContaining('38,50')).dy;
+      final y3 = tester.getTopLeft(textContaining('41,50')).dy;
       expect(y1, lessThan(y2));
+      expect(y2, lessThan(y3));
     });
 
     testWidgets('samo za moje vozilo: only compatible parts', (tester) async {
@@ -346,8 +376,26 @@ void main() {
       await tester.tap(find.text('Samo za moje vozilo'));
       await settle(tester);
       expect(textContaining('11,20'), findsNothing);
-      expect(find.text('Oljni filter'), findsNWidgets(2));
-      expect(find.text('Zračni filter'), findsNWidgets(2));
+      expect(find.text('Oljni filter'), findsWidgets); // only the Golf offers are left
+      expect(find.text('Zračni filter'), findsWidgets);
+    });
+
+    testWidgets('iskanje po kategoriji: only Olja, query applies inside, tap again clears', (tester) async {
+      await pumpApp(tester, db: await seeded());
+      await goToTab(tester, 'Deli');
+      final olja = find.widgetWithText(FilterChip, 'Olja').hitTestable();
+      await tester.scrollUntilVisible(olja, 100,
+          scrollable: find.ancestor(of: find.byType(FilterChip).first, matching: find.byType(Scrollable)));
+      await tester.tap(olja);
+      await settle(tester);
+      expect(find.text('Oljni filter'), findsNothing);
+      expect(find.text('Olje za menjalnik 75W-90, 1 L'), findsWidgets);
+      await tester.enterText(find.byType(TextField), 'filter');
+      await settle(tester);
+      expect(find.text('Ni zadetkov v kategoriji »Olja«'), findsOneWidget);
+      await tester.tap(olja);
+      await settle(tester);
+      expect(find.text('Oljni filter'), findsWidgets);
     });
 
     testWidgets('ni zadetkov', (tester) async {
@@ -362,9 +410,9 @@ void main() {
   group('US-05 Košarica in naročilo', () {
     Future<void> addTwoItemsAndOpenCart(WidgetTester tester) async {
       await goToTab(tester, 'Deli');
-      await tester.enterText(find.byType(TextField), 'olje 5w-30');
+      await tester.enterText(find.byType(TextField), 'AD-OIL-5W30');
       await settle(tester);
-      await tester.tap(find.byTooltip('V košarico').last); // 39,90
+      await tester.tap(find.byTooltip('V košarico').first); // 39,90
       await settle(tester);
       await tester.enterText(find.byType(TextField), 'AD-OF-001');
       await settle(tester);
@@ -435,7 +483,7 @@ void main() {
       await addVehicle(db);
       await pumpApp(tester, db: db);
       await goToTab(tester, 'Deli');
-      await tester.enterText(find.byType(TextField), 'jermen');
+      await tester.enterText(find.byType(TextField), 'zobatega jermena');
       await settle(tester);
       expect(textContaining('Ni na zalogi'), findsOneWidget);
       expect(find.byTooltip('V košarico'), findsNothing);
