@@ -33,8 +33,12 @@
 // 14, 8 or 6), so the whole file stays within the Firestore free quota of one upload.
 // The result is rounded to 50 EUR, at least 400 EUR. The app fits A5 on these points.
 //
-// The output depends only on the month (deterministic random seed), so re-running in the same
-// month gives the same file. The GitHub workflow .github/workflows/refresh-prices.yml re-runs it
+// Market trend: x priceFactor = latest Slovenian HICP index for second-hand cars (Eurostat, read
+// from the free ECB Data Portal API) / the index at calibration (price_data.json "marketIndex"),
+// limited to 0.7 .. 1.3. When the index cannot be read the factor is 1.
+//
+// The output depends only on the month and the factor (deterministic random seed), so re-running
+// in the same month gives the same file. The GitHub workflow .github/workflows/refresh-prices.yml re-runs it
 // every 3 months: cars get older, so the estimates move with time.
 //
 // Run:  node generate_listings.mjs [YYYY-MM]
@@ -135,7 +139,8 @@ function normal(rand) {
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /// [perGeneration] overrides the number of listings per generation (tests use a large sample).
-export function generate(catalog, month, perGeneration) {
+/// [priceFactor] scales every price (market trend since calibration, see marketFactor).
+export function generate(catalog, month, perGeneration, priceFactor = 1) {
   const [nowYear, nowMonth] = month.split('-').map(Number);
   const now = nowYear + (nowMonth - 1) / 12;
   const out = [];
@@ -165,6 +170,7 @@ export function generate(catalog, month, perGeneration) {
             (fuel === 'D' ? Math.exp(0.15 * Math.exp(-age / 50)) : 1) *
             Math.exp(-(km - expectedKm) / 350000) *
             noise;
+        const price = value * priceFactor;
         out.push({
           id: `g-${slug(make.name)}-${slug(g.name)}-${String(i + 1).padStart(2, '0')}`,
           make: make.name,
@@ -174,7 +180,7 @@ export function generate(catalog, month, perGeneration) {
           kw,
           year,
           odometerKm: km,
-          priceEur: Math.max(400, Math.round(value / (value >= 100000 ? 500 : 50)) * (value >= 100000 ? 500 : 50)),
+          priceEur: Math.max(400, Math.round(price / (price >= 100000 ? 500 : 50)) * (price >= 100000 ? 500 : 50)),
           source: 'ocena',
           listedOn: month,
         });
@@ -184,16 +190,40 @@ export function generate(catalog, month, perGeneration) {
   return out;
 }
 
+/// Latest index / index at calibration, limited to 0.7 .. 1.3. [csv] is the ECB csvdata answer.
+export function marketFactor(csv, reference = PRICE_DATA.marketIndex) {
+  const [header, ...rows] = csv.trim().split('\n').map((l) => l.split(','));
+  const at = (name) => header.indexOf(name);
+  const last = rows.map((r) => ({ month: r[at('TIME_PERIOD')], value: Number(r[at('OBS_VALUE')]) }))
+    .filter((r) => r.value > 0)
+    .sort((a, b) => a.month.localeCompare(b.month))
+    .at(-1);
+  if (!last) throw new Error('no index values');
+  return { ...last, factor: Math.min(1.3, Math.max(0.7, last.value / reference.value)) };
+}
+
+async function readMarketIndex() {
+  try {
+    const res = await fetch(`${PRICE_DATA.marketIndex.url}&startPeriod=${PRICE_DATA.marketIndex.month}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return marketFactor(await res.text());
+  } catch (e) {
+    console.warn(`Market index not available (${e.message}), prices are not adjusted.`);
+    return { month: null, value: null, factor: 1 };
+  }
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const month = process.argv[2] ?? new Date().toISOString().slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('Month must be YYYY-MM');
   const here = dirname(fileURLToPath(import.meta.url));
   const catalog = JSON.parse(await readFile(join(here, '..', 'app', 'assets', 'vehicle_catalog.json'), 'utf8'));
-  const listings = generate(catalog, month);
+  const index = await readMarketIndex();
+  const listings = generate(catalog, month, undefined, index.factor);
   const file = join(here, '..', 'seed', 'market_listings.json');
   const note =
     'Ocenjeni tržni oglasi (niso pravi oglasi). Generira tools/generate_listings.mjs iz kataloga vozil ' +
     'z modelom amortizacije; osvežuje se vsake 3 mesece (.github/workflows/refresh-prices.yml).';
-  await writeFile(file, JSON.stringify({ _comment: note, month, marketListings: listings }, null, 1) + '\n');
-  console.log(`${listings.length} listings for ${month} -> seed/market_listings.json`);
+  await writeFile(file, JSON.stringify({ _comment: note, month, marketIndex: index, marketListings: listings }, null, 1) + '\n');
+  console.log(`${listings.length} listings for ${month} (market index ${index.month ?? '-'}: x${index.factor.toFixed(3)}) -> seed/market_listings.json`);
 }

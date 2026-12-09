@@ -1,6 +1,11 @@
 {
  "_comment": "Ocenjeni tržni oglasi (niso pravi oglasi). Generira tools/generate_listings.mjs iz kataloga vozil z modelom amortizacije; osvežuje se vsake 3 mesece (.github/workflows/refresh-prices.yml).",
  "month": "2026-12",
+ "marketIndex": {
+  "month": "2025-12",
+  "value": 47.68,
+  "factor": 1
+ },
  "marketListings": [
   {
    "id": "g-abarth-124-spider-01",

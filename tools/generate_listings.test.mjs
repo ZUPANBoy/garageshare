@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { generate, pricingOf, labelOf } from './generate_listings.mjs';
+import { generate, pricingOf, labelOf, marketFactor } from './generate_listings.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../app/assets/vehicle_catalog.json', import.meta.url), 'utf8'));
 const listings = generate(catalog, '2026-12');
@@ -68,4 +68,15 @@ test('same month gives the same file, a later month lowers prices', () => {
   const later = generate(catalog, '2027-12');
   const sum = (xs) => xs.reduce((a, l) => a + l.priceEur, 0);
   assert.ok(sum(later) < sum(listings));
+});
+
+test('market index: factor scales prices, limited to 0.7 .. 1.3', () => {
+  const csv = (v) => `KEY,TIME_PERIOD,OBS_VALUE\nx,2026-02,50\nx,2026-03,${v}\n`;
+  const ref = { month: '2025-12', value: 50 };
+  assert.deepEqual(marketFactor(csv(55), ref), { month: '2026-03', value: 55, factor: 1.1 });
+  assert.equal(marketFactor(csv(10), ref).factor, 0.7);
+  assert.equal(marketFactor(csv(500), ref).factor, 1.3);
+  const up = generate(catalog, '2026-12', undefined, 1.1);
+  const ratio = median(up.map((l, i) => l.priceEur / listings[i].priceEur));
+  assert.ok(ratio > 1.07 && ratio < 1.13, `${ratio}`);
 });

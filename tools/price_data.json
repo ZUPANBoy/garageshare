@@ -1,4 +1,10 @@
 {
+ "marketIndex": {
+  "_comment": "HICP second-hand motor cars, Slovenia (Eurostat via the ECB Data Portal, free and public). value = last month published when the prices were calibrated (December 2026).",
+  "url": "https://data-api.ecb.europa.eu/service/data/ICP/M.SI.N.071120.4.INX?format=csvdata",
+  "month": "2025-12",
+  "value": 47.68
+ },
  "makes": {
   "VW": {
    "retention": 1.16,
