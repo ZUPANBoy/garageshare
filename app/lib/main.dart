@@ -98,8 +98,6 @@ class _AppFrame extends StatelessWidget {
   );
 }
 
-Widget _materialApp(Widget home) => _AppFrame(home);
-
 /// Shows S-01 when signed out, otherwise the app with per-user view models.
 /// The per-user providers sit above MaterialApp so every pushed route can read them.
 class AuthGate extends StatelessWidget {
@@ -113,10 +111,10 @@ class AuthGate extends StatelessWidget {
       stream: context.read<AuthViewModel>().uidChanges(),
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return _materialApp(const Scaffold(body: LoadingView()));
+          return _AppFrame(const Scaffold(body: LoadingView()));
         }
         final uid = snap.data;
-        if (uid == null) return _materialApp(const LoginScreen());
+        if (uid == null) return _AppFrame(const LoginScreen());
         return MultiProvider(
           key: ValueKey(uid),
           providers: [
@@ -137,7 +135,7 @@ class AuthGate extends StatelessWidget {
               create: (_) => CartViewModel(LocalRepository(uid), OrderRepository(uid, db)),
             ),
           ],
-          child: _materialApp(const HomeShell()),
+          child: _AppFrame(const HomeShell()),
         );
       },
     );

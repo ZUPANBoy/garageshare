@@ -28,4 +28,16 @@ void main() {
     final later = checkReminders([item('a', DueStatus.soon)], first.newStates);
     expect(later.toRemind, hasLength(1));
   });
+
+  test('a vehicle missing from one check keeps its state (no repeat reminder)', () {
+    final previous = {'car1/olje': 'overdue', 'car2/olje': 'overdue'};
+    // Only car1's log has loaded so far.
+    final partial = checkReminders([item('car1/olje', DueStatus.overdue)], previous);
+    expect(partial.newStates['car2/olje'], 'overdue');
+    final full = checkReminders(
+      [item('car1/olje', DueStatus.overdue), item('car2/olje', DueStatus.overdue)],
+      partial.newStates,
+    );
+    expect(full.toRemind, isEmpty);
+  });
 }

@@ -38,6 +38,15 @@ void main() {
       expect(validateOptionalMoney(''), isNull);
       expect(parseDecimal('45,90'), 45.90);
     });
+    test('thousands separators as the app shows money', () {
+      expect(parseDecimal('1.800'), 1800);
+      expect(parseDecimal('1.800,50'), 1800.50);
+      expect(parseDecimal('1,800'), 1800);
+      expect(parseDecimal('1,800.50'), 1800.50);
+      expect(parseDecimal('12.345.678'), 12345678);
+      expect(parseDecimal('1.5'), 1.5);
+      expect(parseDecimal('0,500'), 0.5);
+    });
     test('too long make', () {
       expect(validateMake('x' * 41), 'Največ 40 znakov');
     });

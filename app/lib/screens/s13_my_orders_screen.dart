@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/order.dart';
 import '../viewmodels/garage_view_model.dart';
+import '../viewmodels/write_result.dart';
 import '../widgets/format.dart';
 import '../widgets/states.dart';
 import '../l10n/lang.dart';
@@ -30,7 +31,14 @@ class MyOrdersScreen extends StatelessWidget {
     );
     if (ok != true) return;
     final result = await garage.cancelOrder(o);
-    if (context.mounted) showSnack(context, result.message ?? tr('Naročilo preklicano', 'Order cancelled'));
+    if (!context.mounted) return;
+    showSnack(
+      context,
+      result.message ??
+          (result.outcome == WriteOutcome.queued
+              ? tr('Preklic bo poslan ob povezavi', 'The cancellation will be sent when online')
+              : tr('Naročilo preklicano', 'Order cancelled')),
+    );
   }
 
   @override

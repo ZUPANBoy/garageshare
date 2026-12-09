@@ -43,6 +43,12 @@ class CatalogRepository {
   /// ones for the user's vehicles are read, by the normalized `label` ("vw golf iv").
   Future<List<MarketListing>> listingsFor(String label) async {
     final s = await _db.collection('marketListings').where('label', isEqualTo: label).get();
+    // Offline with nothing cached yet: no answer, not "no listings" (the caller asks again later).
+    if (s.docs.isEmpty && s.metadata.isFromCache) throw const OfflineNoData();
     return s.docs.map((d) => MarketListing.fromMap(d.id, decode(d.data()))).toList();
   }
+}
+
+class OfflineNoData implements Exception {
+  const OfflineNoData();
 }

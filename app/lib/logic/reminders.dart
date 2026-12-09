@@ -24,7 +24,9 @@ class ReminderCheck {
 
 ReminderCheck checkReminders(List<ReminderItem> items, Map<String, String> previous) {
   final remind = <ReminderItem>[];
-  final states = <String, String>{};
+  // Keep states of items not in this check (e.g. a vehicle whose log has not loaded yet), or they
+  // would look new on the next check and be reminded again.
+  final states = <String, String>{...previous};
   for (final i in items) {
     states[i.key] = i.status.name;
     final urgent = i.status == DueStatus.soon || i.status == DueStatus.overdue;

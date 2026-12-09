@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../logic/compatibility.dart';
@@ -105,7 +107,15 @@ class CatalogViewModel extends ChangeNotifier {
     if (!_fetching.add(key)) return;
     _repo
         .listingsFor(key)
-        .then((l) => _listings[key] = l, onError: (_) => _listings[key] = const <MarketListing>[])
+        .then((l) => _listings[key] = l, onError: (_) {
+          _listings[key] = const <MarketListing>[];
+          // Offline or failed: show "not enough data" for now and ask again in 30 s.
+          Timer(const Duration(seconds: 30), () {
+            if (_disposed) return;
+            _listings.remove(key);
+            notifyListeners();
+          });
+        })
         .whenComplete(() {
           _fetching.remove(key);
           if (!_disposed) notifyListeners();

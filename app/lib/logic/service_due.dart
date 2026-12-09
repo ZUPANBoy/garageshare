@@ -2,6 +2,8 @@
 // Pure Dart, no Flutter or Firebase imports.
 
 import 'dart:math' as math;
+
+import 'package:intl/intl.dart';
 import '../l10n/lang.dart';
 
 enum DueStatus { ok, soon, overdue, noData }
@@ -145,18 +147,7 @@ String dueReason(DueResult r) {
   }
 }
 
-String _km(int km) => '${_thousands(km)} km';
-
-String _thousands(int n) {
-  final s = n.abs().toString();
-  final sep = tr('.', ',');
-  final buf = StringBuffer(n < 0 ? '-' : '');
-  for (var i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) buf.write(sep);
-    buf.write(s[i]);
-  }
-  return buf.toString();
-}
+String _km(int km) => '${NumberFormat.decimalPattern(Lang.locale).format(km)} km';
 
 String _days(int d) {
   if (!Lang.isSl) return d == 1 ? '1 day' : '$d days';

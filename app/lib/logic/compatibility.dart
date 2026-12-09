@@ -1,15 +1,15 @@
 // Compatibility between catalog items (parts, tasks) and a vehicle.
 // A vehicle label is "<make> <model>"; an item is compatible if `compatible` contains it or "*".
 
-String vehicleLabel(String make, String model) => '${make.trim()} ${model.trim()}';
+import 'valuation.dart' show normalizeName;
 
-String _norm(String s) => s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+String vehicleLabel(String make, String model) => '${make.trim()} ${model.trim()}';
 
 bool isCompatible(List<String> compatible, String? label) {
   if (compatible.contains('*')) return true;
   if (label == null) return false;
-  final l = _norm(label);
-  return compatible.any((c) => _norm(c) == l);
+  final l = normalizeName(label);
+  return compatible.any((c) => normalizeName(c) == l);
 }
 
 /// A task limited to [engines] applies when the vehicle's engine starts with one of them,
@@ -17,6 +17,6 @@ bool isCompatible(List<String> compatible, String? label) {
 bool engineMatches(List<String> engines, String? engine) {
   if (engines.isEmpty) return true;
   if (engine == null || engine.trim().isEmpty) return false;
-  final e = _norm(engine);
-  return engines.any((x) => e.startsWith(_norm(x)));
+  final e = normalizeName(engine);
+  return engines.any((x) => e.startsWith(normalizeName(x)));
 }

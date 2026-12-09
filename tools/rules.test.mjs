@@ -64,6 +64,7 @@ beforeEach(async () => {
     await setDoc(doc(db, 'users/alice/vehicles/v1'), { make: 'VW', model: 'Golf IV', year: 2001, odometerKm: 214000 });
     await setDoc(doc(db, 'users/bob/vehicles/b1'), { make: 'BMW', model: '320d', year: 2006, odometerKm: 190000 });
     await setDoc(doc(db, 'tasks/t-olje'), { name: 'Menjava olja' });
+    await setDoc(doc(db, 'workshops/w-skupnostna'), { name: 'W' });
     await setDoc(doc(db, 'marketListings/m1'), { make: 'VW', model: 'Golf IV', priceEur: 2000 });
     await setDoc(doc(db, 'orders/bobs'), { ...order({ userId: 'bob', vehicleId: 'b1' }), createdAt: Timestamp.now() });
   });
@@ -183,6 +184,15 @@ describe('bookings', () => {
     );
   });
 
+  test('id must be a slot of an existing workshop', async () => {
+    const b = { userId: 'alice', workshopId: 'w-skupnostna', startAt: future() };
+    await assertFails(setDoc(doc(alice(), 'bookings/w-other_20270109_1000'), b));
+    await assertFails(setDoc(doc(alice(), 'bookings/w-skupnostna_anything'), b));
+    await assertFails(
+      setDoc(doc(alice(), 'bookings/w-missing_20270109_1000'), { ...b, workshopId: 'w-missing' }),
+    );
+  });
+
   test('only the owner can cancel (delete)', async () => {
     await assertSucceeds(
       setDoc(doc(alice(), `bookings/${id}`), { userId: 'alice', workshopId: 'w-skupnostna', startAt: future() }),
@@ -194,10 +204,6 @@ describe('bookings', () => {
 
 describe('workshop ratings (US-14)', () => {
   const rating = (uid, overrides = {}) => ({ userId: uid, workshopId: 'w-skupnostna', stars: 4, ...overrides });
-
-  beforeEach(async () => {
-    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'workshops/w-skupnostna'), { name: 'W' }));
-  });
 
   test('user can rate a workshop and change the rating; others can read it', async () => {
     await assertSucceeds(setDoc(doc(alice(), 'workshopRatings/w-skupnostna_alice'), rating('alice')));

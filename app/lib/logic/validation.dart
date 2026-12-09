@@ -16,11 +16,18 @@ String? validatePassword(String? input) {
   return null;
 }
 
-/// Parses a decimal with either "," or "." as separator. Returns null for empty or invalid input.
+/// Parses a decimal with either "," or "." as separator. Thousands separators are understood the way
+/// the app shows money ("1.800" and "1.800,50" in Slovenian, "1,800" in English). Null when invalid.
 double? parseDecimal(String? input) {
-  final s = (input ?? '').trim().replaceAll(' ', '').replaceAll(',', '.');
+  var s = (input ?? '').trim().replaceAll(' ', '');
   if (s.isEmpty) return null;
-  return double.tryParse(s);
+  if (s.contains('.') && s.contains(',')) {
+    // Both present: the last one is the decimal separator.
+    s = s.replaceAll(s.lastIndexOf('.') > s.lastIndexOf(',') ? ',' : '.', '');
+  } else if (RegExp(r'^[1-9]\d{0,2}([.,]\d{3})+$').hasMatch(s)) {
+    s = s.replaceAll(RegExp('[.,]'), '');
+  }
+  return double.tryParse(s.replaceAll(',', '.'));
 }
 
 int? parseInt(String? input) {
